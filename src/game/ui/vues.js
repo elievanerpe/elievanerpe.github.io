@@ -1,12 +1,12 @@
 // Rendu du jeu (porté de l'ancien index.html). Les actions sont dans main.js (window.MB).
 import { CONFIG } from "../donnees/config.js";
+import { renderArgent } from "./argent.js";
 import { fmt, fmt1 } from "../format.js";
 import { jeu } from "./etat-ui.js";
 import { sauver } from "../sauvegarde.js";
 import { saisonCourante, budget_pub_total, salaires_total, capacite_totale, bonus_equipe, equipe_total_fn } from "../moteur/marche.js";
 import { valorisation, previewTour, dilemmeActif } from "../moteur/partie.js";
-import { dette_totale, calculerTauxPret, motifRefus, conditionsPret, mensualite_annuite } from "../moteur/prets.js";
-import { partsInvestisseurs, peutLever, conditionsLevee } from "../moteur/levees.js";
+import { dette_totale } from "../moteur/prets.js";
 import { valoConcurrent, prixRachatPropose } from "../moteur/rachats.js";
 import { multiplicateurInternational, coutsInternational } from "../moteur/international.js";
 
@@ -186,6 +186,7 @@ export function renderJeu(main) {
     <div class="tabs">
       <button class="tab ${jeu.onglet==='dashboard'?'active':''}" onclick="MB.switchTab('dashboard')">Tableau</button>
       <button class="tab ${jeu.onglet==='decisions'?'active':''}" onclick="MB.switchTab('decisions')">Décisions</button>
+      <button class="tab ${jeu.onglet==='argent'?'active':''}" onclick="MB.switchTab('argent')">Argent</button>
       <button class="tab ${jeu.onglet==='bilan'?'active':''}" onclick="MB.switchTab('bilan')">Bilan</button>
       <button class="tab ${jeu.onglet==='journal'?'active':''}" onclick="MB.switchTab('journal')">Journal</button>
     </div>
@@ -206,6 +207,9 @@ export function renderJeu(main) {
     </div>
 
     <div class="grid" style="margin-top:14px">
+      <div class="col ${jeu.onglet==='argent'?'show':''} full">
+        ${jeu.onglet==='argent' ? renderArgent() : ''}
+      </div>
       <div class="col ${jeu.onglet==='journal'?'show':''} full">
         ${renderPresse()}
       </div>
@@ -437,23 +441,13 @@ export function renderDecisions(sec, d) {
 }
 
 export function renderCroissance() {
-  const hasPrets = jeu.s.prets && jeu.s.prets.length;
-  const hasInvest = jeu.s.investisseurs && jeu.s.investisseurs.length;
   const hasPays = jeu.s.pays_ouverts && Object.keys(jeu.s.pays_ouverts).length;
   const hasCollabs = jeu.s.collabs_offertes && jeu.s.collabs_offertes.length;
-  const nbExt = 100 - jeu.s.part_detenue;
   return `
     ${hasCollabs ? `<div class="card accent-pink" style="margin-top:14px"><h2><span class="ico"></span> Collaborations proposées</h2>${renderCollabsContent()}</div>` : ''}
     <div class="card accent-cyan" style="margin-top:14px">
       <h2><span class="ico"></span> Croissance &amp; financement</h2>
-      <details ${(hasPrets || jeu.s.pret_form) ? 'open' : ''}>
-        <summary>Prêts bancaires${hasPrets ? ` · ${jeu.s.prets.length} actif` + (jeu.s.prets.length>1?'s':'') : ''}</summary>
-        ${renderFinancementContent()}
-      </details>
-      <details ${(hasInvest || jeu.s.levee_form) ? 'open' : ''}>
-        <summary>Investisseurs${hasInvest ? ` · ${nbExt.toFixed(0)}% externe` : ''}</summary>
-        ${renderCapitalContent()}
-      </details>
+      <p class="aide">Prêts et levées de fonds : onglet <a href="#" onclick="MB.switchTab('argent');return false">Argent</a>.</p>
       <details>
         <summary>Racheter un concurrent</summary>
         ${renderRachatsContent()}
@@ -514,60 +508,6 @@ export function renderInternationalContent() {
   `;
 }
 
-export function renderCapitalContent() {
-  const lf = jeu.s.levee_form;
-  const invList = (jeu.s.investisseurs || []).map(i => `
-    <div class="pret-row">
-      <div class="pret-info">
-        <div><b>${i.nom}</b> <span class="small-tag">T${i.tour}</span></div>
-        <div class="pret-sub">Levé : ${fmt(i.montant)} €</div>
-      </div>
-      <div class="pret-mens" style="color:var(--acc-2)">${i.part.toFixed(0)}%</div>
-    </div>
-  `).join('');
-
-  let form = '';
-  if (lf) {
-    const conf_opts = CONFIG.CAPITAL.INVESTISSEURS.map(i => `
-      <div class="chip ${lf.type === i.type ? 'active':''}" onclick="MB.majFormLevee('type', '${i.type}')" data-tt="${i.desc} Max ${i.max_part}% · prime valo ×${i.prime_valo}">${i.nom}</div>
-    `).join('');
-    const c = conditionsLevee(jeu.s, lf.pourcent, lf.type);
-    form = `
-      <div class="pret-form">
-        <div class="field">
-          <div class="field-head"><span class="lbl">Type d'investisseur</span></div>
-          <div class="row-t">${conf_opts}</div>
-        </div>
-        <div class="field">
-          <div class="field-head">
-            <span class="lbl">% à vendre</span>
-            <span class="val">${lf.pourcent}%</span>
-          </div>
-          <input type="range" min="${CONFIG.CAPITAL.POURCENT_MIN}" max="${CONFIG.CAPITAL.POURCENT_MAX_TOUR}" step="1" value="${lf.pourcent}" oninput="MB.majFormLevee('pourcent', this.value)">
-        </div>
-        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0">
-          ${c && !c.err ? `
-            <div class="kpi-row"><span class="lbl">Pré-money</span><span class="val">${fmt(c.pre_money)} €</span></div>
-            <div class="kpi-row"><span class="lbl">Montant levé</span><span class="val pos">+${fmt(c.montant)} €</span></div>
-            <div class="kpi-row"><span class="lbl">Vos parts après</span><span class="val ${(jeu.s.part_detenue - lf.pourcent) < 50 ? 'warn' : ''}">${(jeu.s.part_detenue - lf.pourcent).toFixed(0)}%</span></div>
-          ` : `<p style="color:var(--bad);font-size:14px;margin:4px 0">${c?.err || "Erreur"}</p>`}
-        </div>
-        <div class="row" style="gap:6px">
-          <button class="${(c && !c.err) ? 'btn btn-ok' : 'btn btn-warn'}" style="flex:1" onclick="MB.signerLevee()" ${(c && c.err) ? 'disabled' : ''}>Signer</button>
-          <button class="btn btn-sec" onclick="MB.fermerFormLevee()">Annuler</button>
-        </div>
-      </div>
-    `;
-  }
-
-  return `
-    <div class="kpi-row"><span class="lbl">Vos parts</span><span class="val ${jeu.s.part_detenue < 50 ? 'warn' : 'pos'}">${(jeu.s.part_detenue||100).toFixed(0)}%</span></div>
-    ${jeu.s.tours_deficit_apres_dilution > 0 ? `<div style="background:rgba(255,122,107,0.1);border:1px solid rgba(255,122,107,0.4);color:var(--bad);padding:10px 12px;border-radius:10px;font-size:14px;margin:8px 0">⚠ ${jeu.s.tours_deficit_apres_dilution}/${CONFIG.CAPITAL.TOURS_RISQUE_PERTE} tours déficitaires avec parts < 50% : danger perte de contrôle</div>` : ''}
-    ${invList}
-    ${!lf ? `<button class="btn btn-sec" style="width:100%;margin-top:8px" onclick="MB.ouvrirFormLevee()">Lever des fonds</button>` : form}
-  `;
-}
-
 export function renderRachatsContent() {
   const sec = CONFIG.SECTEURS[jeu.s.secteur];
   const cibles = Object.entries(jeu.s.concurrents).filter(([id,c]) => c.alive);
@@ -592,71 +532,6 @@ export function renderRachatsContent() {
     ${jeu.s.rachats && jeu.s.rachats.length ? `<details style="margin-top:8px"><summary>Rachats passés (${jeu.s.rachats.length})</summary>
       ${jeu.s.rachats.map(r => `<div style="font-size:14px;padding:3px 0;color:var(--mut)">T${r.tour} · ${r.nom} racheté ${fmt(r.prix)} €</div>`).join('')}
     </details>` : ''}
-  `;
-}
-
-export function renderFinancementContent() {
-  const dette = dette_totale(jeu.s);
-  const mensTot = (jeu.s.prets || []).reduce((s,p) => s + p.mensualite, 0);
-  const pf = jeu.s.pret_form;
-
-  const pretsList = (jeu.s.prets || []).map(p => `
-    <div class="pret-row">
-      <div class="pret-info">
-        <div><b>${fmt(p.capital_initial)} €</b> <span class="small-tag">${(p.taux * 400).toFixed(2)}% an.</span>${p.impayes ? ` <span class="small-tag" style="background:rgba(255,122,107,0.2);color:var(--bad)">impayé ×${p.impayes}</span>` : ''}</div>
-        <div class="pret-sub">Restant <b>${fmt(p.capital_restant)} €</b> · ${p.trimestres_restants} trim.</div>
-      </div>
-      <div class="pret-mens">-${fmt(p.mensualite)} €<div class="pret-sub" style="color:var(--mut)">/trim.</div></div>
-    </div>
-  `).join('');
-
-  let form = '';
-  if (pf) {
-    const c = conditionsPret(jeu.s, pf.montant, pf.duree);
-    const refus = c.refus;
-    form = `
-      <div class="pret-form">
-        <div class="field">
-          <div class="field-head">
-            <span class="lbl">Montant</span>
-            <span class="val" id="pf-montant-v">${fmt(pf.montant)} €</span>
-          </div>
-          <input type="range" min="${CONFIG.PRETS.MONTANT_MIN}" max="${CONFIG.PRETS.MONTANT_MAX}" step="${CONFIG.PRETS.STEP}" value="${pf.montant}" oninput="MB.majFormPret('montant', this.value)">
-        </div>
-        <div class="field">
-          <div class="field-head">
-            <span class="lbl">Durée</span>
-            <span class="val">${pf.duree} trim. (${(pf.duree/4).toFixed(1)} an)</span>
-          </div>
-          <div class="row-t">
-            ${CONFIG.PRETS.DUREES.map(d => `<div class="chip ${pf.duree === d ? 'active':''}" onclick="MB.majFormPret('duree', ${d})">${d}</div>`).join('')}
-          </div>
-        </div>
-        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0">
-          <div class="kpi-row"><span class="lbl">Taux annuel</span><span class="val"><span id="pf-taux">${(c.taux * 400).toFixed(2)}% an.</span></span></div>
-          <div class="kpi-row"><span class="lbl">Mensualité</span><span class="val" id="pf-mens">${fmt(c.mensualite)} €/trim.</span></div>
-          <div class="kpi-row"><span class="lbl">Intérêts totaux</span><span class="val warn" id="pf-interets">${fmt(c.interets)} €</span></div>
-          <div class="kpi-row"><span class="lbl">Coût total</span><span class="val" id="pf-total">${fmt(c.total)} €</span></div>
-        </div>
-        <div class="row" style="gap:6px">
-          <button class="${refus ? 'btn btn-warn' : 'btn btn-ok'}" id="pf-btn" style="flex:1" onclick="MB.signerPret()" ${refus ? 'disabled' : ''}>${refus || 'Signer ce prêt'}</button>
-          <button class="btn btn-sec" onclick="MB.fermerFormPret()">Annuler</button>
-        </div>
-      </div>
-    `;
-  }
-
-  return `
-    ${pretsList || '<p style="color:var(--mut);font-size:14px;margin:4px 0">Aucun prêt en cours.</p>'}
-    ${jeu.s.prets && jeu.s.prets.length ? `
-      <div class="kpi-row" style="margin-top:6px;border-top:1px solid rgba(255,255,255,0.05);padding-top:8px">
-        <span class="lbl">Dette totale · charge/trim.</span>
-        <span class="val">${fmt(dette)} € · <span class="neg">-${fmt(mensTot)}</span></span>
-      </div>
-    ` : ''}
-    ${jeu.s.impayes_cumules ? `<div style="background:rgba(255,122,107,0.1);border:1px solid rgba(255,122,107,0.4);color:var(--bad);padding:10px 12px;border-radius:10px;font-size:14px;margin:8px 0">⚠ ${jeu.s.impayes_cumules} impayé(s) cumulé(s)</div>` : ''}
-    ${jeu.s.taux_marche_bonus > 0 ? `<div class="press" style="margin-top:6px"><span class="press-src">BCE</span>📈 Prime marché active : <b>+${(jeu.s.taux_marche_bonus * 400).toFixed(2)}% annuel</b> (${jeu.s.taux_marche_duree} trim. restant)</div>` : ''}
-    ${!pf ? `<button class="btn btn-sec" style="width:100%;margin-top:8px" onclick="MB.ouvrirFormPret()">Demander un prêt bancaire</button>` : form}
   `;
 }
 
@@ -734,67 +609,6 @@ export function renderInternational() {
   `;
 }
 
-export function renderCapital() {
-  const lf = jeu.s.levee_form;
-  const invList = (jeu.s.investisseurs || []).map(i => `
-    <div class="pret-row">
-      <div class="pret-info">
-        <div><b>${i.nom}</b> <span class="small-tag">T${i.tour}</span></div>
-        <div class="pret-sub">Levé : ${fmt(i.montant)} €</div>
-      </div>
-      <div class="pret-mens" style="color:var(--acc-2)">${i.part.toFixed(0)}%</div>
-    </div>
-  `).join('');
-
-  let form = '';
-  if (lf) {
-    const conf_opts = CONFIG.CAPITAL.INVESTISSEURS.map(i => `
-      <div class="chip ${lf.type === i.type ? 'active':''}" onclick="MB.majFormLevee('type', '${i.type}')" data-tt="${i.desc} Max ${i.max_part}% · prime valo ×${i.prime_valo}">${i.nom}</div>
-    `).join('');
-    const c = conditionsLevee(jeu.s, lf.pourcent, lf.type);
-    form = `
-      <div class="pret-form">
-        <div class="field">
-          <div class="field-head">
-            <span class="lbl">Type d'investisseur</span>
-          </div>
-          <div class="row-t">${conf_opts}</div>
-        </div>
-        <div class="field">
-          <div class="field-head">
-            <span class="lbl">% à vendre</span>
-            <span class="val">${lf.pourcent}%</span>
-          </div>
-          <input type="range" min="${CONFIG.CAPITAL.POURCENT_MIN}" max="${CONFIG.CAPITAL.POURCENT_MAX_TOUR}" step="1" value="${lf.pourcent}" oninput="MB.majFormLevee('pourcent', this.value)">
-        </div>
-        <div style="background:var(--card-3);border-radius:7px;padding:10px;margin:8px 0">
-          ${c && !c.err ? `
-            <div class="kpi-row"><span class="lbl">Pré-money</span><span class="val">${fmt(c.pre_money)} €</span></div>
-            <div class="kpi-row"><span class="lbl">Montant levé</span><span class="val pos">+${fmt(c.montant)} €</span></div>
-            <div class="kpi-row"><span class="lbl">Vos parts après</span><span class="val ${(jeu.s.part_detenue - lf.pourcent) < 50 ? 'warn' : ''}">${(jeu.s.part_detenue - lf.pourcent).toFixed(0)}%</span></div>
-          ` : `<p style="color:var(--bad);font-size:14px;margin:4px 0">${c?.err || "Erreur"}</p>`}
-        </div>
-        <div class="row" style="gap:6px">
-          <button class="${(c && !c.err) ? 'btn btn-ok' : 'btn btn-warn'}" style="flex:1" onclick="MB.signerLevee()" ${(c && c.err) ? 'disabled' : ''}>Signer</button>
-          <button class="btn btn-sec" onclick="MB.fermerFormLevee()">Annuler</button>
-        </div>
-      </div>
-    `;
-  }
-
-  const partsExt = partsInvestisseurs(jeu.s);
-  return `
-    <div class="card" style="margin-top:14px">
-      <h2><span class="ico"></span> Capital &amp; investisseurs</h2>
-      <div class="kpi-row"><span class="lbl">Vos parts</span><span class="val ${jeu.s.part_detenue < 50 ? 'warn' : ''}">${(jeu.s.part_detenue||100).toFixed(0)}%</span></div>
-      ${partsExt > 0 ? `<div class="kpi-row"><span class="lbl">Investisseurs externes</span><span class="val">${partsExt.toFixed(0)}%</span></div>` : ''}
-      ${jeu.s.tours_deficit_apres_dilution > 0 ? `<div class="milestone" style="background:#2a1512;border-color:var(--negatif);color:var(--negatif)">⚠ ${jeu.s.tours_deficit_apres_dilution}/${CONFIG.CAPITAL.TOURS_RISQUE_PERTE} tours déficitaires avec parts < 50% : danger de perte de contrôle</div>` : ''}
-      ${invList}
-      ${!lf ? `<button class="btn btn-sec" style="width:100%;margin-top:8px" onclick="MB.ouvrirFormLevee()">Lever des fonds</button>` : form}
-    </div>
-  `;
-}
-
 export function renderRachats() {
   const sec = CONFIG.SECTEURS[jeu.s.secteur];
   const cibles = Object.entries(jeu.s.concurrents).filter(([id,c]) => c.alive);
@@ -821,74 +635,6 @@ export function renderRachats() {
       ${jeu.s.rachats && jeu.s.rachats.length ? `<details style="margin-top:8px"><summary>Rachats passés (${jeu.s.rachats.length})</summary>
         ${jeu.s.rachats.map(r => `<div style="font-size:14px;padding:3px 0">T${r.tour} · ${r.nom} racheté ${fmt(r.prix)} € · +${fmt1(r.qualite_gain)} qualité, +${fmt(r.notoriete_gain)} notoriété</div>`).join('')}
       </details>` : ''}
-    </div>
-  `;
-}
-
-export function renderFinancement() {
-  const dette = dette_totale(jeu.s);
-  const mensTot = (jeu.s.prets || []).reduce((s,p) => s + p.mensualite, 0);
-  const pf = jeu.s.pret_form;
-
-  const pretsList = (jeu.s.prets || []).map(p => `
-    <div class="pret-row">
-      <div class="pret-info">
-        <div><b>${fmt(p.capital_initial)} €</b> <span class="small-tag">${(p.taux * 400).toFixed(2)}% an.</span>${p.impayes ? ` <span class="small-tag" style="background:var(--negatif);color:#fff">impayé ×${p.impayes}</span>` : ''}</div>
-        <div class="pret-sub">Restant <b>${fmt(p.capital_restant)} €</b> · ${p.trimestres_restants} trim.</div>
-      </div>
-      <div class="pret-mens">-${fmt(p.mensualite)} €<div class="pret-sub">/trim.</div></div>
-    </div>
-  `).join('');
-
-  let form = '';
-  if (pf) {
-    const c = conditionsPret(jeu.s, pf.montant, pf.duree);
-    const refus = c.refus;
-    form = `
-      <div class="pret-form">
-        <div class="field">
-          <div class="field-head">
-            <span class="lbl">Montant</span>
-            <span class="val" id="pf-montant-v">${fmt(pf.montant)} €</span>
-          </div>
-          <input type="range" min="${CONFIG.PRETS.MONTANT_MIN}" max="${CONFIG.PRETS.MONTANT_MAX}" step="${CONFIG.PRETS.STEP}" value="${pf.montant}" oninput="MB.majFormPret('montant', this.value)">
-        </div>
-        <div class="field">
-          <div class="field-head">
-            <span class="lbl">Durée</span>
-            <span class="val">${pf.duree} trim. (${(pf.duree/4).toFixed(1)} an)</span>
-          </div>
-          <div class="row-t">
-            ${CONFIG.PRETS.DUREES.map(d => `<div class="chip ${pf.duree === d ? 'active':''}" onclick="MB.majFormPret('duree', ${d})">${d}</div>`).join('')}
-          </div>
-        </div>
-        <div style="background:var(--card-3);border-radius:7px;padding:10px;margin:8px 0">
-          <div class="kpi-row"><span class="lbl">Taux (trim. / annuel)</span><span class="val"><span id="pf-taux">${(c.taux * 400).toFixed(2)}% an.</span></span></div>
-          <div class="kpi-row"><span class="lbl">Mensualité</span><span class="val" id="pf-mens">${fmt(c.mensualite)} €/trim.</span></div>
-          <div class="kpi-row"><span class="lbl">Intérêts totaux</span><span class="val warn" id="pf-interets">${fmt(c.interets)} €</span></div>
-          <div class="kpi-row"><span class="lbl">Coût total</span><span class="val" id="pf-total">${fmt(c.total)} €</span></div>
-        </div>
-        <div class="row" style="gap:6px">
-          <button class="${refus ? 'btn btn-warn' : 'btn btn-ok'}" id="pf-btn" style="flex:1" onclick="MB.signerPret()" ${refus ? 'disabled' : ''}>${refus || 'Signer ce prêt'}</button>
-          <button class="btn btn-sec" onclick="MB.fermerFormPret()">Annuler</button>
-        </div>
-      </div>
-    `;
-  }
-
-  return `
-    <div class="card" style="margin-top:14px">
-      <h2><span class="ico"></span> Financement</h2>
-      ${pretsList || '<p style="color:var(--mut);font-size:14px;margin:4px 0">Aucun prêt en cours.</p>'}
-      ${jeu.s.prets && jeu.s.prets.length ? `
-        <div class="kpi-row" style="margin-top:6px;border-top:1px solid var(--border);padding-top:8px">
-          <span class="lbl">Dette totale · charge/trim.</span>
-          <span class="val">${fmt(dette)} € · -${fmt(mensTot)}</span>
-        </div>
-      ` : ''}
-      ${jeu.s.impayes_cumules ? `<div class="milestone" style="background:#2a1512;border-color:var(--negatif);color:var(--negatif)">⚠ ${jeu.s.impayes_cumules} impayé(s) cumulé(s)</div>` : ''}
-      ${jeu.s.taux_marche_bonus > 0 ? `<div class="press" style="margin-top:6px">📈 Prime marché active : <b>+${(jeu.s.taux_marche_bonus * 400).toFixed(2)}% annuel</b> sur les nouveaux prêts (${jeu.s.taux_marche_duree} trim. restant)</div>` : ''}
-      ${!pf ? `<button class="btn btn-sec" style="width:100%;margin-top:8px" onclick="MB.ouvrirFormPret()">Demander un prêt bancaire</button>` : form}
     </div>
   `;
 }
@@ -1154,44 +900,3 @@ export function renderFin(main) {
 }
 
 
-export function ouvrirFormPret() {
-  jeu.s.pret_form = { montant: 50000, duree: 8 };
-  render();
-}
-
-export function fermerFormPret() {
-  jeu.s.pret_form = null;
-  render();
-}
-
-export function majFormPret(k, v) {
-  if (!jeu.s.pret_form) return;
-  jeu.s.pret_form[k] = +v;
-  // rafraîchir uniquement les valeurs du form
-  const r = conditionsPret(jeu.s, jeu.s.pret_form.montant, jeu.s.pret_form.duree);
-  const taux_an = r.taux * 4; // approximation
-  const upd = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  upd("pf-montant-v", fmt(jeu.s.pret_form.montant) + " €");
-  upd("pf-taux", (taux_an * 100).toFixed(2) + "% an.");
-  upd("pf-mens", fmt(r.mensualite) + " €/trim.");
-  upd("pf-interets", fmt(r.interets) + " €");
-  upd("pf-total", fmt(r.total) + " €");
-  const btn = document.getElementById("pf-btn");
-  if (btn) {
-    if (r.refus) { btn.disabled = true; btn.textContent = r.refus; btn.className = "btn btn-warn"; }
-    else { btn.disabled = false; btn.textContent = "Signer ce prêt"; btn.className = "btn btn-ok"; }
-  }
-}
-
-export function ouvrirFormLevee() {
-  jeu.s.levee_form = { pourcent: 15, type: "vc_early" };
-  render();
-}
-
-export function fermerFormLevee() { jeu.s.levee_form = null; render(); }
-
-export function majFormLevee(k, v) {
-  if (!jeu.s.levee_form) return;
-  jeu.s.levee_form[k] = (k === "pourcent") ? +v : v;
-  render();
-}

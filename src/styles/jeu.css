@@ -24,7 +24,7 @@
   --shadow: none; --shadow-sm: none; --shadow-glow: none;
 }
 @font-face {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: "Bricolage Grotesque";
   src: url("/polices/bricolage-grotesque.woff2") format("woff2");
   font-weight: 200 800;
   font-display: swap;
@@ -943,3 +943,46 @@ details[open] > summary::before { content: "▾ "; }
 details > *:not(summary) { margin-top: 8px; }
 details > *:last-child { margin-bottom: 8px; }
 .badge:empty { display: none; }
+
+/* ---------- Onglet Argent : personnages et négociation ---------- */
+.aide { color: var(--texte-2); font-size: 16px; margin: 0 0 14px; }
+.perso-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.perso { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: start;
+  background: var(--surface-2); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); padding: 14px; }
+.por { width: 88px; height: 88px; border-radius: var(--rayon-carte); overflow: hidden; border: 2px solid var(--bordure); flex: none; }
+.por img { display: block; width: 100%; height: 100%; }
+.who { font-weight: 800; font-size: 19px; }
+.role { color: var(--texte-3); font-size: 15px; margin: 2px 0 8px; }
+.perso .desc { font-size: 15px; color: var(--texte-2); margin: 0 0 10px; }
+.reglage { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; font-size: 15px; color: var(--texte-2); }
+.reglage label { display: flex; flex-direction: column; gap: 4px; }
+.reglage input, .reglage select { font: inherit; font-size: 16px; color: var(--texte); background: var(--fond);
+  border: 1px solid var(--bordure); border-radius: var(--rayon-ctrl); padding: 6px 8px; width: 130px; }
+.perso .offre { font-size: 15px; margin: 0 0 10px; color: var(--texte-2); }
+.perso .offre b { color: var(--texte); }
+.refus { font-size: 15px; margin: 0 0 10px; color: var(--negatif); }
+.tag { display: inline-block; font-size: 14px; padding: 1px 8px; border-radius: 6px; background: var(--bordure); color: var(--texte-2); margin-left: 4px; }
+.tag.r { background: #5a2620; color: #ffb4a8; }
+.liste { margin: 4px 0 10px; padding-left: 20px; font-size: 16px; }
+.card h3 { font-size: 16px; margin: 12px 0 4px; color: var(--texte-2); }
+
+.scene { border-color: var(--accent); scroll-margin-top: 140px; }
+.talk { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: start; }
+.talk .por { width: 150px; height: 150px; }
+.bulle { background: var(--surface-2); border: 1px solid var(--bordure); border-radius: var(--rayon-carte);
+  padding: 16px 18px; font-size: 18px; line-height: 1.45; margin: 4px 0 12px; }
+.conditions { margin: 0 0 12px; padding-left: 20px; font-size: 15px; color: var(--texte-2); }
+.choix { display: block; width: 100%; text-align: left; font: inherit; font-size: 17px; color: var(--texte);
+  background: var(--fond); border: 1px solid var(--bordure); border-radius: var(--rayon-ctrl);
+  padding: 12px 16px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.15s; }
+.choix:hover { border-color: var(--accent); }
+.choix-principal { border-color: var(--accent); }
+
+@media (max-width: 600px) {
+  .talk { grid-template-columns: 1fr; gap: 12px; }
+  .talk .por { width: 96px; height: 96px; }
+  .perso-grille { grid-template-columns: 1fr; }
+  .perso { grid-template-columns: 64px 1fr; }
+  .perso .por { width: 64px; height: 64px; }
+  .reglage input, .reglage select { width: 120px; }
+}

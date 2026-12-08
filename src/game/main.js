@@ -3,14 +3,14 @@ import { jeu } from "./ui/etat-ui.js";
 import { render, toast } from "./ui/vues.js";
 import { sauver, charger } from "./sauvegarde.js";
 import { initPartie, jouerTour, repondreDilemme, valorisation } from "./moteur/partie.js";
-import { signerPret } from "./moteur/prets.js";
-import { signerLevee } from "./moteur/levees.js";
+import { accepterOffreOrsini, refuserOffreOrsini } from "./moteur/levees.js";
+import { ouvrirNegociation, repondreNegociation } from "./moteur/negociation.js";
+import { demande } from "./ui/argent.js";
 import { accepterCollab } from "./moteur/collabs.js";
 import { ouvrirPays } from "./moteur/international.js";
 import { proposerRachat, prixRachatPropose } from "./moteur/rachats.js";
 import { CONFIG } from "./donnees/config.js";
 import { fmt } from "./format.js";
-import * as vues from "./ui/vues.js";
 
 function apres(resultat) {
   if (resultat && resultat.raison) toast(resultat.raison);
@@ -51,20 +51,29 @@ const MB = {
     return apres();
   },
   majDecision(cle, valeur) { jeu.s.decisions[cle] = valeur; sauver(jeu.s); },
-  ouvrirFormPret: vues.ouvrirFormPret,
-  fermerFormPret: vues.fermerFormPret,
-  majFormPret: vues.majFormPret,
-  ouvrirFormLevee: vues.ouvrirFormLevee,
-  fermerFormLevee: vues.fermerFormLevee,
-  majFormLevee: vues.majFormLevee,
-  signerPret() {
-    const f = jeu.s.pret_form; if (!f) return;
-    return apres(signerPret(jeu.s, f.montant, f.duree));
+  majDemande(id, cle, valeur) {
+    demande(id)[cle] = +valeur;
+    render();
   },
-  signerLevee() {
-    const f = jeu.s.levee_form; if (!f) return;
-    return apres(signerLevee(jeu.s, f.pourcent, f.type));
+  negocier(id) {
+    const r = ouvrirNegociation(jeu.s, id, { ...demande(id) });
+    jeu.replique = null;
+    if (!r.options.length) toast(r.replique);
+    sauver(jeu.s);
+    render();
+    document.querySelector(".scene")?.scrollIntoView?.({ block: "start" });
   },
+  repondre(optionId) {
+    const r = repondreNegociation(jeu.s, optionId);
+    jeu.replique = jeu.s.negociation ? r.message : null;
+    return apres({ message: r.message });
+  },
+  accepterOrsini() {
+    if (!confirm("Vendre votre entreprise au groupe Orsini ? La partie sera terminée.")) return;
+    accepterOffreOrsini(jeu.s);
+    return apres();
+  },
+  refuserOrsini() { refuserOffreOrsini(jeu.s); return apres(); },
   accepterCollab(id) { return apres(accepterCollab(jeu.s, id)); },
   ouvrirPays(id) {
     const cfg = CONFIG.PAYS[id];

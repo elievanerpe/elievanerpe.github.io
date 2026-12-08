@@ -986,3 +986,46 @@ details > *:last-child { margin-bottom: 8px; }
   .perso .por { width: 64px; height: 64px; }
   .reglage input, .reglage select { width: 120px; }
 }
+
+/* ---------- Onglet Tribunal ---------- */
+.lbl { font-size: 14px; color: var(--texte-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.card h2.proces-titre { font-size: 22px; margin: 4px 0 10px; text-transform: none; letter-spacing: normal; color: var(--texte); }
+.avocats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.avocat { background: var(--surface-2); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); padding: 14px; }
+.avocat .desc { font-size: 15px; color: var(--texte-2); margin: 4px 0 8px; }
+.avocat .offre { font-size: 15px; margin: 0 0 10px; color: var(--texte-2); }
+.court { display: flex; justify-content: center; gap: 26px; margin: 10px 0 16px; }
+.court .por { width: 120px; height: 120px; }
+.court .cap { text-align: center; font-size: 14px; color: var(--texte-3); margin-top: 6px; }
+.chances { font-size: 16px; color: var(--texte-2); }
+.verdict { text-align: center; padding: 8px 0 4px; }
+.verdict .v { font-size: 30px; font-weight: 800; margin: 6px 0; }
+.verdict p { color: var(--texte-2); }
+.pos { color: var(--positif); } .neg { color: var(--negatif); }
+.encart-droit { background: var(--surface-2); border-left: 4px solid var(--accent); padding: 14px 16px;
+  border-radius: 6px; font-size: 16px; color: #d4dde6; margin-top: 14px; line-height: 1.5; }
+.encart-droit b { color: var(--accent); }
+.encart-droit a { color: var(--accent); margin-left: 4px; }
+.alerte-texte { font-size: 18px; margin: 6px 0 12px; }
+.tab .badge { display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 4px; border-radius: 6px;
+  background: var(--negatif); color: #16202b; font-size: 14px; font-weight: 800; text-align: center; }
+@media (max-width: 600px) {
+  .court .por { width: 88px; height: 88px; }
+  .verdict .v { font-size: 24px; }
+}
+
+/* ---------- Onglets : Plateau, Argent, Tribunal sur ordinateur ; tous sur mobile ---------- */
+.tabs { display: flex; flex-wrap: wrap; }
+.tab-mobile { display: none; }
+.vue-argent .grid-plateau, .vue-argent .col-plateau,
+.vue-tribunal .grid-plateau, .vue-tribunal .col-plateau { display: none; }
+@media (min-width: 1001px) {
+  .tabs { max-width: 520px; }
+}
+@media (max-width: 1000px) {
+  .tab-mobile { display: block; }
+  .tab-bureau { display: none; }
+}
+@media (max-width: 600px) {
+  .tab { flex: 1 1 30%; }
+}

@@ -1,6 +1,7 @@
 // Rendu du jeu (porté de l'ancien index.html). Les actions sont dans main.js (window.MB).
 import { CONFIG } from "../donnees/config.js";
 import { renderArgent } from "./argent.js";
+import { renderTribunal, procesOuverts } from "./tribunal.js";
 import { fmt, fmt1 } from "../format.js";
 import { jeu } from "./etat-ui.js";
 import { sauver } from "../sauvegarde.js";
@@ -183,17 +184,20 @@ export function renderJeu(main) {
   const dil = dilemmeActif(jeu.s);
 
   main.innerHTML = `
+    <div class="vue vue-${['argent','tribunal'].includes(jeu.onglet) ? jeu.onglet : 'plateau'}">
     <div class="tabs">
-      <button class="tab ${jeu.onglet==='dashboard'?'active':''}" onclick="MB.switchTab('dashboard')">Tableau</button>
-      <button class="tab ${jeu.onglet==='decisions'?'active':''}" onclick="MB.switchTab('decisions')">Décisions</button>
-      <button class="tab ${jeu.onglet==='argent'?'active':''}" onclick="MB.switchTab('argent')">Argent</button>
-      <button class="tab ${jeu.onglet==='bilan'?'active':''}" onclick="MB.switchTab('bilan')">Bilan</button>
-      <button class="tab ${jeu.onglet==='journal'?'active':''}" onclick="MB.switchTab('journal')">Journal</button>
+      <button class="tab tab-bureau ${['argent','tribunal'].includes(jeu.onglet)?'':'active'}" data-onglet="plateau" onclick="MB.switchTab('dashboard')">Plateau</button>
+      <button class="tab tab-mobile ${jeu.onglet==='dashboard'?'active':''}" data-onglet="dashboard" onclick="MB.switchTab('dashboard')">Tableau</button>
+      <button class="tab tab-mobile ${jeu.onglet==='decisions'?'active':''}" data-onglet="decisions" onclick="MB.switchTab('decisions')">Décisions</button>
+      <button class="tab ${jeu.onglet==='argent'?'active':''}" data-onglet="argent" onclick="MB.switchTab('argent')">Argent</button>
+      <button class="tab ${jeu.onglet==='tribunal'?'active':''}" data-onglet="tribunal" onclick="MB.switchTab('tribunal')">Tribunal <span class="badge">${procesOuverts(jeu.s).length || ''}</span></button>
+      <button class="tab tab-mobile ${jeu.onglet==='bilan'?'active':''}" data-onglet="bilan" onclick="MB.switchTab('bilan')">Bilan</button>
+      <button class="tab tab-mobile ${jeu.onglet==='journal'?'active':''}" data-onglet="journal" onclick="MB.switchTab('journal')">Journal</button>
     </div>
 
     ${dil ? renderDilemme(dil) : ''}
 
-    <div class="grid">
+    <div class="grid grid-plateau">
       <div class="col ${jeu.onglet==='dashboard'?'show':''}">
         ${renderDashboard(sec, dernier)}
         ${renderConcurrents(sec)}
@@ -210,9 +214,13 @@ export function renderJeu(main) {
       <div class="col ${jeu.onglet==='argent'?'show':''} full">
         ${jeu.onglet==='argent' ? renderArgent() : ''}
       </div>
-      <div class="col ${jeu.onglet==='journal'?'show':''} full">
+      <div class="col ${jeu.onglet==='tribunal'?'show':''} full">
+        ${jeu.onglet==='tribunal' ? renderTribunal() : ''}
+      </div>
+      <div class="col col-plateau ${jeu.onglet==='journal'?'show':''} full">
         ${renderPresse()}
       </div>
+    </div>
     </div>
   `;
   // bind sliders

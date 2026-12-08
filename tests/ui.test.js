@@ -59,3 +59,43 @@ test('négocier une levée avec Claire Dumas', () => {
   cliquer(main.querySelectorAll('.choix')[0]);
   expect(window.MB.etat().investisseurs.some(i => i.investisseurId === 'dumas')).toBe(true);
 });
+
+test('le badge de l onglet Tribunal compte les procès non clos', async () => {
+  const { declencherProces } = await import('../src/game/moteur/proces.js');
+  const s = window.MB.etat();
+  s.proces = [];
+  declencherProces(s, 'prudhommes');
+  declencherProces(s, 'pub_trompeuse');
+  window.MB.onglet('tribunal');
+  expect(document.querySelector('.tab[data-onglet="tribunal"] .badge').textContent).toBe('2');
+});
+
+test('un procès en attente propose 3 avocats avec leurs frais', () => {
+  const main = document.getElementById('main');
+  const carte = main.querySelector('.proces');
+  expect(carte.querySelectorAll('.avocat').length).toBe(3);
+  expect(carte.textContent).toMatch(/12\s000\s€/);
+  cliquer(carte.querySelector('.avocat[data-id="avocat_cabinet"] button'));
+  expect(window.MB.etat().proces[0].avocatId).toBe('avocat_cabinet');
+});
+
+test('un verdict affiche l encart « Le droit, en bref »', async () => {
+  const { TYPES_PROCES } = await import('../src/game/donnees/proces.js');
+  const p = window.MB.etat().proces[0];
+  p.statut = 'verdict'; p.verdict = { gagne: false, montant: -18000 }; p.tour_verdict = window.MB.etat().tour;
+  window.MB.onglet('tribunal');
+  const enc = document.querySelector('.proces .encart-droit');
+  expect(enc.textContent).toContain(TYPES_PROCES.find(t => t.id === p.typeId).droit.slice(0, 40));
+  expect(document.querySelector('.proces').textContent).toContain('Faire appel');
+});
+
+test('une alerte de concurrence propose trois choix', () => {
+  const s = window.MB.etat();
+  const cid = Object.keys(s.concurrents)[0];
+  s.alertes = [{ id: 'denigrement-x', type: 'denigrement', concurrentId: cid, tour: s.tour }];
+  window.MB.onglet('tribunal');
+  const a = document.querySelector('.alerte');
+  expect(a.querySelectorAll('button').length).toBe(3);
+  cliquer(a.querySelectorAll('button')[2]);
+  expect(window.MB.etat().alertes).toHaveLength(0);
+});

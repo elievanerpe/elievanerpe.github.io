@@ -6,6 +6,7 @@ import { initPartie, jouerTour, repondreDilemme, valorisation } from "./moteur/p
 import { accepterOffreOrsini, refuserOffreOrsini } from "./moteur/levees.js";
 import { ouvrirNegociation, repondreNegociation } from "./moteur/negociation.js";
 import { demande } from "./ui/argent.js";
+import { choisirAvocat, proposerAmiable, faireAppel, envoyerMiseEnDemeure, assigner, ignorerAlerte } from "./moteur/proces.js";
 import { accepterCollab } from "./moteur/collabs.js";
 import { ouvrirPays } from "./moteur/international.js";
 import { proposerRachat, prixRachatPropose } from "./moteur/rachats.js";
@@ -73,6 +74,21 @@ const MB = {
     accepterOffreOrsini(jeu.s);
     return apres();
   },
+  avocat(procesId, avocatId) { return apres(choisirAvocat(jeu.s, procesId, avocatId).ok ? { message: "Avocat choisi." } : null); },
+  amiable(procesId) {
+    const r = proposerAmiable(jeu.s, procesId);
+    return apres({ message: r.accepte ? `Accord trouvé : ${fmt(r.cout)} €.` : "L'autre partie refuse l'accord. Le procès continue." });
+  },
+  appel(procesId) {
+    const r = faireAppel(jeu.s, procesId);
+    return apres(r.ok ? { message: "Appel lancé : deux trimestres de plus." } : { raison: r.raison });
+  },
+  miseEnDemeure(alerteId) {
+    const r = envoyerMiseEnDemeure(jeu.s, alerteId);
+    return apres({ message: r.succes ? "Le concurrent recule et réduit sa publicité." : "Le concurrent ignore votre lettre." });
+  },
+  assigner(alerteId) { assigner(jeu.s, alerteId); return apres({ message: "Procès lancé. Choisissez un avocat." }); },
+  ignorer(alerteId) { ignorerAlerte(jeu.s, alerteId); return apres(); },
   refuserOrsini() { refuserOffreOrsini(jeu.s); return apres(); },
   accepterCollab(id) { return apres(accepterCollab(jeu.s, id)); },
   ouvrirPays(id) {

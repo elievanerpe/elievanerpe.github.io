@@ -1,0 +1,30 @@
+---
+import '../styles/jeu.css';
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jouer à Ma Boîte, le simulateur de startup</title>
+  <meta name="description" content="Montez votre boîte avec 50 000 € : prix, pub, équipe, banquiers, investisseurs et procès. Gratuit, dans le navigateur.">
+</head>
+<body>
+  <header>
+    <div class="hdr-left">
+      <h1>Ma Boîte</h1>
+      <span class="hdr-sub" id="hdr-sub">Nouvelle partie</span>
+    </div>
+    <div class="hdr-right">
+      <span id="hdr-cash" class="badge"></span>
+      <button class="btn btn-sec btn-xs" onclick="MB.nouvellePartie()">Nouvelle partie</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div class="toast" id="toast"></div>
+  <div class="tooltip" id="tooltip"></div>
+  <script>
+    import '../game/main.js';
+  </script>
+</body>
+</html>

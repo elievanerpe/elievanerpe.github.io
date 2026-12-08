@@ -1,0 +1,42 @@
+---
+import Site from '../../layouts/Site.astro';
+import { parSorte } from '../../game/donnees/personnages.js';
+
+const groupes = [
+  { sorte: 'banquier', titre: 'Les banquiers', intro: 'Ils vous prêtent de l\'argent, chacun avec sa règle.' },
+  { sorte: 'investisseur', titre: 'Les investisseurs', intro: 'Ils entrent au capital en échange de parts de votre boîte.' },
+  { sorte: 'avocat', titre: 'Les avocats', intro: 'Ils vous défendent au tribunal, plus ou moins cher.' },
+];
+---
+<Site titre="Les personnages" description="Banquiers, investisseurs et avocats de Ma Boîte : leur caractère, leur règle du jeu et comment les convaincre." image="/og/personnages.png">
+  <div class="conteneur">
+    <h1>Les personnages</h1>
+    <p class="chapeau">Dans Ma Boîte, on n'emprunte pas à une banque anonyme : on négocie avec des personnes, qui se souviennent de la façon dont vous les traitez.</p>
+    {groupes.map(g => (
+      <section>
+        <h2>{g.titre}</h2>
+        <p class="discret">{g.intro}</p>
+        <ul class="galerie">
+          {parSorte(g.sorte).map(p => (
+            <li>
+              <a href={`/personnages/${p.id}/`}>
+                <img src={`/portraits/${p.id}.svg`} alt={`Portrait de ${p.nom}`} width="160" height="160" loading="lazy" />
+                <span class="nom">{p.nom}</span>
+                <span class="role">{p.role}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Site>
+
+<style>
+  .galerie { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+  .galerie a { display: block; color: var(--texte); text-decoration: none; }
+  .galerie img { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--rayon-carte); border: 2px solid var(--bordure); transition: border-color .15s; }
+  .galerie a:hover img { border-color: var(--accent); }
+  .nom { display: block; font-weight: 800; margin-top: 8px; font-size: 17px; }
+  .role { display: block; color: var(--texte-3); font-size: 15px; }
+</style>

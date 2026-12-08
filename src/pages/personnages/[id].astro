@@ -1,0 +1,59 @@
+---
+import Site from '../../layouts/Site.astro';
+import { PERSONNAGES } from '../../game/donnees/personnages.js';
+
+export function getStaticPaths() {
+  return PERSONNAGES.filter(p => p.sorte !== 'juge').map(p => ({ params: { id: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const GUIDE = {
+  banquier: { id: 'pret-ou-levee-de-fonds', titre: 'Prêt ou levée de fonds : que choisir ?' },
+  investisseur: { id: 'pret-ou-levee-de-fonds', titre: 'Prêt ou levée de fonds : que choisir ?' },
+  avocat: { id: 'prud-hommes', titre: "Les prud'hommes expliqués simplement" },
+};
+const SORTE = { banquier: 'Banquier', investisseur: 'Investisseur', avocat: 'Avocat' };
+const guide = GUIDE[p.sorte];
+const autres = PERSONNAGES.filter(x => x.sorte === p.sorte && x.id !== p.id);
+---
+<Site titre={p.nom} description={`${p.role}. ${p.description}`.slice(0, 160)} image={`/og/personnages/${p.id}.png`}>
+  <div class="conteneur">
+    <p class="etiquette"><a href="/personnages">Personnages</a> · {SORTE[p.sorte]}</p>
+    <div class="fiche">
+      <img src={`/portraits/${p.id}.svg`} alt={`Portrait de ${p.nom}`} width="240" height="240" />
+      <div>
+        <h1>{p.nom}</h1>
+        <p class="role">{p.role} · {p.caractere}</p>
+        <p class="description">{p.description}</p>
+        {p.vereux && <p class="avertissement"><b>Attention :</b> ce personnage est véreux. Son offre a l'air avantageuse, mais elle peut se retourner contre vous.</p>}
+      </div>
+    </div>
+    <section class="prose">
+      <h2>Comment le convaincre</h2>
+      <p>{p.conseil}</p>
+      <h2>Pour aller plus loin</h2>
+      <p>Le guide <a href={`/guides/${guide.id}/`}>{guide.titre}</a> explique ce qui se cache derrière ce personnage dans la vraie vie.</p>
+      <p><a class="bouton" href="/jouer">Le rencontrer dans le jeu</a></p>
+    </section>
+    <section>
+      <h2>Les autres {SORTE[p.sorte].toLowerCase()}s</h2>
+      <ul class="autres">{autres.map(a => <li><a href={`/personnages/${a.id}/`}>{a.nom}</a> <span class="discret">{a.role}</span></li>)}</ul>
+    </section>
+  </div>
+</Site>
+
+<style>
+  .etiquette a { color: var(--texte-3); }
+  .fiche { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: start; margin: 12px 0 8px; }
+  .fiche img { width: 240px; height: 240px; border-radius: var(--rayon-carte); border: 2px solid var(--bordure); }
+  .role { color: var(--texte-2); font-size: 19px; margin: 0 0 12px; }
+  .description { font-size: 20px; margin: 0 0 16px; }
+  .avertissement { background: #5a2620; color: #ffd6cf; border-radius: var(--rayon-ctrl); padding: 12px 16px; margin: 0; }
+  .avertissement b { color: #ffb4a8; }
+  .autres { padding-left: 1.2em; }
+  .autres li { margin: 6px 0; }
+  @media (max-width: 640px) {
+    .fiche { grid-template-columns: 1fr; gap: 16px; }
+    .fiche img { width: 160px; height: 160px; }
+  }
+</style>

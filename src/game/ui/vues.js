@@ -99,7 +99,7 @@ export function renderAccueil(main) {
         <div class="row" id="difficultes"></div>
       </div>
 
-      ${sauve ? '<div style="text-align:center;margin-top:28px"><button class="btn btn-sec" onclick="MB.reprendre()">↻ Reprendre la partie sauvegardée</button></div>' : ''}
+      ${sauve ? '<div style="text-align:center;margin-top:28px"><button class="btn btn-sec" onclick="MB.reprendre()">Reprendre la partie sauvegardée</button></div>' : ''}
     </div>
   `;
   let secteurSelected = null;
@@ -162,7 +162,7 @@ export function renderAccueil(main) {
         </div>
       </div>
       <p>${df.desc}</p>
-      <div class="diff-cta">Lancer la partie ▶</div>
+      <div class="diff-cta">Lancer la partie </div>
     `;
     el.onclick = () => {
       if (!secteurSelected) { toast("Choisissez un secteur d'abord"); return; }
@@ -184,10 +184,10 @@ export function renderJeu(main) {
 
   main.innerHTML = `
     <div class="tabs">
-      <button class="tab ${jeu.onglet==='dashboard'?'active':''}" onclick="MB.switchTab('dashboard')">📊 Tableau</button>
-      <button class="tab ${jeu.onglet==='decisions'?'active':''}" onclick="MB.switchTab('decisions')">🎛️ Décisions</button>
-      <button class="tab ${jeu.onglet==='bilan'?'active':''}" onclick="MB.switchTab('bilan')">📋 Bilan</button>
-      <button class="tab ${jeu.onglet==='journal'?'active':''}" onclick="MB.switchTab('journal')">📰 Journal</button>
+      <button class="tab ${jeu.onglet==='dashboard'?'active':''}" onclick="MB.switchTab('dashboard')">Tableau</button>
+      <button class="tab ${jeu.onglet==='decisions'?'active':''}" onclick="MB.switchTab('decisions')">Décisions</button>
+      <button class="tab ${jeu.onglet==='bilan'?'active':''}" onclick="MB.switchTab('bilan')">Bilan</button>
+      <button class="tab ${jeu.onglet==='journal'?'active':''}" onclick="MB.switchTab('journal')">Journal</button>
     </div>
 
     ${dil ? renderDilemme(dil) : ''}
@@ -228,7 +228,7 @@ export function renderDashboard(sec, dernier) {
 
   return `
     <div class="card accent-gold">
-      <h2><span class="ico">${sec.ico}</span> ${jeu.s.nom}<span class="small-tag">${sec.nom}</span>${jeu.s.difficulte_id ? `<span class="small-tag diff-tag-${jeu.s.difficulte_id}">${(CONFIG.DIFFICULTES.find(d=>d.id===jeu.s.difficulte_id)||{}).ico || ''} ${(CONFIG.DIFFICULTES.find(d=>d.id===jeu.s.difficulte_id)||{}).nom || ''}</span>`:''}</h2>
+      <h2>${jeu.s.nom}<span class="small-tag">${sec.nom}</span>${jeu.s.difficulte_id ? `<span class="small-tag diff-tag-${jeu.s.difficulte_id}">${(CONFIG.DIFFICULTES.find(d=>d.id===jeu.s.difficulte_id)||{}).nom || ''}</span>`:''}</h2>
 
       ${jeu.s.duree_id === "sandbox" ? '' : `
         <div class="progress-trim" data-tt="Avancement de la partie : ${jeu.s.tour-1}/${jeu.s.duree_max} trimestres joués">
@@ -279,7 +279,7 @@ export function renderDashboard(sec, dernier) {
         <div class="kpi-grid kpi-grid-2">
           <div class="kpi-box" data-tt="Qualité produit : monte avec la R&D (bonus tech), se déprécie lentement.">
             <div class="lbl">Qualité</div>
-            <div class="val">${fmt1(jeu.s.qualite)}<span style="font-size:12px;color:var(--mut);font-weight:500"> /100</span></div>
+            <div class="val">${fmt1(jeu.s.qualite)}<span style="font-size:14px;color:var(--mut);font-weight:500"> /100</span></div>
           </div>
           <div class="kpi-box" data-tt="Notoriété : monte avec la pub, se déprécie à chaque tour.">
             <div class="lbl">Notoriété</div>
@@ -310,15 +310,15 @@ export function renderDashboard(sec, dernier) {
         <details><summary>Jalons · ${jeu.s.milestones_atteints.length}/${CONFIG.MILESTONES.length}</summary>
           ${jeu.s.milestones_atteints.map(id => {
             const m = CONFIG.MILESTONES.find(x => x.id === id);
-            return `<div style="font-size:12px;padding:4px 0;color:var(--ok-2)">✓ ${m ? m.nom : id}</div>`;
+            return `<div style="font-size:14px;padding:4px 0;color:var(--ok-2)">✓ ${m ? m.nom : id}</div>`;
           }).join('')}
         </details>` : ''}
 
       ${(jeu.s.duree_id === "sandbox" || (jeu.s.duree_id !== "sprint" && jeu.s.tour > 20)) ? `
         <details style="margin-top:12px">
           <summary>Terminer la partie maintenant</summary>
-          <p style="font-size:12px;color:var(--mut);margin:6px 0 10px">Fige votre score et termine la partie immédiatement.</p>
-          <button class="btn btn-sec" style="width:100%" onclick="MB.terminerPartie()">🏁 Terminer et calculer le score</button>
+          <p style="font-size:14px;color:var(--mut);margin:6px 0 10px">Fige votre score et termine la partie immédiatement.</p>
+          <button class="btn btn-sec" style="width:100%" onclick="MB.terminerPartie()">Terminer et calculer le score</button>
         </details>
       ` : ''}
     </div>
@@ -330,7 +330,7 @@ export function renderDashboard(sec, dernier) {
 export function renderConcurrents(sec) {
   return `
     <div class="card">
-      <h2><span class="ico">🎯</span> Concurrents</h2>
+      <h2><span class="ico"></span> Concurrents</h2>
       ${Object.values(jeu.s.concurrents).filter(c=>c.alive).map(c => `
         <div class="compet-row" data-tt="${c.personnalite || CONFIG.CONCURRENTS[Object.keys(CONFIG.CONCURRENTS).find(k=>CONFIG.CONCURRENTS[k].nom===c.nom)]?.personnalite || ''}">
           <div class="compet-info">
@@ -358,20 +358,20 @@ export function renderDecisions(sec, d) {
   const prev = previewTour(jeu.s);
   return `
     <div class="card">
-      <h2><span class="ico">🎛️</span> Décisions · T${jeu.s.tour}</h2>
+      <h2><span class="ico"></span> Décisions · T${jeu.s.tour}</h2>
 
       <div class="field">
         <div class="field-head">
-          <span class="lbl" data-tt="Prix de vente par unité. Impact fort sur part de marché (élasticité ${sec.elasticite}).">💰 Prix</span>
+          <span class="lbl" data-tt="Prix de vente par unité. Impact fort sur part de marché (élasticité ${sec.elasticite}).">Prix</span>
           <span class="val" id="v-prix">${fmt(d.prix)} €</span>
         </div>
         <input type="range" id="i-prix" min="${sec.prix_min}" max="${sec.prix_max}" step="1" value="${d.prix}">
-        <div class="hint">Coût unit. ${fmt(sec.cout_unitaire)} € — marge brute <b id="v-marge">${fmt(d.prix - sec.cout_unitaire)} €</b> · ref ${fmt(sec.prix_ref)} €</div>
+        <div class="hint">Coût unit. ${fmt(sec.cout_unitaire)} € : marge brute <b id="v-marge">${fmt(d.prix - sec.cout_unitaire)} €</b> · ref ${fmt(sec.prix_ref)} €</div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <span class="lbl" data-tt="Budget total réparti sur 4 canaux ci-dessous. Chaque canal a son efficacité propre.">📢 Budget pub total</span>
+          <span class="lbl" data-tt="Budget total réparti sur 4 canaux ci-dessous. Chaque canal a son efficacité propre.">Budget pub total</span>
           <span class="val">${fmt(totalPub)} €</span>
         </div>
         <div class="pub-mix">
@@ -389,15 +389,15 @@ export function renderDecisions(sec, d) {
 
       <div class="field">
         <div class="field-head">
-          <span class="lbl" data-tt="Chaque profil apporte des bonus spécifiques. Tech : qualité. Commercial : ventes. Marketing : efficacité pub. Ops : capacité + baisse coût.">👥 Équipe</span>
+          <span class="lbl" data-tt="Chaque profil apporte des bonus spécifiques. Tech : qualité. Commercial : ventes. Marketing : efficacité pub. Ops : capacité + baisse coût.">Équipe</span>
           <span class="val">${equipe_total_fn(jeu.s)} pers.</span>
         </div>
         <div class="team-grid">
           ${Object.entries(CONFIG.PROFILS).map(([p, cfg]) => `
-            <div class="team-box" data-tt="${cfg.nom} — ${fmt(cfg.salaire)} €/trim, capacité ${cfg.capacite}/pers. ${cfg.bonus_qualite?'Qualité +'+cfg.bonus_qualite+'/pers.':''} ${cfg.bonus_vente?'Ventes +'+(cfg.bonus_vente*100).toFixed(0)+'%/pers.':''} ${cfg.bonus_pub?'Pub +'+(cfg.bonus_pub*100).toFixed(0)+'%/pers.':''} ${cfg.bonus_cout?'Coût '+(cfg.bonus_cout*100).toFixed(1)+'%/pers.':''}">
+            <div class="team-box" data-tt="${cfg.nom} : ${fmt(cfg.salaire)} €/trim, capacité ${cfg.capacite}/pers. ${cfg.bonus_qualite?'Qualité +'+cfg.bonus_qualite+'/pers.':''} ${cfg.bonus_vente?'Ventes +'+(cfg.bonus_vente*100).toFixed(0)+'%/pers.':''} ${cfg.bonus_pub?'Pub +'+(cfg.bonus_pub*100).toFixed(0)+'%/pers.':''} ${cfg.bonus_cout?'Coût '+(cfg.bonus_cout*100).toFixed(1)+'%/pers.':''}">
               <div class="tname">${cfg.ico} ${cfg.nom}</div>
               <div class="tctrl">
-                <div class="tcount">${jeu.s.equipe[p]}<span style="font-size:11px;color:var(--acc-2);margin-left:4px">${d.embauche[p]>0?'+':''}${d.embauche[p]||''}</span></div>
+                <div class="tcount">${jeu.s.equipe[p]}<span style="font-size:14px;color:var(--acc-2);margin-left:4px">${d.embauche[p]>0?'+':''}${d.embauche[p]||''}</span></div>
                 <div class="tbtns">
                   <button class="tbtn" data-emb="${p}" data-val="-1" ${jeu.s.equipe[p]+d.embauche[p]<=0?'disabled':''}>−</button>
                   <button class="tbtn" data-emb="${p}" data-val="1">+</button>
@@ -411,7 +411,7 @@ export function renderDecisions(sec, d) {
 
       <div class="field">
         <div class="field-head">
-          <span class="lbl" data-tt="Argent dépensé pour améliorer la qualité (qui se déprécie à chaque tour).">🔬 Invest. produit (R&D)</span>
+          <span class="lbl" data-tt="Argent dépensé pour améliorer la qualité (qui se déprécie à chaque tour).">Invest. produit (R&D)</span>
           <span class="val" id="v-inv">${fmt(d.invest_produit)} €</span>
         </div>
         <input type="range" id="i-inv" min="0" max="30000" step="500" value="${d.invest_produit}">
@@ -430,7 +430,7 @@ export function renderDecisions(sec, d) {
       </div>
       ` : ''}
 
-      <button class="btn btn-ok" style="width:100%;margin-top:14px;padding:14px;font-size:15px" onclick="MB.validerTour()">Valider le trimestre ▶</button>
+      <button class="btn btn-ok" style="width:100%;margin-top:14px;padding:14px;font-size:17px" onclick="MB.validerTour()">Valider le trimestre </button>
     </div>
     ${renderCroissance()}
   `;
@@ -443,23 +443,23 @@ export function renderCroissance() {
   const hasCollabs = jeu.s.collabs_offertes && jeu.s.collabs_offertes.length;
   const nbExt = 100 - jeu.s.part_detenue;
   return `
-    ${hasCollabs ? `<div class="card accent-pink" style="margin-top:14px"><h2><span class="ico">🤝</span> Collaborations proposées</h2>${renderCollabsContent()}</div>` : ''}
+    ${hasCollabs ? `<div class="card accent-pink" style="margin-top:14px"><h2><span class="ico"></span> Collaborations proposées</h2>${renderCollabsContent()}</div>` : ''}
     <div class="card accent-cyan" style="margin-top:14px">
-      <h2><span class="ico">🚀</span> Croissance &amp; financement</h2>
+      <h2><span class="ico"></span> Croissance &amp; financement</h2>
       <details ${(hasPrets || jeu.s.pret_form) ? 'open' : ''}>
-        <summary>💳 Prêts bancaires${hasPrets ? ` · ${jeu.s.prets.length} actif` + (jeu.s.prets.length>1?'s':'') : ''}</summary>
+        <summary>Prêts bancaires${hasPrets ? ` · ${jeu.s.prets.length} actif` + (jeu.s.prets.length>1?'s':'') : ''}</summary>
         ${renderFinancementContent()}
       </details>
       <details ${(hasInvest || jeu.s.levee_form) ? 'open' : ''}>
-        <summary>📈 Investisseurs${hasInvest ? ` · ${nbExt.toFixed(0)}% externe` : ''}</summary>
+        <summary>Investisseurs${hasInvest ? ` · ${nbExt.toFixed(0)}% externe` : ''}</summary>
         ${renderCapitalContent()}
       </details>
       <details>
-        <summary>🎯 Racheter un concurrent</summary>
+        <summary>Racheter un concurrent</summary>
         ${renderRachatsContent()}
       </details>
       <details ${hasPays ? 'open' : ''}>
-        <summary>🌍 International${hasPays ? ` · ${Object.keys(jeu.s.pays_ouverts).length} marché` + (Object.keys(jeu.s.pays_ouverts).length>1?'s':'') : ''}</summary>
+        <summary>International${hasPays ? ` · ${Object.keys(jeu.s.pays_ouverts).length} marché` + (Object.keys(jeu.s.pays_ouverts).length>1?'s':'') : ''}</summary>
         ${renderInternationalContent()}
       </details>
     </div>
@@ -550,7 +550,7 @@ export function renderCapitalContent() {
             <div class="kpi-row"><span class="lbl">Pré-money</span><span class="val">${fmt(c.pre_money)} €</span></div>
             <div class="kpi-row"><span class="lbl">Montant levé</span><span class="val pos">+${fmt(c.montant)} €</span></div>
             <div class="kpi-row"><span class="lbl">Vos parts après</span><span class="val ${(jeu.s.part_detenue - lf.pourcent) < 50 ? 'warn' : ''}">${(jeu.s.part_detenue - lf.pourcent).toFixed(0)}%</span></div>
-          ` : `<p style="color:var(--bad);font-size:12px;margin:4px 0">${c?.err || "Erreur"}</p>`}
+          ` : `<p style="color:var(--bad);font-size:14px;margin:4px 0">${c?.err || "Erreur"}</p>`}
         </div>
         <div class="row" style="gap:6px">
           <button class="${(c && !c.err) ? 'btn btn-ok' : 'btn btn-warn'}" style="flex:1" onclick="MB.signerLevee()" ${(c && c.err) ? 'disabled' : ''}>Signer</button>
@@ -562,7 +562,7 @@ export function renderCapitalContent() {
 
   return `
     <div class="kpi-row"><span class="lbl">Vos parts</span><span class="val ${jeu.s.part_detenue < 50 ? 'warn' : 'pos'}">${(jeu.s.part_detenue||100).toFixed(0)}%</span></div>
-    ${jeu.s.tours_deficit_apres_dilution > 0 ? `<div style="background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.4);color:var(--bad);padding:10px 12px;border-radius:10px;font-size:12px;margin:8px 0">⚠ ${jeu.s.tours_deficit_apres_dilution}/${CONFIG.CAPITAL.TOURS_RISQUE_PERTE} tours déficitaires avec parts < 50% — danger perte de contrôle</div>` : ''}
+    ${jeu.s.tours_deficit_apres_dilution > 0 ? `<div style="background:rgba(255,122,107,0.1);border:1px solid rgba(255,122,107,0.4);color:var(--bad);padding:10px 12px;border-radius:10px;font-size:14px;margin:8px 0">⚠ ${jeu.s.tours_deficit_apres_dilution}/${CONFIG.CAPITAL.TOURS_RISQUE_PERTE} tours déficitaires avec parts < 50% : danger perte de contrôle</div>` : ''}
     ${invList}
     ${!lf ? `<button class="btn btn-sec" style="width:100%;margin-top:8px" onclick="MB.ouvrirFormLevee()">Lever des fonds</button>` : form}
   `;
@@ -571,7 +571,7 @@ export function renderCapitalContent() {
 export function renderRachatsContent() {
   const sec = CONFIG.SECTEURS[jeu.s.secteur];
   const cibles = Object.entries(jeu.s.concurrents).filter(([id,c]) => c.alive);
-  if (!cibles.length) return '<p style="color:var(--mut);font-size:12px">Plus aucun concurrent à racheter.</p>';
+  if (!cibles.length) return '<p style="color:var(--mut);font-size:14px">Plus aucun concurrent à racheter.</p>';
   return `
     ${cibles.map(([id, c]) => {
       const prix = prixRachatPropose(c, sec);
@@ -590,7 +590,7 @@ export function renderRachatsContent() {
       `;
     }).join('')}
     ${jeu.s.rachats && jeu.s.rachats.length ? `<details style="margin-top:8px"><summary>Rachats passés (${jeu.s.rachats.length})</summary>
-      ${jeu.s.rachats.map(r => `<div style="font-size:12px;padding:3px 0;color:var(--mut)">T${r.tour} · ${r.nom} racheté ${fmt(r.prix)} €</div>`).join('')}
+      ${jeu.s.rachats.map(r => `<div style="font-size:14px;padding:3px 0;color:var(--mut)">T${r.tour} · ${r.nom} racheté ${fmt(r.prix)} €</div>`).join('')}
     </details>` : ''}
   `;
 }
@@ -603,7 +603,7 @@ export function renderFinancementContent() {
   const pretsList = (jeu.s.prets || []).map(p => `
     <div class="pret-row">
       <div class="pret-info">
-        <div><b>${fmt(p.capital_initial)} €</b> <span class="small-tag">${(p.taux * 400).toFixed(2)}% an.</span>${p.impayes ? ` <span class="small-tag" style="background:rgba(248,113,113,0.2);color:var(--bad)">impayé ×${p.impayes}</span>` : ''}</div>
+        <div><b>${fmt(p.capital_initial)} €</b> <span class="small-tag">${(p.taux * 400).toFixed(2)}% an.</span>${p.impayes ? ` <span class="small-tag" style="background:rgba(255,122,107,0.2);color:var(--bad)">impayé ×${p.impayes}</span>` : ''}</div>
         <div class="pret-sub">Restant <b>${fmt(p.capital_restant)} €</b> · ${p.trimestres_restants} trim.</div>
       </div>
       <div class="pret-mens">-${fmt(p.mensualite)} €<div class="pret-sub" style="color:var(--mut)">/trim.</div></div>
@@ -647,14 +647,14 @@ export function renderFinancementContent() {
   }
 
   return `
-    ${pretsList || '<p style="color:var(--mut);font-size:12px;margin:4px 0">Aucun prêt en cours.</p>'}
+    ${pretsList || '<p style="color:var(--mut);font-size:14px;margin:4px 0">Aucun prêt en cours.</p>'}
     ${jeu.s.prets && jeu.s.prets.length ? `
       <div class="kpi-row" style="margin-top:6px;border-top:1px solid rgba(255,255,255,0.05);padding-top:8px">
         <span class="lbl">Dette totale · charge/trim.</span>
         <span class="val">${fmt(dette)} € · <span class="neg">-${fmt(mensTot)}</span></span>
       </div>
     ` : ''}
-    ${jeu.s.impayes_cumules ? `<div style="background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.4);color:var(--bad);padding:10px 12px;border-radius:10px;font-size:12px;margin:8px 0">⚠ ${jeu.s.impayes_cumules} impayé(s) cumulé(s)</div>` : ''}
+    ${jeu.s.impayes_cumules ? `<div style="background:rgba(255,122,107,0.1);border:1px solid rgba(255,122,107,0.4);color:var(--bad);padding:10px 12px;border-radius:10px;font-size:14px;margin:8px 0">⚠ ${jeu.s.impayes_cumules} impayé(s) cumulé(s)</div>` : ''}
     ${jeu.s.taux_marche_bonus > 0 ? `<div class="press" style="margin-top:6px"><span class="press-src">BCE</span>📈 Prime marché active : <b>+${(jeu.s.taux_marche_bonus * 400).toFixed(2)}% annuel</b> (${jeu.s.taux_marche_duree} trim. restant)</div>` : ''}
     ${!pf ? `<button class="btn btn-sec" style="width:100%;margin-top:8px" onclick="MB.ouvrirFormPret()">Demander un prêt bancaire</button>` : form}
   `;
@@ -662,7 +662,7 @@ export function renderFinancementContent() {
 
 export function renderCollabsContent() {
   const offres = jeu.s.collabs_offertes || [];
-  if (!offres.length) return '<p style="color:var(--mut);font-size:12px">Aucune proposition ce trimestre.</p>';
+  if (!offres.length) return '<p style="color:var(--mut);font-size:14px">Aucune proposition ce trimestre.</p>';
   return offres.map(c => {
     const gainStr = c.mesure === 'notoriete' ? `${fmt(c.gain_min)} à ${fmt(c.gain_max)} notoriété`
                  : c.mesure === 'demande' ? `demande ×${c.demande_min.toFixed(2)}–${c.demande_max.toFixed(2)} (${c.duree||3} trim.)`
@@ -688,7 +688,7 @@ export function renderInternational() {
   const ouverts = jeu.s.pays_ouverts || {};
   return `
     <div class="card" style="margin-top:14px">
-      <h2><span class="ico">🌍</span> International</h2>
+      <h2><span class="ico"></span> International</h2>
       ${paysIds.map(id => {
         const cfg = CONFIG.PAYS[id];
         const po = ouverts[id];
@@ -772,7 +772,7 @@ export function renderCapital() {
             <div class="kpi-row"><span class="lbl">Pré-money</span><span class="val">${fmt(c.pre_money)} €</span></div>
             <div class="kpi-row"><span class="lbl">Montant levé</span><span class="val pos">+${fmt(c.montant)} €</span></div>
             <div class="kpi-row"><span class="lbl">Vos parts après</span><span class="val ${(jeu.s.part_detenue - lf.pourcent) < 50 ? 'warn' : ''}">${(jeu.s.part_detenue - lf.pourcent).toFixed(0)}%</span></div>
-          ` : `<p style="color:var(--bad);font-size:12px;margin:4px 0">${c?.err || "Erreur"}</p>`}
+          ` : `<p style="color:var(--bad);font-size:14px;margin:4px 0">${c?.err || "Erreur"}</p>`}
         </div>
         <div class="row" style="gap:6px">
           <button class="${(c && !c.err) ? 'btn btn-ok' : 'btn btn-warn'}" style="flex:1" onclick="MB.signerLevee()" ${(c && c.err) ? 'disabled' : ''}>Signer</button>
@@ -785,10 +785,10 @@ export function renderCapital() {
   const partsExt = partsInvestisseurs(jeu.s);
   return `
     <div class="card" style="margin-top:14px">
-      <h2><span class="ico">📈</span> Capital &amp; investisseurs</h2>
+      <h2><span class="ico"></span> Capital &amp; investisseurs</h2>
       <div class="kpi-row"><span class="lbl">Vos parts</span><span class="val ${jeu.s.part_detenue < 50 ? 'warn' : ''}">${(jeu.s.part_detenue||100).toFixed(0)}%</span></div>
       ${partsExt > 0 ? `<div class="kpi-row"><span class="lbl">Investisseurs externes</span><span class="val">${partsExt.toFixed(0)}%</span></div>` : ''}
-      ${jeu.s.tours_deficit_apres_dilution > 0 ? `<div class="milestone" style="background:#2a1512;border-color:#f87171;color:#f87171">⚠ ${jeu.s.tours_deficit_apres_dilution}/${CONFIG.CAPITAL.TOURS_RISQUE_PERTE} tours déficitaires avec parts < 50% — danger de perte de contrôle</div>` : ''}
+      ${jeu.s.tours_deficit_apres_dilution > 0 ? `<div class="milestone" style="background:#2a1512;border-color:var(--negatif);color:var(--negatif)">⚠ ${jeu.s.tours_deficit_apres_dilution}/${CONFIG.CAPITAL.TOURS_RISQUE_PERTE} tours déficitaires avec parts < 50% : danger de perte de contrôle</div>` : ''}
       ${invList}
       ${!lf ? `<button class="btn btn-sec" style="width:100%;margin-top:8px" onclick="MB.ouvrirFormLevee()">Lever des fonds</button>` : form}
     </div>
@@ -801,7 +801,7 @@ export function renderRachats() {
   if (!cibles.length) return '';
   return `
     <div class="card" style="margin-top:14px">
-      <h2><span class="ico">🎯</span> Rachats possibles</h2>
+      <h2><span class="ico"></span> Rachats possibles</h2>
       ${cibles.map(([id, c]) => {
         const prix = prixRachatPropose(c, sec);
         const canAfford = jeu.s.tresorerie >= prix;
@@ -819,7 +819,7 @@ export function renderRachats() {
         `;
       }).join('')}
       ${jeu.s.rachats && jeu.s.rachats.length ? `<details style="margin-top:8px"><summary>Rachats passés (${jeu.s.rachats.length})</summary>
-        ${jeu.s.rachats.map(r => `<div style="font-size:12px;padding:3px 0">T${r.tour} · ${r.nom} racheté ${fmt(r.prix)} € · +${fmt1(r.qualite_gain)} qualité, +${fmt(r.notoriete_gain)} notoriété</div>`).join('')}
+        ${jeu.s.rachats.map(r => `<div style="font-size:14px;padding:3px 0">T${r.tour} · ${r.nom} racheté ${fmt(r.prix)} € · +${fmt1(r.qualite_gain)} qualité, +${fmt(r.notoriete_gain)} notoriété</div>`).join('')}
       </details>` : ''}
     </div>
   `;
@@ -833,7 +833,7 @@ export function renderFinancement() {
   const pretsList = (jeu.s.prets || []).map(p => `
     <div class="pret-row">
       <div class="pret-info">
-        <div><b>${fmt(p.capital_initial)} €</b> <span class="small-tag">${(p.taux * 400).toFixed(2)}% an.</span>${p.impayes ? ` <span class="small-tag" style="background:#f87171;color:#fff">impayé ×${p.impayes}</span>` : ''}</div>
+        <div><b>${fmt(p.capital_initial)} €</b> <span class="small-tag">${(p.taux * 400).toFixed(2)}% an.</span>${p.impayes ? ` <span class="small-tag" style="background:var(--negatif);color:#fff">impayé ×${p.impayes}</span>` : ''}</div>
         <div class="pret-sub">Restant <b>${fmt(p.capital_restant)} €</b> · ${p.trimestres_restants} trim.</div>
       </div>
       <div class="pret-mens">-${fmt(p.mensualite)} €<div class="pret-sub">/trim.</div></div>
@@ -878,15 +878,15 @@ export function renderFinancement() {
 
   return `
     <div class="card" style="margin-top:14px">
-      <h2><span class="ico">💳</span> Financement</h2>
-      ${pretsList || '<p style="color:var(--mut);font-size:12px;margin:4px 0">Aucun prêt en cours.</p>'}
+      <h2><span class="ico"></span> Financement</h2>
+      ${pretsList || '<p style="color:var(--mut);font-size:14px;margin:4px 0">Aucun prêt en cours.</p>'}
       ${jeu.s.prets && jeu.s.prets.length ? `
         <div class="kpi-row" style="margin-top:6px;border-top:1px solid var(--border);padding-top:8px">
           <span class="lbl">Dette totale · charge/trim.</span>
           <span class="val">${fmt(dette)} € · -${fmt(mensTot)}</span>
         </div>
       ` : ''}
-      ${jeu.s.impayes_cumules ? `<div class="milestone" style="background:#2a1512;border-color:#f87171;color:#f87171">⚠ ${jeu.s.impayes_cumules} impayé(s) cumulé(s)</div>` : ''}
+      ${jeu.s.impayes_cumules ? `<div class="milestone" style="background:#2a1512;border-color:var(--negatif);color:var(--negatif)">⚠ ${jeu.s.impayes_cumules} impayé(s) cumulé(s)</div>` : ''}
       ${jeu.s.taux_marche_bonus > 0 ? `<div class="press" style="margin-top:6px">📈 Prime marché active : <b>+${(jeu.s.taux_marche_bonus * 400).toFixed(2)}% annuel</b> sur les nouveaux prêts (${jeu.s.taux_marche_duree} trim. restant)</div>` : ''}
       ${!pf ? `<button class="btn btn-sec" style="width:100%;margin-top:8px" onclick="MB.ouvrirFormPret()">Demander un prêt bancaire</button>` : form}
     </div>
@@ -897,8 +897,8 @@ export function renderCollabs() {
   const offres = jeu.s.collabs_offertes || [];
   return `
     <div class="card" style="margin-top:14px">
-      <h2><span class="ico">🤝</span> Opportunités de collab</h2>
-      ${offres.length === 0 ? '<p style="color:var(--mut);font-size:12px;margin:4px 0">Aucune proposition ce trimestre.</p>' :
+      <h2><span class="ico"></span> Opportunités de collab</h2>
+      ${offres.length === 0 ? '<p style="color:var(--mut);font-size:14px;margin:4px 0">Aucune proposition ce trimestre.</p>' :
         offres.map(c => {
           const gainStr = c.mesure === 'notoriete' ? `${fmt(c.gain_min)} à ${fmt(c.gain_max)} notoriété`
                        : c.mesure === 'demande' ? `demande ×${c.demande_min.toFixed(2)}–${c.demande_max.toFixed(2)} (${c.duree||3} trim.)`
@@ -1013,13 +1013,13 @@ export function refreshPreview() {
 
 export function renderBilanCard(h) {
   if (!jeu.s.bilan_dernier) {
-    return `<div class="card"><h2><span class="ico">📋</span> Bilan</h2>
-      <p style="color:var(--mut);font-size:13px">Validez votre premier trimestre pour voir le détail des résultats.</p></div>`;
+    return `<div class="card"><h2><span class="ico"></span> Bilan</h2>
+      <p style="color:var(--mut);font-size:15px">Validez votre premier trimestre pour voir le détail des résultats.</p></div>`;
   }
   const b = jeu.s.bilan_dernier;
   return `
     <div class="card">
-      <h2><span class="ico">📋</span> Bilan T-1</h2>
+      <h2><span class="ico"></span> Bilan T-1</h2>
       ${b.diag && b.diag.length ? `
         <div class="diagnostic">
           <div class="diagnostic-title">Diagnostic automatique</div>
@@ -1033,13 +1033,13 @@ export function renderBilanCard(h) {
           <div class="event-effect">→ ${b.evenement.effet}</div>
         </div>` : ''}
       ${b.dilemme_resultat ? `
-        <div class="event" style="border-left-color:#a855f7">
+        <div class="event" style="border-left-color:var(--accent)">
           <div class="event-title">⚖️ ${b.dilemme_resultat.titre}</div>
           <div class="event-txt"><b>Choix :</b> ${b.dilemme_resultat.choix}</div>
           <div class="event-effect">→ ${b.dilemme_resultat.retour}</div>
         </div>` : ''}
       ${b.milestones_new && b.milestones_new.length ? b.milestones_new.map(m => `<div class="milestone">🏆 Jalon atteint : <b>${m.nom}</b></div>`).join('') : ''}
-      ${b.collabs && b.collabs.length ? b.collabs.map(c => `<div class="event" style="border-left-color:#8ab4ff"><div class="event-title">🤝 ${c.nom}</div><div class="event-txt">Coût : ${fmt(c.cout)} €</div><div class="event-effect">→ ${c.resultat}</div></div>`).join('') : ''}
+      ${b.collabs && b.collabs.length ? b.collabs.map(c => `<div class="event" style="border-left-color:#7fb2e0"><div class="event-title">🤝 ${c.nom}</div><div class="event-txt">Coût : ${fmt(c.cout)} €</div><div class="event-effect">→ ${c.resultat}</div></div>`).join('') : ''}
       <ul class="bilan">
         ${b.log.map(l => `<li class="${l.sign}">
           <span class="marker">${l.sign === 'plus' ? '▲' : l.sign === 'moins' ? '▼' : '•'}</span>
@@ -1053,7 +1053,7 @@ export function renderBilanCard(h) {
 export function renderDilemme(dil) {
   return `
     <div class="dilemme">
-      <h3>⚖️ ${dil.titre}</h3>
+      <h3>${dil.titre}</h3>
       <div class="d-txt">${dil.texte}</div>
       <div class="choices">
         ${dil.choix.map((c, i) => `<button onclick="MB.repondreDilemme(${i})">${c.label}</button>`).join('')}
@@ -1065,20 +1065,20 @@ export function renderDilemme(dil) {
 export function renderPresse() {
   return `
     <div class="card">
-      <h2><span class="ico">📰</span> Journal / Presse</h2>
+      <h2><span class="ico"></span> Journal / Presse</h2>
       ${jeu.s.presse && jeu.s.presse.length ? jeu.s.presse.slice(0, 6).map(p => `
         <div class="press">
           <span class="press-src">${p.source} · T${p.tour}</span>
           ${p.texte}
         </div>
-      `).join('') : '<p style="color:var(--mut);font-size:12px">La presse va commenter votre parcours au fil des trimestres.</p>'}
+      `).join('') : '<p style="color:var(--mut);font-size:14px">La presse va commenter votre parcours au fil des trimestres.</p>'}
     </div>
   `;
 }
 
 export function renderChart() {
   const h = jeu.s.historique;
-  if (h.length < 2) return '<div style="color:var(--mut);font-size:12px;text-align:center;padding:24px 12px;background:rgba(255,255,255,0.02);border-radius:12px;margin:8px 0">📈 Courbe disponible dès le 2e trimestre</div>';
+  if (h.length < 2) return '<div style="color:var(--mut);font-size:14px;text-align:center;padding:24px 12px;background:rgba(255,255,255,0.02);border-radius:12px;margin:8px 0">📈 Courbe disponible dès le 2e trimestre</div>';
   const w = 320, H = 170, pad = 14;
   const maxTr = Math.max(...h.map(x => Math.max(x.tresorerie, x.ca)), 1);
   const rangeB = Math.max(...h.map(x => Math.abs(x.benefice)), 1);
@@ -1095,25 +1095,25 @@ export function renderChart() {
     <svg class="chart" viewBox="0 0 ${w} ${H}" preserveAspectRatio="none">
       <defs>
         <linearGradient id="g-tr" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.4"/>
-          <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="g-ca" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <line x1="${pad}" y1="${H/2}" x2="${w-pad}" y2="${H/2}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2,4"/>
       <path d="${areaCA}" fill="url(#g-ca)" stroke="none"/>
       <path d="${areaTr}" fill="url(#g-tr)" stroke="none"/>
-      <path d="${pathCA}" stroke="#a78bfa" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${pathTr}" stroke="#fbbf24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${pathB}" stroke="#34d399" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <path d="${pathCA}" stroke="var(--accent)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${pathTr}" stroke="var(--accent)" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${pathB}" stroke="var(--positif)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
     </svg>
     <div class="chart-legend">
-      <span style="color:#fbbf24">Trésorerie</span>
-      <span style="color:#a78bfa">CA</span>
-      <span style="color:#34d399">Bénéfice</span>
+      <span style="color:var(--accent)">Trésorerie</span>
+      <span style="color:var(--accent)">CA</span>
+      <span style="color:var(--positif)">Bénéfice</span>
     </div>
   `;
 }
@@ -1128,10 +1128,10 @@ export function renderFin(main) {
     <div style="max-width:720px;margin:20px auto">
       <div class="card ${jeu.s.fin.gagne ? 'accent-gold' : 'accent-pink'}" style="padding:40px 30px;text-align:center">
         <div style="font-size:70px;margin-bottom:6px">${jeu.s.fin.gagne ? '🏆' : '💀'}</div>
-        <h1 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.02em;background:linear-gradient(135deg,${jeu.s.fin.gagne?'var(--gold-2) 0%,var(--pink) 100%':'var(--bad) 0%,var(--pink) 100%'});-webkit-background-clip:text;background-clip:text;color:transparent">
+        <h1 style="margin:0;font-size:30px;font-weight:800;letter-spacing:-0.02em;color:${jeu.s.fin.gagne?'var(--accent)':'var(--negatif)'};">
           ${jeu.s.fin.gagne ? 'Fin de partie' : 'Game Over'}
         </h1>
-        <p style="margin:14px 0 24px;color:var(--txt-2);font-size:15px;line-height:1.6">${jeu.s.fin.raison}</p>
+        <p style="margin:14px 0 24px;color:var(--txt-2);font-size:17px;line-height:1.6">${jeu.s.fin.raison}</p>
         ${jeu.s.fin.gagne ? `
           <div class="hero-stat" style="text-align:left">
             <div class="lbl">Score final</div>
@@ -1145,9 +1145,9 @@ export function renderFin(main) {
             <div class="kpi-box"><div class="lbl">Trimestres</div><div class="val">${jeu.s.tour - 1}/${jeu.s.duree_max}</div></div>
           </div>
         ` : `
-          <p style="color:var(--mut);font-size:14px">Vous avez tenu <b class="warn">${jeu.s.tour - 1}</b> trimestre${jeu.s.tour-1>1?'s':''}.</p>
+          <p style="color:var(--mut);font-size:16px">Vous avez tenu <b class="warn">${jeu.s.tour - 1}</b> trimestre${jeu.s.tour-1>1?'s':''}.</p>
         `}
-        <div style="margin-top:28px"><button class="btn" style="padding:14px 28px;font-size:15px" onclick="MB.nouvellePartie()">${jeu.s.fin.gagne ? '✦ Nouvelle partie' : '↻ Rejouer'}</button></div>
+        <div style="margin-top:28px"><button class="btn" style="padding:14px 28px;font-size:17px" onclick="MB.nouvellePartie()">${jeu.s.fin.gagne ? 'Nouvelle partie' : 'Rejouer'}</button></div>
       </div>
     </div>
   `;

@@ -37,7 +37,7 @@ export function tickPays(s, log) {
     if (random() < cfg.risque && cfg.evenements_locaux.length) {
       const ev = cfg.evenements_locaux[Math.floor(random() * cfg.evenements_locaux.length)];
       const t = ev.effet(s);
-      log.push({ sign: "info", txt: `${cfg.ico} ${ev.ico || "📍"} ${ev.titre} — ${t}` });
+      log.push({ sign: "info", txt: `${cfg.ico} ${ev.ico || "📍"} ${ev.titre} : ${t}` });
     }
   }
 }

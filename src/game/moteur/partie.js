@@ -248,7 +248,7 @@ export function jouerTour(s) {
   const diag = genDiagnostic(s, {ca, benefice, pdm_j, ventes, perdues, evenement, seg_results, prevLast, sec, d, charges, salaires, cout_var, budget_pub, cout_rh, invest});
 
   // --- journal
-  if (evenement) log.push({ sign: "info", txt: `${evenement.ico} ${evenement.titre} — ${evenement.effet}` });
+  if (evenement) log.push({ sign: "info", txt: `${evenement.ico} ${evenement.titre} : ${evenement.effet}` });
   log.push({ sign: "info", txt: `${saison.ico} Saison ${saison.nom} (${saison.libel}) : demande ×${(sec.saisonnalite[(s.tour-1)%4]).toFixed(2)}` });
   log.push({ sign: "plus", txt: `Ventes : ${Math.round(ventes)} × ${fmt(d.prix)} € = ${fmt(ca)} €` });
   if (perdues > 50) log.push({ sign: "moins", txt: `⚠ ${Math.round(perdues)} ventes perdues faute de capacité` });

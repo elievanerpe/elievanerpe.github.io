@@ -370,7 +370,7 @@ export const CONFIG = {
     { id:"appstore_rank", titre:"Nouvel algo App Store", ico:"🏆",
       texte:"Mise à jour de l'algorithme de classement.",
       effet: s => { s.mod.notoriete_bonus = 6000; return "+6 000 de visibilité"; }, condition: s => s.secteur === "appli" },
-    { id:"tendance_mode", titre:"Nouvelle tendance mode", ico:"✨",
+    { id:"tendance_mode", titre:"Nouvelle tendance mode", ico:"•",
       texte:"Une tendance émerge, à vous de surfer.",
       effet: s => { s.mod.demande *= (s.secteur === "mode" ? 1.35 : 1); return s.secteur === "mode" ? "Demande mode +35%" : "Pas d'effet direct."; } },
     { id:"demode", titre:"Produit perçu comme démodé", ico:"😶",
@@ -432,7 +432,7 @@ export const CONFIG = {
       choix: [
         { label: "Accepter (15 000 €)", effet: s => {
           s.tresorerie -= 15000;
-          if (random() < 0.6) { s.notoriete += 22000; return "✨ Opération virale : +22 000 notoriété."; }
+          if (random() < 0.6) { s.notoriete += 22000; return "Opération virale : +22 000 notoriété."; }
           else if (random() < 0.5) { s.notoriete += 6000; return "Résultat tiède : +6 000 notoriété seulement."; }
           else { s.notoriete -= 4000; return "⚠️ L'influenceur dérape en live : -4 000 notoriété."; }
         }},
@@ -553,7 +553,7 @@ export const CONFIG = {
     {
       id: "ia_outil",
       titre: "Intégrer une IA en interne ?",
-      texte: "Un SaaS d'automatisation coûte 8 000 € mais pourrait booster la productivité.",
+      texte: "Un SaaS d'automatisation coûte 8 000 € mais pourrait améliorer la productivité.",
       choix: [
         { label: "Souscrire", effet: s => {
           s.tresorerie -= 8000;

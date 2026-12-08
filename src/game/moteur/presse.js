@@ -41,9 +41,9 @@ export function genDiagnostic(s, ctx) {
   // dette
   if (s.prets && s.prets.length) {
     const dette = s.prets.reduce((a,p) => a + p.capital_restant, 0);
-    if (dette > s.tresorerie * 2) parts.push(`💳 Dette (${fmt(dette)} €) élevée vs trésorerie — vigilance aux impayés.`);
+    if (dette > s.tresorerie * 2) parts.push(`💳 Dette (${fmt(dette)} €) élevée vs trésorerie : vigilance aux impayés.`);
   }
-  if (s.impayes_cumules > 0) parts.push(`⚠️ ${s.impayes_cumules} impayé(s) cumulé(s) — un de plus et la banque saisit.`);
+  if (s.impayes_cumules > 0) parts.push(`⚠️ ${s.impayes_cumules} impayé(s) cumulé(s) : un de plus et la banque saisit.`);
   if (s.part_detenue < 50 && ctx.benefice < 0) parts.push(`🚨 Parts < 50% et trimestre déficitaire : ${s.tours_deficit_apres_dilution||0}/${CONFIG.CAPITAL.TOURS_RISQUE_PERTE} avant perte de contrôle.`);
   // concurrent gagnant
   const leader = Object.values(s.concurrents).filter(c => c.alive).sort((a,b) => b.pdm - a.pdm)[0];

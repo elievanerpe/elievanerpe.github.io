@@ -238,7 +238,7 @@ export const CONFIG = {
       risque: 0.18,
       evenements_locaux: [
         { titre: "Procès class-action US", ico:"⚔️",
-          effet: s => { s.tresorerie -= 28000; return "-28 000 € frais juridiques"; } },
+          effet: s => { (s.proces_a_ouvrir ||= []).push("class_action_us"); return "des consommateurs américains vous attaquent ensemble. Choisissez un avocat dans l'onglet Tribunal."; } },
         { titre: "Hype aux US", ico:"🚀",
           effet: s => { s.mod.demande *= 1.20; return "Demande US +20%"; } },
         { titre: "Tweet viral d'un VIP", ico:"🐦",
@@ -501,6 +501,7 @@ export const CONFIG = {
             if (s.equipe[p] > 0) { s.equipe[p]--; reste--; }
           }
           s.tresorerie -= n * CONFIG.COUT_LICENCIEMENT;
+          s.licencies_dilemme = (s.licencies_dilemme || 0) + n;
           s.mod_persistent = s.mod_persistent || {};
           s.mod_persistent.moral = { duree: 2, qualite_malus: 0.9, pub_malus: 0.9 };
           return `${n} licenciements, -${fmt(n * CONFIG.COUT_LICENCIEMENT)} €. Moral en berne (-10% qualité et pub) 2 trimestres.`;
@@ -532,6 +533,7 @@ export const CONFIG = {
         { label: "Adopter", effet: s => {
           s.mod_persistent = s.mod_persistent || {};
           s.mod_persistent.compo_eco = { duree: 6, cout_malus: 0.85, qualite_malus: 0.9 };
+          (s.fautes ||= {}).compo_eco = true;
           return "Coûts -15% mais qualité érodée pendant 6 trimestres.";
         }},
         { label: "Garder l'actuel", effet: s => "Aucun changement." }
@@ -544,6 +546,7 @@ export const CONFIG = {
       choix: [
         { label: "Lancer la campagne", effet: s => {
           s.tresorerie -= 4000;
+          (s.fautes ||= {}).greenwash = true;
           if (random() < 0.55) { s.notoriete += 12000; return "Bien reçu : +12 000 notoriété."; }
           else { s.notoriete -= 9000; s.nps -= 6; return "Bad buzz greenwashing : -9 000 notoriété, NPS -6."; }
         }},
@@ -579,6 +582,7 @@ export const CONFIG = {
           for (const p of profils) if (s.equipe[p] > 0) { s.equipe[p]--; break; }
           s.mod_persistent = s.mod_persistent || {};
           s.mod_persistent.moral = { duree: 2, qualite_malus: 0.92 };
+          (s.fautes ||= {}).depart_talent = true;
           return "Vous perdez une personne clé. Qualité impactée 2 trimestres.";
         }}
       ]

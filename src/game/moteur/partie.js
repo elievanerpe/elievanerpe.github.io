@@ -4,6 +4,7 @@ import { coutsInternational, multiplicateurInternational, tickPays } from "./int
 import { bonus_equipe, budget_pub_total, calc_force_concurrent, calc_force_joueur, capacite_totale, equipe_total_fn, saisonCourante, salaires_total } from "./marche.js";
 import { genDiagnostic, genPresse } from "./presse.js";
 import { dette_totale, tickPrets } from "./prets.js";
+import { tickProces, declencheurs, ouvrirEnAttente, alertesConcurrence, tirerDenigrement } from "./proces.js";
 import { tickInvestisseurs, multiplicateurDemande, controlePrixStahl } from "./levees.js";
 import { CONFIG } from "../donnees/config.js";
 import { random } from "../hasard.js";
@@ -40,6 +41,9 @@ export function initPartie(secteurId, nomBoite, dureeId, difficulteId) {
     relations: {},
     journal_relations: [],
     scandales: 0,
+    proces: [],
+    proces_a_ouvrir: [],
+    alertes: [],
     fautes: {},
     milestones_atteints: [],
     mod_persistent: {},
@@ -122,6 +126,8 @@ export function jouerTour(s) {
 
   // --- recrutements/licenciements
   let cout_rh = 0;
+  let licencies = s.licencies_dilemme || 0;
+  s.licencies_dilemme = 0;
   for (const [p, n] of Object.entries(d.embauche)) {
     if (n > 0) {
       cout_rh += n * CONFIG.COUT_RECRUT;
@@ -131,6 +137,7 @@ export function jouerTour(s) {
       const k = Math.min(-n, s.equipe[p]);
       cout_rh += k * CONFIG.COUT_LICENCIEMENT;
       s.equipe[p] -= k;
+      licencies += k;
       if (k > 0) log.push({ sign: "moins", txt: `Licenciement ${CONFIG.PROFILS[p].nom} ×${k} : -${fmt(k*CONFIG.COUT_LICENCIEMENT)} € indemnités` });
     }
   }
@@ -175,6 +182,7 @@ export function jouerTour(s) {
       c.pub = 2000 + random() * 1500;
       c.qualite = c.qualite * 0.95 + 4;
     }
+    if (c.mise_en_demeure > 0) { c.pub *= 0.7; c.mise_en_demeure--; }
     c.notoriete = c.notoriete * 0.88 + c.pub * 0.3;
     const fres = calc_force_concurrent(c, sec, s);
     c._seg = fres.details;
@@ -278,6 +286,12 @@ export function jouerTour(s) {
   // --- remboursement des prêts (après le bénéfice d'exploitation)
   tickPrets(s, log, ca);
   tickInvestisseurs(s, log);
+  tickProces(s, log);
+  const pdm_prec = s.historique.length ? s.historique[s.historique.length - 1].pdm : 0;
+  declencheurs(s, { licencies, gain_pdm: s.historique.length ? pdm_j - pdm_prec : 0 }, log);
+  ouvrirEnAttente(s, log);
+  alertesConcurrence(s);
+  tirerDenigrement(s);
   s.prix_precedent = d.prix;
 
   // --- tick taux marché
@@ -442,6 +456,8 @@ export function previewTour(s) {
   const salaires = salaires_total(s);
   const budget_pub = budget_pub_total(d);
   let cout_rh = 0;
+  let licencies = s.licencies_dilemme || 0;
+  s.licencies_dilemme = 0;
   for (const [p, n] of Object.entries(d.embauche)) {
     if (n > 0) cout_rh += n * CONFIG.COUT_RECRUT;
     else if (n < 0) cout_rh += Math.min(-n, s.equipe[p]) * CONFIG.COUT_LICENCIEMENT;

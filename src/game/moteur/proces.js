@@ -75,7 +75,7 @@ function rendreVerdict(s, p, log) {
     } else {
       s.notoriete = Math.max(0, s.notoriete - t.notoriete);
     }
-    if (p.typeId === "recouvrement_lazare") s.prets = (s.prets || []).filter(x => !(x.banquierId === "lazare" && x.en_litige));
+    if (p.typeId === "recouvrement_lazare") retirerPretLitige(s, p);
   } else {
     if (gagne) { montant = entre(t.gain); s.tresorerie += montant; s.notoriete += t.notoriete; }
     else s.notoriete = Math.max(0, s.notoriete - t.notoriete);
@@ -113,16 +113,17 @@ export function tickProces(s, log) {
 
 // Procès demandés par d'autres modules (prêt de Lazare, enquête Kessel, événement aux États-Unis).
 export function ouvrirEnAttente(s, log) {
-  for (const typeId of (s.proces_a_ouvrir || []).splice(0)) {
-    declencherProces(s, typeId, ctxPour(s, typeId));
+  for (const demande of (s.proces_a_ouvrir || []).splice(0)) {
+    const typeId = typeof demande === "string" ? demande : demande.typeId;
+    declencherProces(s, typeId, ctxPour(s, typeId, demande.pretId));
     log.push({ sign: "moins", txt: `Nouveau procès : ${typeProces(typeId).titre}. Choisissez un avocat dans l'onglet Tribunal.` });
   }
 }
 
-function ctxPour(s, typeId) {
+function ctxPour(s, typeId, pretId) {
   if (typeId === "recouvrement_lazare") {
-    const pret = (s.prets || []).find(x => x.banquierId === "lazare" && x.en_litige);
-    return pret ? { du: pret.du, capital: pret.capital_initial } : {};
+    const pret = (s.prets || []).find(x => x.banquierId === "lazare" && x.en_litige && (!pretId || x.id === pretId));
+    return pret ? { du: pret.du, capital: pret.capital_initial, pretId: pret.id } : {};
   }
   if (typeId === "enquete_kessel") {
     const inv = (s.investisseurs || []).find(i => i.investisseurId === "kessel");
@@ -131,21 +132,36 @@ function ctxPour(s, typeId) {
   return {};
 }
 
+// Un prêt de Lazare en litige ne disparaît qu'avec son propre procès.
+function retirerPretLitige(s, p) {
+  const id = p.ctx && p.ctx.pretId;
+  s.prets = (s.prets || []).filter(x => !(x.banquierId === "lazare" && x.en_litige && (!id || x.id === id)));
+}
+
+export function peutProposerAmiable(s, p) {
+  return !!p && (p.statut === "choix_avocat" || p.statut === "en_cours") && p.amiable_tour !== s.tour;
+}
+
 export function proposerAmiable(s, procesId) {
   const p = trouver(s, procesId);
   if (!p || p.statut === "clos" || p.statut === "verdict") return { accepte: false, cout: 0 };
+  if (p.statut === "appel") return { accepte: false, cout: 0, raison: "L'appel est lancé : il faut attendre la décision de la cour." };
+  if (p.amiable_tour === s.tour) return { accepte: false, cout: 0, raison: "L'autre partie a déjà refusé ce trimestre. Réessayez au prochain." };
   const t = typeProces(p.typeId);
   const base = t.contre_joueur
     ? (p.typeId === "recouvrement_lazare" ? (p.ctx.du || 0) : milieu(t.sanction))
     : milieu(t.gain);
   const cout = AMIABLE_PART * base;
+  if (t.contre_joueur && s.tresorerie < cout) return { accepte: false, cout, raison: `Trésorerie insuffisante pour payer ${eur(cout)}.` };
   const accepte = random() < AMIABLE_PROBA;
   if (accepte) {
     // contre le joueur : il paie ; procès lancé par le joueur : il reçoit
     s.tresorerie += t.contre_joueur ? -cout : cout;
-    if (p.typeId === "recouvrement_lazare") s.prets = (s.prets || []).filter(x => !(x.banquierId === "lazare" && x.en_litige));
+    if (p.typeId === "recouvrement_lazare") retirerPretLitige(s, p);
     p.statut = "clos";
     p.verdict = { gagne: null, montant: t.contre_joueur ? -cout : cout, amiable: true };
+  } else {
+    p.amiable_tour = s.tour;
   }
   return { accepte, cout };
 }
@@ -155,6 +171,7 @@ export function faireAppel(s, procesId) {
   if (!p || p.statut !== "verdict") return { ok: false, raison: "Pas de jugement à contester." };
   if (p.verdict.gagne) return { ok: false, raison: "Vous avez gagné : pas besoin de faire appel." };
   if (p.appel_fait) return { ok: false, raison: "Vous avez déjà fait appel une fois." };
+  if (s.tresorerie < APPEL_COUT) return { ok: false, raison: `Trésorerie insuffisante : l'appel coûte ${eur(APPEL_COUT)}.` };
   s.tresorerie -= APPEL_COUT;
   p.appel_fait = true;
   p.statut = "appel";
@@ -201,8 +218,9 @@ function retirerAlerte(s, alerteId) {
 }
 
 export function envoyerMiseEnDemeure(s, alerteId) {
+  if (!(s.alertes || []).some(x => x.id === alerteId)) return { succes: false };
+  if (s.tresorerie < MISE_EN_DEMEURE_COUT) return { succes: false, raison: `Trésorerie insuffisante : la mise en demeure coûte ${eur(MISE_EN_DEMEURE_COUT)}.` };
   const a = retirerAlerte(s, alerteId);
-  if (!a) return { succes: false };
   s.tresorerie -= MISE_EN_DEMEURE_COUT;
   const succes = random() < MISE_EN_DEMEURE_PROBA;
   if (succes) s.concurrents[a.concurrentId].mise_en_demeure = MISE_EN_DEMEURE_TRIMS;
@@ -237,13 +255,6 @@ export function declencheurs(s, ctx, log) {
   if (compo && f.compo_eco !== "jugee" && random() < 0.15) ouvrir("produit_defectueux", "compo_eco");
   if (!compo && f.compo_eco === "jugee") delete f.compo_eco; // nouvelle adoption = nouvelle faute possible
   if ((ctx.licencies || 0) >= 2 && random() < 0.3) ouvrir("prudhommes", `licenciements_${s.tour}`);
-  if (f.depart_talent === true) {
-    f.depart_talent = "vu";
-    if (random() < 0.15) {
-      ouvrir("prudhommes", "depart_talent");
-      s.proces[s.proces.length - 1].preuves = 0;
-    }
-  }
   if (ctx.gain_pdm > 0.08 && random() < 0.1
       && !liste(s).some(p => p.typeId === "concurrence_deloyale_abusive" && p.statut !== "clos"))
     ouvrir("concurrence_deloyale_abusive", `abusive_${s.tour}`);

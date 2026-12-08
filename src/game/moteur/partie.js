@@ -319,7 +319,6 @@ export function jouerTour(s) {
 
   // --- milestones
   const reach = [];
-  s.equipe_total = () => equipe_total_fn(s);
   for (const m of CONFIG.MILESTONES) {
     if (!s.milestones_atteints.includes(m.id) && m.check(s)) {
       s.milestones_atteints.push(m.id);
@@ -456,8 +455,6 @@ export function previewTour(s) {
   const salaires = salaires_total(s);
   const budget_pub = budget_pub_total(d);
   let cout_rh = 0;
-  let licencies = s.licencies_dilemme || 0;
-  s.licencies_dilemme = 0;
   for (const [p, n] of Object.entries(d.embauche)) {
     if (n > 0) cout_rh += n * CONFIG.COUT_RECRUT;
     else if (n < 0) cout_rh += Math.min(-n, s.equipe[p]) * CONFIG.COUT_LICENCIEMENT;

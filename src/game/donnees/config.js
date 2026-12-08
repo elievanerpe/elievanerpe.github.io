@@ -1,5 +1,6 @@
 import { fmt } from "../format.js";
 import { random } from "../hasard.js";
+import { equipe_total_fn } from "../moteur/marche.js";
 
 export const CONFIG = {
   META: {
@@ -299,7 +300,7 @@ export const CONFIG = {
     { id: "p_500k", nom: "Demi-million en banque", check: s => s.tresorerie >= 500000 },
     { id: "pdm_10", nom: "10 % de part de marché", check: s => s.historique.some(h => h.pdm >= 0.10) },
     { id: "pdm_25", nom: "Leader du marché (25% PDM)", check: s => s.historique.some(h => h.pdm >= 0.25) },
-    { id: "equipe_10", nom: "Équipe de 10 personnes", check: s => s.equipe_total() >= 10 },
+    { id: "equipe_10", nom: "Équipe de 10 personnes", check: s => equipe_total_fn(s) >= 10 },
     { id: "nps_50", nom: "NPS supérieur à 50", check: s => s.nps >= 50 },
     { id: "sans_perte", nom: "Aucun trimestre déficitaire sur 4 tours", check: s => s.historique.length >= 4 && s.historique.slice(-4).every(h => h.benefice >= 0) }
   ],
@@ -487,7 +488,7 @@ export const CONFIG = {
       texte: "Elle suggère de licencier 20% de l'équipe pour réduire la masse salariale.",
       choix: [
         { label: "Licencier (économies)", effet: s => {
-          const total = s.equipe_total();
+          const total = equipe_total_fn(s);
           const n = Math.max(1, Math.floor(total * 0.2));
           let reste = n;
           const profils = Object.keys(s.equipe);
@@ -577,7 +578,6 @@ export const CONFIG = {
           for (const p of profils) if (s.equipe[p] > 0) { s.equipe[p]--; break; }
           s.mod_persistent = s.mod_persistent || {};
           s.mod_persistent.moral = { duree: 2, qualite_malus: 0.92 };
-          (s.fautes ||= {}).depart_talent = true;
           return "Vous perdez une personne clé. Qualité impactée 2 trimestres.";
         }}
       ]

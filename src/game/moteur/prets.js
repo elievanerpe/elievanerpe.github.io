@@ -173,7 +173,7 @@ export function tickPrets(s, log, ca) {
         s.scandales = (s.scandales || 0) + 1;
         ajusterConfiance(s, "lazare", -20, "impayé");
         if (!s.proces_a_ouvrir) s.proces_a_ouvrir = [];
-        s.proces_a_ouvrir.push("recouvrement_lazare");
+        s.proces_a_ouvrir.push({ typeId: "recouvrement_lazare", pretId: p.id });
         log.push({ sign: "moins", txt: "Échéance de Tony Lazare impayée : menaces, scandale dans la presse, et il vous attaque en justice." });
       }
       continue;

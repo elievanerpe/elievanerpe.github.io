@@ -98,7 +98,7 @@ test('lazare impayé : scandale et procès', () => {
   s.tresorerie = 1000;
   for (let i = 0; i < 4; i++) tickPrets(s, [], 0);
   expect(s.notoriete).toBe(2000);
-  expect(s.proces_a_ouvrir).toContain('recouvrement_lazare');
+  expect(s.proces_a_ouvrir.map(x => x.typeId || x)).toContain('recouvrement_lazare');
   expect(s.scandales).toBe(1);
   // l'impayé ne se répète pas
   tickPrets(s, [], 0);

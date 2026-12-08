@@ -3,7 +3,7 @@ import { jeu } from "./etat-ui.js";
 import { fmt } from "../format.js";
 import { parSorte, personnage } from "../donnees/personnages.js";
 import { typeProces, INFOS_JUSTICE } from "../donnees/proces.js";
-import { probaGagner } from "../moteur/proces.js";
+import { probaGagner, peutProposerAmiable } from "../moteur/proces.js";
 import { portrait } from "./argent.js";
 
 const eur = (n) => `${fmt(n)} €`;
@@ -65,7 +65,7 @@ function carteProces(s, p) {
         </div>`}
       ${enCours ? `
         <p class="chances">Chances estimées de gagner : <b>${pourcent(probaGagner(s, p))}</b> · frais déjà payés : ${eur(p.frais_payes)}</p>
-        <button class="choix" onclick="MB.amiable('${p.id}')">${t.contre_joueur ? "Proposer un accord à l'amiable" : "Accepter de négocier un accord"} <span class="tag">l'autre partie peut refuser</span></button>
+        ${peutProposerAmiable(s, p) ? `<button class="choix" onclick="MB.amiable('${p.id}')">${t.contre_joueur ? "Proposer un accord à l'amiable" : "Accepter de négocier un accord"} <span class="tag">l'autre partie peut refuser</span></button>` : ""}
         <button class="choix" onclick="MB.onglet('tribunal')">Continuer le procès</button>` : ""}
       ${p.statut === "verdict" ? blocVerdict(s, p, t) : ""}
       ${p.statut !== "choix_avocat" ? encartDroit(t.droit, t.source) : ""}

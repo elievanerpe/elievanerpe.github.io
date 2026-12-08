@@ -77,6 +77,7 @@ const MB = {
   avocat(procesId, avocatId) { return apres(choisirAvocat(jeu.s, procesId, avocatId).ok ? { message: "Avocat choisi." } : null); },
   amiable(procesId) {
     const r = proposerAmiable(jeu.s, procesId);
+    if (r.raison) return apres({ raison: r.raison });
     return apres({ message: r.accepte ? `Accord trouvé : ${fmt(r.cout)} €.` : "L'autre partie refuse l'accord. Le procès continue." });
   },
   appel(procesId) {
@@ -85,6 +86,7 @@ const MB = {
   },
   miseEnDemeure(alerteId) {
     const r = envoyerMiseEnDemeure(jeu.s, alerteId);
+    if (r.raison) return apres({ raison: r.raison });
     return apres({ message: r.succes ? "Le concurrent recule et réduit sa publicité." : "Le concurrent ignore votre lettre." });
   },
   assigner(alerteId) { assigner(jeu.s, alerteId); return apres({ message: "Procès lancé. Choisissez un avocat." }); },

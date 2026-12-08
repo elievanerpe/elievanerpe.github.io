@@ -8,7 +8,7 @@ export const TYPES_PROCES = [
     procedure: "Pratique commerciale trompeuse", juridiction: "Tribunal judiciaire",
     contre_joueur: true, duree: [2, 4], chances_base: 0.45, preuves: -0.6,
     sanction: [10000, 40000], gain: [0, 0], notoriete: 3000,
-    droit: "Une publicité qui fait croire à un avantage écologique qui n'existe pas est une pratique commerciale trompeuse. C'est un délit : l'amende peut atteindre 10 % du chiffre d'affaires annuel moyen, ou 80 % des dépenses de publicité quand l'allégation porte sur l'environnement.",
+    droit: "Une publicité qui fait croire à un avantage écologique qui n'existe pas est une pratique commerciale trompeuse. Devant le juge civil, une association de consommateurs agréée peut demander l'arrêt de la publicité et des dommages et intérêts pour l'atteinte faite aux consommateurs. C'est aussi un délit, jugé à part : l'amende peut atteindre 10 % du chiffre d'affaires annuel moyen, ou 80 % des dépenses de publicité quand l'allégation porte sur l'environnement.",
     source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049532070",
   },
   {
@@ -32,7 +32,7 @@ export const TYPES_PROCES = [
     procedure: "Concurrence déloyale (action sans fondement)", juridiction: "Tribunal de commerce",
     contre_joueur: true, duree: [2, 3], chances_base: 0.85, preuves: 0.6,
     sanction: [10000, 40000], gain: [0, 0], notoriete: 3000, remboursement_frais: 0.5,
-    droit: "La concurrence déloyale repose sur la responsabilité civile : celui qui accuse doit prouver une faute, un préjudice et le lien entre les deux. Gagner des clients loyalement n'est pas une faute. Si vous gagnez, le juge peut condamner le perdant à payer une partie de vos frais d'avocat (article 700 du code de procédure civile).",
+    droit: "La concurrence déloyale repose sur la responsabilité civile : celui qui accuse doit d'abord prouver une faute. Si la faute est prouvée, le juge considère qu'elle a forcément causé un préjudice, au moins moral. Gagner des clients loyalement n'est pas une faute. Si vous gagnez, le juge peut condamner le perdant à payer une partie de vos frais d'avocat (article 700 du code de procédure civile).",
     source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045268436",
   },
   {
@@ -56,7 +56,7 @@ export const TYPES_PROCES = [
     procedure: "Class action", juridiction: "Tribunal fédéral américain",
     contre_joueur: true, duree: [3, 5], chances_base: 0.5, preuves: -0.2,
     sanction: [30000, 90000], gain: [0, 0], notoriete: 3000,
-    droit: "Aux États-Unis, des consommateurs peuvent attaquer ensemble une entreprise. En France, l'équivalent est l'action de groupe, ouverte à presque tous les domaines depuis la loi du 30 avril 2025, et menée par des associations agréées.",
+    droit: "Aux États-Unis, des consommateurs peuvent attaquer ensemble une entreprise. En France, l'équivalent est l'action de groupe, ouverte à presque tous les domaines depuis la loi du 30 avril 2025. Un consommateur ne peut pas la lancer seul : il faut une association ou un syndicat qui remplit les conditions fixées par la loi.",
     source: "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051539065",
   },
   {
@@ -93,7 +93,7 @@ export const INFOS_JUSTICE = {
     source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032042162",
   },
   juridiction: {
-    droit: "Les litiges entre entreprises vont devant le tribunal de commerce. Depuis le 1er janvier 2025 et jusqu'à fin 2028, douze d'entre eux, dont Paris, Lyon et Marseille, testent un nouveau nom et des compétences élargies : le tribunal des activités économiques.",
+    droit: "Les litiges entre commerçants ou entre sociétés commerciales vont devant le tribunal de commerce. Depuis le 1er janvier 2025 et jusqu'à fin 2028, douze d'entre eux, dont Paris, Lyon et Marseille, testent un nouveau nom et des compétences élargies : le tribunal des activités économiques.",
     source: "https://www.justice.gouv.fr/actualites/actualite/lancement-lexperimentation-du-tribunal-activites-economiques",
   },
 };

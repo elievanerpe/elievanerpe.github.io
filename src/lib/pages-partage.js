@@ -1,0 +1,20 @@
+// Liste des images de partage à fabriquer : une par page du site.
+import { PERSONNAGES } from '../game/donnees/personnages.js';
+
+const FIXES = [
+  { slug: 'accueil', titre: '50 000 € en poche. Jusqu\'où irez-vous ?', sousTitre: 'Le simulateur de startup gratuit, dans le navigateur.' },
+  { slug: 'guides', titre: 'Les guides', sousTitre: 'Gestion et droit des affaires, expliqués simplement.' },
+  { slug: 'personnages', titre: 'Les personnages', sousTitre: 'Banquiers, investisseurs et avocats du jeu.' },
+  { slug: 'a-propos', titre: 'À propos', sousTitre: '' },
+  { slug: 'contact', titre: 'Contact', sousTitre: '' },
+  { slug: 'mentions-legales', titre: 'Mentions légales', sousTitre: '' },
+  { slug: 'confidentialite', titre: 'Confidentialité', sousTitre: '' },
+  { slug: 'cookies', titre: 'Cookies', sousTitre: '' },
+];
+
+export async function pagesPartage() {
+  const personnages = PERSONNAGES
+    .filter(p => p.sorte !== 'juge')
+    .map(p => ({ slug: `personnages/${p.id}`, titre: p.nom, sousTitre: `${p.role}. ${p.description}` }));
+  return [...FIXES, ...personnages];
+}

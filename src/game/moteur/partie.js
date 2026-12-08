@@ -3,7 +3,7 @@ import { fmt } from "../format.js";
 import { coutsInternational, multiplicateurInternational, tickPays } from "./international.js";
 import { bonus_equipe, budget_pub_total, calc_force_concurrent, calc_force_joueur, capacite_totale, equipe_total_fn, saisonCourante, salaires_total } from "./marche.js";
 import { genDiagnostic, genPresse } from "./presse.js";
-import { dette_totale, rembourserPrets } from "./prets.js";
+import { dette_totale, tickPrets } from "./prets.js";
 import { CONFIG } from "../donnees/config.js";
 import { random } from "../hasard.js";
 
@@ -273,11 +273,7 @@ export function jouerTour(s) {
   }
 
   // --- remboursement des prêts (après le bénéfice d'exploitation)
-  if (s.prets && s.prets.length) {
-    rembourserPrets(s, log);
-    // supprime les prêts soldés
-    s.prets = s.prets.filter(p => p.capital_restant > 0);
-  }
+  tickPrets(s, log, ca);
 
   // --- tick taux marché
   if (s.taux_marche_duree > 0) {

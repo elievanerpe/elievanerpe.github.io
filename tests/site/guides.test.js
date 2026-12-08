@@ -1,7 +1,8 @@
 import { lireHtml } from './dist.js';
 
 export const GUIDES_ATTENDUS = ['fixer-son-prix', 'pret-ou-levee-de-fonds',
-  'action-de-groupe', 'prud-hommes', 'concurrence-deloyale', 'mise-en-demeure'];
+  'action-de-groupe', 'prud-hommes', 'concurrence-deloyale', 'mise-en-demeure',
+  'lire-un-bilan', 'choisir-son-secteur', 'part-de-marche', 'se-lancer-a-l-international'];
 const GUIDES_DROIT = ['action-de-groupe', 'prud-hommes', 'concurrence-deloyale', 'mise-en-demeure'];
 const MOTS_IA = /\b(boost\w*|révolutionn\w*|propuls\w*|sans effort|seamless|game[- ]changer|incontournable)\b/i;
 const EMOJI = /\p{Extended_Pictographic}/u;
@@ -34,4 +35,9 @@ describe.each(GUIDES_ATTENDUS)('guide %s', (id) => {
     const liens = [...lireHtml('/guides/').querySelectorAll('a')].map(a => a.getAttribute('href'));
     expect(liens).toContain(`/guides/${id}/`);
   });
+});
+
+test('la page des guides en liste exactement 10', () => {
+  const liens = new Set([...lireHtml('/guides/').querySelectorAll('.liste-guides a')].map(a => a.getAttribute('href')));
+  expect(liens.size).toBe(10);
 });

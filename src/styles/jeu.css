@@ -1,17 +1,5 @@
+@import "./base.css";
 :root {
-  /* Style C : plateau de jeu */
-  --fond: #16202b;
-  --surface: #1d2a38;
-  --surface-2: #22303f;
-  --bordure: #2c3b4b;
-  --accent: #ffb547;
-  --positif: #5fd38d;
-  --negatif: #ff7a6b;
-  --texte: #eef1f4;
-  --texte-2: #c5d0db;
-  --texte-3: #93a3b4;
-  --rayon-ctrl: 8px;
-  --rayon-carte: 12px;
   /* anciens noms, redirigés vers la palette C */
   --bg: var(--fond); --bg-2: var(--surface); --card: var(--surface); --card-grad: var(--surface);
   --card-2: var(--surface-2); --card-3: var(--bordure);
@@ -22,12 +10,6 @@
   --pink: var(--accent); --pink-2: #ffd08a; --cyan: #7fb2e0; --cyan-2: #7fb2e0;
   --border: var(--bordure); --border-l: #3a4b5e;
   --shadow: none; --shadow-sm: none; --shadow-glow: none;
-}
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("/polices/bricolage-grotesque.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -1029,3 +1011,6 @@ details > *:last-child { margin-bottom: 8px; }
 @media (max-width: 600px) {
   .tab { flex: 1 1 30%; }
 }
+
+.lien-accueil { color: inherit; text-decoration: none; }
+.lien-accueil:hover { color: var(--accent); }

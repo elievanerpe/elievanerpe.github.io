@@ -1,8 +1,7 @@
 ---
-// Page provisoire : le chantier 2 la remplacera par la vraie page d'accueil.
+// Accueil provisoire : la vraie page arrive à la tâche 7 du chantier 2.
+import Site from '../layouts/Site.astro';
 ---
-<!doctype html>
-<html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ma Boîte</title></head>
-<body><p><a href="/jouer">Jouer à Ma Boîte</a></p></body>
-</html>
+<Site titre="Ma Boîte, le simulateur de startup gratuit" description="Montez votre boîte avec 50 000 € : prix, pub, équipe, banquiers, investisseurs et procès. Gratuit, dans le navigateur, sans inscription.">
+  <div class="conteneur"><h1>Ma Boîte</h1><p><a class="bouton bouton-grand" href="/jouer">Lancer une partie</a></p></div>
+</Site>

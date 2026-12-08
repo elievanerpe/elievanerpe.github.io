@@ -1,0 +1,42 @@
+---
+// Gabarit commun à toutes les pages du site (sauf /jouer, qui garde l'écran de jeu).
+import '../styles/site.css';
+import EnTete from '../components/EnTete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+
+interface Props { titre: string; description: string; image?: string; type?: string }
+const { titre, description, image = '/og/accueil.png', type = 'website' } = Astro.props;
+const accueil = Astro.url.pathname === '/';
+const titreComplet = accueil ? titre : `${titre} · Ma Boîte`;
+const canonique = new URL(Astro.url.pathname, Astro.site).href;
+const imageAbs = new URL(image, Astro.site).href;
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{titreComplet}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonique}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/polices/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:site_name" content="Ma Boîte">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content={type}>
+  <meta property="og:title" content={titre}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonique}>
+  <meta property="og:image" content={imageAbs}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16202b">
+</head>
+<body>
+  <EnTete />
+  <main class="page"><slot /></main>
+  <PiedDePage />
+</body>
+</html>

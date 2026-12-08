@@ -1,0 +1,15 @@
+---
+const ici = Astro.url.pathname;
+const actif = (base: string) => ici === base || ici.startsWith(`${base}/`);
+---
+<header class="site-entete">
+  <div class="conteneur entete-ligne">
+    <a class="logo" href="/">Ma Boîte</a>
+    <nav aria-label="Navigation principale">
+      <a href="/guides" aria-current={actif('/guides') ? 'page' : undefined}>Guides</a>
+      <a href="/personnages" aria-current={actif('/personnages') ? 'page' : undefined}>Personnages</a>
+      <a href="/a-propos" aria-current={actif('/a-propos') ? 'page' : undefined}>À propos</a>
+      <a class="bouton" href="/jouer">Jouer</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,22 @@
+/* Socle commun au site et au jeu : palette du style C et police. */
+:root {
+  /* Style C : plateau de jeu */
+  --fond: #16202b;
+  --surface: #1d2a38;
+  --surface-2: #22303f;
+  --bordure: #2c3b4b;
+  --accent: #ffb547;
+  --positif: #5fd38d;
+  --negatif: #ff7a6b;
+  --texte: #eef1f4;
+  --texte-2: #c5d0db;
+  --texte-3: #93a3b4;
+  --rayon-ctrl: 8px;
+  --rayon-carte: 12px;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/polices/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}

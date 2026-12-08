@@ -10,6 +10,8 @@ sources:
     url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032035273/"
   - nom: "Article 1231-6 du code civil, Légifrance"
     url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032010133"
+  - nom: "Article L441-10 du code de commerce (délais de paiement et pénalités de retard), Légifrance"
+    url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038414392"
   - nom: "Cour de cassation, chambre commerciale, 24 avril 2024, n° 22-24.275, Légifrance"
     url: "https://www.legifrance.gouv.fr/juri/id/JURITEXT000049509821"
 ---
@@ -39,7 +41,7 @@ Pour une dette d'argent, l'article 1344-1 du code civil prévoit que la mise en 
 
 Autrement dit, à partir du jour où vous avez mis votre client en demeure, la somme qu'il vous doit augmente chaque jour, sans que vous ayez à démontrer que son retard vous a coûté quelque chose. Si son retard a été fait de mauvaise foi et vous a causé un autre dommage, vous pouvez demander en plus des dommages et intérêts.
 
-Entre professionnels, le code de commerce prévoit aussi ses propres pénalités de retard. La Cour de cassation a jugé en avril 2024 que ces pénalités et les intérêts moratoires du code civil sont de même nature : on ne peut pas toucher les deux pour le même retard.
+Entre professionnels, les règles sont plus favorables au créancier. L'article L441-10 du code de commerce rend les pénalités de retard exigibles dès le lendemain de la date de paiement prévue, sans qu'un rappel soit nécessaire, à un taux au moins égal à trois fois le taux d'intérêt légal. S'y ajoute une indemnité forfaitaire de 40 € pour frais de recouvrement. La Cour de cassation a jugé en avril 2024 que ces pénalités et les intérêts moratoires du code civil sont de même nature : on ne peut pas toucher les deux pour le même retard.
 
 Le taux légal change tous les six mois. Consultez sa valeur actuelle sur les sites officiels avant de faire un calcul.
 
@@ -59,7 +61,7 @@ La loi demande une « interpellation suffisante », sans imposer de mode d'envoi
 
 ## Un exemple
 
-Votre entreprise a livré pour 8 000 € de marchandises à un client professionnel. La facture était payable à 30 jours. Deux mois plus tard, rien n'est arrivé. Vous lui envoyez une lettre recommandée intitulée « mise en demeure », qui rappelle la facture, demande le paiement des 8 000 € sous huit jours et annonce une action en justice à défaut. À partir de sa réception, la dette produit des intérêts. Si le client paie dans le délai, l'affaire s'arrête là. Sinon, vous avez une preuve solide pour la suite.
+Votre entreprise a livré pour 8 000 € de marchandises à un client professionnel. La facture était payable à 30 jours. Deux mois plus tard, rien n'est arrivé. Entre professionnels, les pénalités de retard courent déjà depuis le lendemain de l'échéance, sans qu'un rappel soit nécessaire, et l'indemnité de 40 € est due. Vous envoyez tout de même une lettre recommandée intitulée « mise en demeure », qui rappelle la facture, chiffre la somme due avec les pénalités, demande le paiement sous huit jours et annonce une action en justice à défaut. Si le client paie dans le délai, l'affaire s'arrête là. Sinon, vous avez une preuve solide que vous l'avez prévenu.
 
 ## Dans le jeu
 

@@ -33,7 +33,7 @@ La conciliation est une vraie chance pour l'employeur comme pour le salarié : u
 
 ## Deuxième étape : le jugement
 
-Devant le bureau de jugement, chaque partie présente ses arguments et ses preuves : lettres, contrats, mails, témoignages. Le conseil rend ensuite sa décision. Elle peut faire l'objet d'un appel devant la cour d'appel.
+Devant le bureau de jugement, chaque partie présente ses arguments et ses preuves : lettres, contrats, mails, témoignages. Le conseil rend ensuite sa décision. Selon le montant en jeu, elle peut faire l'objet d'un appel devant la cour d'appel.
 
 En cas de désaccord entre les conseillers, avec autant de voix d'un côté que de l'autre, l'affaire est rejugée avec un juge professionnel qui les départage.
 
@@ -47,7 +47,7 @@ Si le conseil juge que cette cause manque, il peut proposer la réintégration d
 
 Depuis 2017, l'article L1235-3 du code du travail fixe, pour cette indemnité, un montant minimal et un montant maximal en mois de salaire brut, selon l'ancienneté du salarié.
 
-- **Le maximum** augmente avec l'ancienneté : il est d'un mois pour moins d'un an d'ancienneté, et monte progressivement jusqu'à 20 mois pour 30 ans d'ancienneté et plus.
+- **Le maximum** augmente avec l'ancienneté : il est d'un mois pour moins d'un an d'ancienneté, et monte progressivement jusqu'à 20 mois pour les plus grandes anciennetés.
 - **Le minimum** dépend aussi de la taille de l'entreprise. Dans une entreprise d'au moins 11 salariés, il atteint 3 mois à partir de deux ans d'ancienneté. Les entreprises de moins de 11 salariés ont des minimums plus bas pour les premières années.
 
 Entre ces deux bornes, le juge fixe le montant selon la situation concrète du salarié. La Cour de cassation a jugé en 2022 que ce barème est compatible avec les engagements internationaux de la France, et que le juge doit l'appliquer.

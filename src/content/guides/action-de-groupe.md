@@ -35,7 +35,7 @@ Les personnes concernées doivent être dans une situation similaire, et leur do
 
 C'est le point à retenir : **un consommateur ne peut pas lancer seul une action de groupe**. Il faut passer par une structure qui remplit les conditions de la loi. Selon le ministère de l'Économie et la DGCCRF :
 
-- **les associations agréées** peuvent agir, pour faire cesser un manquement comme pour obtenir réparation. L'agrément est délivré par l'administration, et la DGCCRF en est le guichet depuis le 1er janvier 2026 ;
+- **les associations agréées** peuvent agir, pour faire cesser un manquement comme pour obtenir réparation. L'agrément est délivré par l'administration ;
 - **les associations déclarées depuis au moins deux ans, sans agrément**, peuvent agir seulement pour faire cesser un manquement, à condition de justifier d'une activité réelle et publique ;
 - **les syndicats représentatifs** peuvent agir dans certains domaines liés au travail, par exemple les discriminations ou la protection des données personnelles des salariés.
 

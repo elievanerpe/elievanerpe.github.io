@@ -48,7 +48,7 @@ Une fois le plancher et le plafond connus, il reste à choisir où se placer ent
 
 Vous vendez moins cher que les concurrents pour gagner des clients vite. C'est utile pour se faire connaître, mais la marge est faible et il faut beaucoup de volume pour couvrir les coûts fixes. Le risque est de ne jamais pouvoir remonter le prix sans perdre les clients gagnés.
 
-Attention aussi aux limites légales. En France, un commerçant ne peut pas revendre un produit en l'état en dessous de son prix d'achat effectif : c'est la revente à perte, interdite par l'article L442-5 du code de commerce, sauf exceptions (soldes, fin de saison, cessation d'activité notamment). Et vendre volontairement à un prix abusivement bas pour éliminer un concurrent peut aussi être sanctionné.
+Attention aussi aux limites légales. En France, un commerçant ne peut pas revendre un produit en l'état en dessous de son prix d'achat effectif : c'est la revente à perte, interdite par l'article L442-5 du code de commerce, sauf exceptions (soldes, fin de saison, cessation d'activité notamment). Et pour ce que vous fabriquez vous-même, des prix aux consommateurs abusivement bas par rapport à vos coûts, qui peuvent éliminer un concurrent, sont interdits par l'article L420-5 du code de commerce.
 
 ### Le prix du marché
 

@@ -8,6 +8,10 @@ sources:
     url: "https://www.legifrance.gouv.fr/juri/id/JURITEXT000041620381/"
   - nom: "Cour de cassation, chambre commerciale, 26 juin 2024, n° 22-17.647, Légifrance"
     url: "https://www.legifrance.gouv.fr/juri/id/JURITEXT000049857376"
+  - nom: "Article L420-5 du code de commerce (prix abusivement bas), Légifrance"
+    url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037556675"
+  - nom: "Prix abusivement bas, DGCCRF"
+    url: "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/prix-abusivement-bas"
   - nom: "Article L442-5 du code de commerce (revente à perte), Légifrance"
     url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051467834"
 ---
@@ -68,7 +72,7 @@ L'inverse existe aussi. Une entreprise qui perd des clients au profit d'un concu
 
 ## Les prix très bas
 
-Baisser fortement ses prix n'est pas en soi déloyal. Mais deux limites existent. La revente d'un produit en l'état en dessous de son prix d'achat est interdite, sauf exceptions (article L442-5 du code de commerce). Et vendre aux consommateurs à des prix abusivement bas par rapport aux coûts, dans le but d'éliminer un concurrent, est également sanctionné. Dans les deux cas, il faut le prouver, ce qui demande souvent des chiffres précis.
+Baisser fortement ses prix n'est pas en soi déloyal. Mais deux limites existent. La revente d'un produit en l'état en dessous de son prix d'achat est interdite, sauf exceptions (article L442-5 du code de commerce). Et pour les produits que l'entreprise fabrique ou transforme elle-même, l'article L420-5 du code de commerce interdit les prix de vente aux consommateurs abusivement bas par rapport aux coûts de production, de transformation et de commercialisation, quand ces prix ont pour objet ou peuvent avoir pour effet d'éliminer un concurrent ou de l'empêcher d'entrer sur le marché. Dans les deux cas, il faut le prouver avec des chiffres : un prix simplement plus bas que d'habitude ne suffit pas.
 
 ## Dans le jeu
 

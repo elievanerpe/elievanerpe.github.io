@@ -1,0 +1,37 @@
+---
+import Site from '../layouts/Site.astro';
+import A from '../components/ACompleter.astro';
+---
+<Site titre="Mentions légales" description="Mentions légales du site Ma Boîte : éditeur, directeur de la publication et hébergeur." image="/og/mentions-legales.png">
+  <div class="conteneur prose">
+    <h1>Mentions légales</h1>
+    <p>Ces informations sont publiées en application de l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.</p>
+
+    <h2>Éditeur du site</h2>
+    <ul>
+      <li>Nom et prénom : <A quoi="nom et prénom de l'éditeur" /></li>
+      <li>Adresse : <A quoi="adresse de l'éditeur" /></li>
+      <li>Téléphone : <A quoi="numéro de téléphone de l'éditeur" /></li>
+      <li>Email : <A quoi="adresse email de contact" /></li>
+    </ul>
+
+    <h2>Directeur de la publication</h2>
+    <p><A quoi="nom du directeur de la publication" /></p>
+
+    <h2>Hébergeur</h2>
+    <ul>
+      <li>Nom ou raison sociale : <A quoi="hébergeur, choisi au chantier 3" /></li>
+      <li>Adresse : <A quoi="adresse de l'hébergeur" /></li>
+      <li>Téléphone : <A quoi="téléphone de l'hébergeur" /></li>
+    </ul>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, le jeu, les illustrations et les portraits des personnages ont été créés pour ce site. Les personnages, banques, fonds et entreprises du jeu sont inventés : toute ressemblance avec des personnes ou des sociétés réelles serait fortuite.</p>
+    <p>La police Bricolage Grotesque est utilisée sous licence SIL Open Font License, jointe au site.</p>
+
+    <h2>Contenu juridique</h2>
+    <p>Les guides et les explications de droit présentes dans le jeu donnent une information générale et simplifiée. Elles ne constituent pas un conseil juridique. Pour une situation précise, adressez-vous à un professionnel du droit.</p>
+
+    <p class="discret">Source : <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049568614">article 1-1 de la loi n° 2004-575, Légifrance</a>.</p>
+  </div>
+</Site>

@@ -1,0 +1,37 @@
+---
+import Site from '../layouts/Site.astro';
+import A from '../components/ACompleter.astro';
+---
+<Site titre="Politique de confidentialité" description="Quelles données le site Ma Boîte utilise, pourquoi, combien de temps, et comment exercer vos droits." image="/og/confidentialite.png">
+  <div class="conteneur prose">
+    <h1>Politique de confidentialité</h1>
+    <p class="chapeau">En bref : le jeu ne vous demande aucun compte et n'envoie votre partie nulle part. Elle reste dans votre navigateur.</p>
+
+    <h2>Qui est responsable</h2>
+    <p>Le responsable du traitement est l'éditeur du site : <A quoi="nom de l'éditeur" />, joignable à <A quoi="adresse email de contact" />.</p>
+
+    <h2>La sauvegarde de votre partie</h2>
+    <p>Pour que vous puissiez reprendre une partie plus tard, le jeu enregistre son état dans le stockage local de votre navigateur (<code>localStorage</code>). Ces informations décrivent seulement votre partie : entreprise fictive, chiffres, décisions. Elles restent sur votre appareil et ne sont jamais envoyées à l'éditeur ni à personne d'autre. Vous pouvez les effacer à tout moment en lançant une nouvelle partie ou en supprimant les données du site dans les réglages de votre navigateur.</p>
+
+    <h2>Les données techniques de l'hébergeur</h2>
+    <p>Comme pour tout site, l'hébergeur reçoit des informations techniques quand vous chargez une page, notamment votre adresse IP, la page demandée et la date. Elles servent à faire fonctionner le site et à le protéger. Hébergeur : <A quoi="nom de l'hébergeur et lien vers sa politique de confidentialité" />.</p>
+
+    <h2>La publicité</h2>
+    <p>Le site n'affiche pas encore de publicité. Quand ce sera le cas, des publicités Google AdSense seront affichées sur l'accueil et dans les guides, jamais pendant une partie. Cette section sera alors complétée. En résumé :</p>
+    <ul>
+      <li>des fournisseurs tiers, dont Google, utilisent des cookies pour afficher des annonces en fonction de vos visites précédentes sur ce site ou sur d'autres sites ;</li>
+      <li>ces cookies ne sont déposés qu'avec votre accord, recueilli par un bandeau de consentement ;</li>
+      <li>vous pourrez refuser les annonces personnalisées, et retirer votre accord à tout moment ;</li>
+      <li>Google explique son utilisation des données sur sa page <a href="https://policies.google.com/technologies/partner-sites">Comment Google utilise les informations des sites qui utilisent ses services</a>, et vous pouvez régler vos préférences publicitaires dans <a href="https://myadcenter.google.com/">Mon Centre publicités</a>.</li>
+    </ul>
+
+    <h2>Le contact par email</h2>
+    <p>Si vous écrivez à l'éditeur, votre adresse email et votre message servent uniquement à vous répondre. Ils sont conservés le temps de l'échange.</p>
+
+    <h2>Vos droits</h2>
+    <p>Selon le règlement général sur la protection des données (RGPD), vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation de leur utilisation ou vous opposer à leur utilisation. Écrivez pour cela à <A quoi="adresse email de contact" />.</p>
+    <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL, sur <a href="https://www.cnil.fr/fr/plaintes">cnil.fr</a>.</p>
+
+    <p class="discret">Voir aussi la page <a href="/cookies">Cookies</a>.</p>
+  </div>
+</Site>

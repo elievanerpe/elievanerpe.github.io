@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import A from '../components/ACompleter.astro';
+---
+<Site titre="Contact" description="Une question, une erreur dans un guide, une idée pour le jeu ? Écrivez à l'éditeur de Ma Boîte." image="/og/contact.png">
+  <div class="conteneur prose">
+    <h1>Contact</h1>
+    <p>Une question sur le jeu, une erreur repérée dans un guide, une idée de personnage ou de fonctionnalité ? Écrivez à :</p>
+    <p class="adresse"><A quoi="adresse email de contact" /></p>
+    <p>Les guides de droit sont relus régulièrement. Si vous pensez qu'une règle est mal expliquée ou a changé, indiquez la page et, si possible, la source officielle.</p>
+    <p class="discret">Votre adresse email sert uniquement à vous répondre. Voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
+  </div>
+</Site>
+
+<style>.adresse { font-size: 22px; }</style>

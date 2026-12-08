@@ -4,6 +4,7 @@ import { coutsInternational, multiplicateurInternational, tickPays } from "./int
 import { bonus_equipe, budget_pub_total, calc_force_concurrent, calc_force_joueur, capacite_totale, equipe_total_fn, saisonCourante, salaires_total } from "./marche.js";
 import { genDiagnostic, genPresse } from "./presse.js";
 import { dette_totale, tickPrets } from "./prets.js";
+import { tickInvestisseurs, multiplicateurDemande, controlePrixStahl } from "./levees.js";
 import { CONFIG } from "../donnees/config.js";
 import { random } from "../hasard.js";
 
@@ -89,6 +90,8 @@ export function jouerTour(s) {
                 cout: 1, pub_bonus: 1, capacite: 1,
                 notoriete_bonus: 0, notoriete_malus: 0,
                 nps_bonus: 0, nps_malus: 0, newcomer_now: false };
+  s.mod.demande *= multiplicateurDemande(s);
+  controlePrixStahl(s, log);
 
   // --- effets persistants
   const persist = s.mod_persistent || {};
@@ -274,6 +277,8 @@ export function jouerTour(s) {
 
   // --- remboursement des prêts (après le bénéfice d'exploitation)
   tickPrets(s, log, ca);
+  tickInvestisseurs(s, log);
+  s.prix_precedent = d.prix;
 
   // --- tick taux marché
   if (s.taux_marche_duree > 0) {

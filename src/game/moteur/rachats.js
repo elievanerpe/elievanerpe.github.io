@@ -1,6 +1,7 @@
 import { fmt } from "../format.js";
 import { CONFIG } from "../donnees/config.js";
 import { random } from "../hasard.js";
+import { vetoStahl } from "./levees.js";
 
 export function valoConcurrent(c, sec) {
   return Math.max(30000,
@@ -22,6 +23,7 @@ export function proposerRachat(s, id) {
   const sec = CONFIG.SECTEURS[s.secteur];
   const prix = prixRachatPropose(c, sec);
   if (s.tresorerie < prix) return { ok: false, raison: "Trésorerie insuffisante." };
+  if (vetoStahl(s, "rachat")) return { ok: false, raison: "Victoria Stahl bloque ce rachat au conseil." };
   // chance de refus selon santé
   const sante = (c.pdm || 0) * 4 + (c.notoriete / 30000) + (c.qualite / 100);
   const chance_refus = Math.min(CONFIG.RACHATS.CHANCE_REFUS_MAX, sante * 0.5);

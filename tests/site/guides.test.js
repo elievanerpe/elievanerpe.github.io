@@ -1,6 +1,8 @@
 import { lireHtml } from './dist.js';
 
-export const GUIDES_ATTENDUS = ['fixer-son-prix', 'pret-ou-levee-de-fonds'];
+export const GUIDES_ATTENDUS = ['fixer-son-prix', 'pret-ou-levee-de-fonds',
+  'action-de-groupe', 'prud-hommes', 'concurrence-deloyale', 'mise-en-demeure'];
+const GUIDES_DROIT = ['action-de-groupe', 'prud-hommes', 'concurrence-deloyale', 'mise-en-demeure'];
 const MOTS_IA = /\b(boost\w*|révolutionn\w*|propuls\w*|sans effort|seamless|game[- ]changer|incontournable)\b/i;
 const EMOJI = /\p{Extended_Pictographic}/u;
 
@@ -21,6 +23,11 @@ describe.each(GUIDES_ATTENDUS)('guide %s', (id) => {
   test('cite ses sources et renvoie vers le jeu', () => {
     expect(doc.querySelectorAll('.sources a[href^="https://"]').length).toBeGreaterThan(0);
     expect([...doc.querySelectorAll('a')].some(a => a.getAttribute('href') === '/jouer')).toBe(true);
+  });
+
+  test.runIf(GUIDES_DROIT.includes(id))('un guide de droit cite une source officielle', () => {
+    const urls = [...doc.querySelectorAll('.sources a')].map(a => a.href);
+    expect(urls.some(u => /^https:\/\/(www\.)?(legifrance\.gouv\.fr|service-public\.fr|entreprendre\.service-public\.fr)\//.test(u))).toBe(true);
   });
 
   test('est listé sur la page des guides', () => {

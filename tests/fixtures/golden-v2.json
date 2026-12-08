@@ -1,0 +1,674 @@
+{
+ "facile": {
+  "equilibre": [
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 820081,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 607624,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 327119,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 794460,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 842313,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 454856,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 403545,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 865343,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 1010209,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 637901,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 353674,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 341193,
+    "tours": 20
+   }
+  ],
+  "endette": [
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 1045364,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 718203,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 471093,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 790849,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 959148,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 853013,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 524200,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 872246,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 1215211,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 605166,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 397140,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 874323,
+    "tours": 20
+   }
+  ],
+  "intl_global": [
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 1143733,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 536954,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 603610,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 701974,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 1312680,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 890113,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 487739,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 647331,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 1448466,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 447049,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 471749,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 736217,
+    "tours": 20
+   }
+  ]
+ },
+ "normal": {
+  "equilibre": [
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 607835,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 493279,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 217214,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 606235,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 557802,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 386382,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 287466,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 616465,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 749161,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": false,
+    "score": 0,
+    "tours": 9
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 148862,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 160966,
+    "tours": 20
+   }
+  ],
+  "endette": [
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 778269,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 538795,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 325293,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 578768,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 664649,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 637456,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 371111,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 593713,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 873578,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 408429,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": true,
+    "score": 224544,
+    "tours": 20
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 629702,
+    "tours": 20
+   }
+  ],
+  "intl_global": [
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 788209,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 322003,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 13
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 494746,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 945435,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 645315,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 14
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 457067,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 1069726,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": false,
+    "score": 0,
+    "tours": 14
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 11
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 456665,
+    "tours": 20
+   }
+  ]
+ },
+ "difficile": {
+  "equilibre": [
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 312881,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": false,
+    "score": 0,
+    "tours": 7
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 9
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 395460,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 333437,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": false,
+    "score": 0,
+    "tours": 17
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 9
+   },
+   {
+    "sec": "mode",
+    "gagne": false,
+    "score": 0,
+    "tours": 7
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 341613,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": false,
+    "score": 0,
+    "tours": 5
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 6
+   },
+   {
+    "sec": "mode",
+    "gagne": false,
+    "score": 0,
+    "tours": 7
+   }
+  ],
+  "endette": [
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 551054,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 255537,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 12
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 292730,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 407862,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": true,
+    "score": 394841,
+    "tours": 20
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 10
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 410194,
+    "tours": 20
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 584041,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": false,
+    "score": 0,
+    "tours": 9
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 12
+   },
+   {
+    "sec": "mode",
+    "gagne": true,
+    "score": 436556,
+    "tours": 20
+   }
+  ],
+  "intl_global": [
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 551476,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": false,
+    "score": 0,
+    "tours": 11
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 6
+   },
+   {
+    "sec": "mode",
+    "gagne": false,
+    "score": 0,
+    "tours": 7
+   },
+   {
+    "sec": "appli",
+    "gagne": false,
+    "score": 0,
+    "tours": 9
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": false,
+    "score": 0,
+    "tours": 5
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 5
+   },
+   {
+    "sec": "mode",
+    "gagne": false,
+    "score": 0,
+    "tours": 9
+   },
+   {
+    "sec": "appli",
+    "gagne": true,
+    "score": 636487,
+    "tours": 20
+   },
+   {
+    "sec": "ecommerce",
+    "gagne": false,
+    "score": 0,
+    "tours": 5
+   },
+   {
+    "sec": "food",
+    "gagne": false,
+    "score": 0,
+    "tours": 5
+   },
+   {
+    "sec": "mode",
+    "gagne": false,
+    "score": 0,
+    "tours": 6
+   }
+  ]
+ }
+}

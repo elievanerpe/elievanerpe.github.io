@@ -1025,6 +1025,16 @@ details > *:last-child { margin-bottom: 8px; }
 <div class="tooltip" id="tooltip"></div>
 
 <script>
+/* Hasard reproductible (mulberry32) */
+let __graine = Date.now() >>> 0;
+function setSeed(n) { __graine = n >>> 0; }
+function random() {
+  __graine = (__graine + 0x6D2B79F5) >>> 0;
+  let t = __graine;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
 /* =========================================================================
    CONFIG — tous les réglages regroupés ici
    ========================================================================= */
@@ -1365,7 +1375,7 @@ const CONFIG = {
       texte:"Un rival signe un gros coup médiatique.",
       effet: s => {
         const ids = Object.keys(s.concurrents);
-        const id = ids[Math.floor(Math.random() * ids.length)];
+        const id = ids[Math.floor(random() * ids.length)];
         s.concurrents[id].notoriete += 8000;
         return `${s.concurrents[id].nom} gagne +8 000 de notoriété`;
       }
@@ -1374,7 +1384,7 @@ const CONFIG = {
       texte:"Un rival perd des parts suite à un scandale.",
       effet: s => {
         const ids = Object.keys(s.concurrents);
-        const id = ids[Math.floor(Math.random() * ids.length)];
+        const id = ids[Math.floor(random() * ids.length)];
         s.concurrents[id].notoriete = Math.max(0, s.concurrents[id].notoriete - 12000);
         return `${s.concurrents[id].nom} perd 12 000 de notoriété`;
       }
@@ -1410,7 +1420,7 @@ const CONFIG = {
       texte:"Un rival stratégique vacille.",
       effet: s => {
         const ids = Object.keys(s.concurrents);
-        const id = ids[Math.floor(Math.random() * ids.length)];
+        const id = ids[Math.floor(random() * ids.length)];
         s.concurrents[id].pub = Math.max(500, s.concurrents[id].pub * 0.6);
         return `${s.concurrents[id].nom} coupe son budget pub`;
       }
@@ -1459,14 +1469,14 @@ const CONFIG = {
       choix: [
         { label: "Accepter (15 000 €)", effet: s => {
           s.tresorerie -= 15000;
-          if (Math.random() < 0.6) { s.notoriete += 22000; return "✨ Opération virale : +22 000 notoriété."; }
-          else if (Math.random() < 0.5) { s.notoriete += 6000; return "Résultat tiède : +6 000 notoriété seulement."; }
+          if (random() < 0.6) { s.notoriete += 22000; return "✨ Opération virale : +22 000 notoriété."; }
+          else if (random() < 0.5) { s.notoriete += 6000; return "Résultat tiède : +6 000 notoriété seulement."; }
           else { s.notoriete -= 4000; return "⚠️ L'influenceur dérape en live : -4 000 notoriété."; }
         }},
         { label: "Négocier à 7 000 € (50% il accepte)", effet: s => {
-          if (Math.random() < 0.5) {
+          if (random() < 0.5) {
             s.tresorerie -= 7000;
-            if (Math.random() < 0.55) { s.notoriete += 14000; return "Accepté. Post réussi : +14 000 notoriété."; }
+            if (random() < 0.55) { s.notoriete += 14000; return "Accepté. Post réussi : +14 000 notoriété."; }
             else { s.notoriete += 3000; return "Accepté. Impact faible : +3 000 notoriété."; }
           } else { return "L'influenceur refuse et vous snob publiquement : -2 000 notoriété."; }
         }},
@@ -1484,7 +1494,7 @@ const CONFIG = {
           return "Deal signé : +35% de demande mais 25% de marge en moins, pendant 4 trimestres.";
         }},
         { label: "Négocier (10% remise)", effet: s => {
-          if (Math.random() < 0.3) {
+          if (random() < 0.3) {
             s.mod_persistent = s.mod_persistent || {};
             s.mod_persistent.deal_distrib = { duree: 4, demande_bonus: 1.22, marge_malus: 0.9 };
             return "Accepté : +22% demande, -10% marge sur 4 trimestres.";
@@ -1500,14 +1510,14 @@ const CONFIG = {
       choix: [
         { label: "Opération ambitieuse (20k)", effet: s => {
           s.tresorerie -= 20000;
-          const r = Math.random();
+          const r = random();
           if (r < 0.45) { s.notoriete += 28000; s.mod_persistent = s.mod_persistent || {}; s.mod_persistent.collab = { duree: 3, demande_bonus: 1.18 }; return "🎉 Succès majeur : +28 000 notoriété, +18% demande 3 trim."; }
           else if (r < 0.75) { s.notoriete += 8000; return "Opération correcte : +8 000 notoriété."; }
           else { s.notoriete -= 6000; return "Flop : -6 000 notoriété, perçue comme opportuniste."; }
         }},
         { label: "Opération modeste (7k)", effet: s => {
           s.tresorerie -= 7000;
-          if (Math.random() < 0.7) { s.notoriete += 8000; return "Petite opération réussie : +8 000 notoriété."; }
+          if (random() < 0.7) { s.notoriete += 8000; return "Petite opération réussie : +8 000 notoriété."; }
           else { s.notoriete += 1000; return "Passe inaperçu : +1 000 notoriété."; }
         }},
         { label: "Refuser", effet: s => "Pas de collab, pas de risque." }
@@ -1571,7 +1581,7 @@ const CONFIG = {
       choix: [
         { label: "Lancer la campagne", effet: s => {
           s.tresorerie -= 4000;
-          if (Math.random() < 0.55) { s.notoriete += 12000; return "Bien reçu : +12 000 notoriété."; }
+          if (random() < 0.55) { s.notoriete += 12000; return "Bien reçu : +12 000 notoriété."; }
           else { s.notoriete -= 9000; s.nps -= 6; return "Bad buzz greenwashing : -9 000 notoriété, NPS -6."; }
         }},
         { label: "Refuser", effet: s => "Vous restez intègre." }
@@ -1617,7 +1627,7 @@ const CONFIG = {
       choix: [
         { label: "Pivoter (investir 12 000)", effet: s => {
           s.tresorerie -= 12000;
-          if (Math.random() < 0.5) { s.qualite += 15; return "Pivot réussi : +15 qualité produit."; }
+          if (random() < 0.5) { s.qualite += 15; return "Pivot réussi : +15 qualité produit."; }
           else { return "Pivot douloureux : juste 12 000 € dépensés, pas d'effet visible."; }
         }},
         { label: "Rester sur le core", effet: s => "Statu quo." }
@@ -1804,7 +1814,7 @@ function effet_pub(s, d, sec, boneq) {
     if (montant <= 0) continue;
     const cfg = CONFIG.CANAUX_PUB[canal];
     const aff = cfg.affinite[s.secteur] || 1;
-    const variance = 1 + (Math.random() - 0.5) * 2 * cfg.variance;
+    const variance = 1 + (random() - 0.5) * 2 * cfg.variance;
     const bonus_mkt = 1 + boneq.pub;
     const impact = montant * cfg.efficacite * aff * variance * bonus_mkt;
     budget_eff += impact;
@@ -1879,10 +1889,10 @@ function jouerTour() {
 
   // --- événement
   let evenement = null;
-  if (Math.random() < CONFIG.META.PROBA_EVENEMENT) {
+  if (random() < CONFIG.META.PROBA_EVENEMENT) {
     const dispo = CONFIG.EVENEMENTS.filter(e => !e.condition || e.condition(state));
     if (dispo.length) {
-      const e = dispo[Math.floor(Math.random() * dispo.length)];
+      const e = dispo[Math.floor(random() * dispo.length)];
       const effet_txt = e.effet(state);
       evenement = { titre: e.titre, texte: e.texte, effet: effet_txt, ico: e.ico };
     }
@@ -1932,20 +1942,20 @@ function jouerTour() {
       c.qualite = c.qualite * 0.94 + 2.5;
     } else if (c.type === "casseur") {
       if (c.pdm < 0.2) c.prix_facteur = Math.max(0.55, c.prix_facteur - 0.02);
-      c.pub = 1800 + Math.random() * 1000;
+      c.pub = 1800 + random() * 1000;
       c.qualite = c.qualite * 0.95 + 1.5;
     } else if (c.type === "premium") {
       if (c.pdm < 0.15) c.qualite = Math.min(95, c.qualite + 5);
-      c.pub = 3500 + Math.random() * 1500;
+      c.pub = 3500 + random() * 1500;
       c.qualite = c.qualite * 0.96 + 3;
     } else if (c.type === "geant") {
-      c.pub = 5000 + Math.random() * 1500;
+      c.pub = 5000 + random() * 1500;
       c.qualite = c.qualite * 0.97 + 2.5;
       // réagit lentement : si pdm en baisse 2 tours, augmente pub de +20%
       c.inertie = (c.inertie || 0) + (c.pdm < 0.2 ? 1 : -0.5);
       if (c.inertie > 2) { c.pub *= 1.2; c.inertie = 0; }
     } else if (c.type === "newcomer") {
-      c.pub = 2000 + Math.random() * 1500;
+      c.pub = 2000 + random() * 1500;
       c.qualite = c.qualite * 0.95 + 4;
     }
     c.notoriete = c.notoriete * 0.88 + c.pub * 0.3;
@@ -1955,7 +1965,7 @@ function jouerTour() {
 
   // --- newcomer apparition
   if (state.mod.newcomer_now && !state.concurrents.newcomer) {
-    const nom = CONFIG.NEWCOMER_NOMS[Math.floor(Math.random() * CONFIG.NEWCOMER_NOMS.length)];
+    const nom = CONFIG.NEWCOMER_NOMS[Math.floor(random() * CONFIG.NEWCOMER_NOMS.length)];
     state.concurrents.newcomer = {
       nom: nom, type: "newcomer", ico: "🆕",
       prix_facteur: 0.9, qualite: 35,
@@ -2120,10 +2130,10 @@ function jouerTour() {
   }
 
   // --- dilemme ?
-  if (!state.fin && Math.random() < CONFIG.META.PROBA_DILEMME && state.tour >= 2) {
+  if (!state.fin && random() < CONFIG.META.PROBA_DILEMME && state.tour >= 2) {
     const dispo = CONFIG.DILEMMES.filter(d => !state.dilemmes_vus || !state.dilemmes_vus.includes(d.id));
     if (dispo.length) {
-      state.dilemme_actif = dispo[Math.floor(Math.random() * dispo.length)];
+      state.dilemme_actif = dispo[Math.floor(random() * dispo.length)];
     }
   }
 
@@ -2361,7 +2371,7 @@ function proposerRachat(id) {
   const sante = (c.pdm || 0) * 4 + (c.notoriete / 30000) + (c.qualite / 100);
   const chance_refus = Math.min(CONFIG.RACHATS.CHANCE_REFUS_MAX, sante * 0.5);
   if (!confirm(`Proposer ${fmt(prix)} € pour ${c.nom} ?\n\nRisque de refus estimé : ${Math.round(chance_refus*100)}%`)) return;
-  if (Math.random() < chance_refus) {
+  if (random() < chance_refus) {
     toast(`${c.nom} refuse votre offre.`);
     state.rachats_refus = (state.rachats_refus || 0) + 1;
     return;
@@ -2419,8 +2429,8 @@ function tickPays(s, log) {
   for (const [id, po] of Object.entries(s.pays_ouverts)) {
     const cfg = CONFIG.PAYS[id];
     if (po.adoption < 1) po.adoption = Math.min(1, po.adoption + 1 / cfg.adoption_tours);
-    if (Math.random() < cfg.risque && cfg.evenements_locaux.length) {
-      const ev = cfg.evenements_locaux[Math.floor(Math.random() * cfg.evenements_locaux.length)];
+    if (random() < cfg.risque && cfg.evenements_locaux.length) {
+      const ev = cfg.evenements_locaux[Math.floor(random() * cfg.evenements_locaux.length)];
       const t = ev.effet(s);
       log.push({ sign: "info", txt: `${cfg.ico} ${ev.ico || "📍"} ${ev.titre} — ${t}` });
     }
@@ -2433,11 +2443,11 @@ function tickPays(s, log) {
 function genererCollabs() {
   if (!state) return;
   state.collabs_offertes = [];
-  if (Math.random() > CONFIG.PROBA_COLLAB) return;
-  const n = 1 + (Math.random() < 0.4 ? 1 : 0);
+  if (random() > CONFIG.PROBA_COLLAB) return;
+  const n = 1 + (random() < 0.4 ? 1 : 0);
   const pool = CONFIG.COLLABS.slice();
   for (let i = 0; i < n && pool.length; i++) {
-    const idx = Math.floor(Math.random() * pool.length);
+    const idx = Math.floor(random() * pool.length);
     state.collabs_offertes.push(pool.splice(idx, 1)[0]);
   }
 }
@@ -2449,14 +2459,14 @@ function accepterCollab(id) {
   state.tresorerie -= c.cout;
   state.collabs_resultats = state.collabs_resultats || [];
   if (c.mesure === "notoriete") {
-    const gain = Math.round(c.gain_min + Math.random() * (c.gain_max - c.gain_min));
+    const gain = Math.round(c.gain_min + random() * (c.gain_max - c.gain_min));
     if (gain >= 0) state.notoriete += gain;
     else state.notoriete = Math.max(0, state.notoriete + gain); // flop = malus
     state.collabs_resultats.push({ nom: c.nom, cout: c.cout, resultat: `${gain >= 0 ? "+" : ""}${fmt(gain)} notoriété`, gain });
     toast(`${c.nom} : ${gain >= 0 ? "+" : ""}${fmt(gain)} notoriété`);
   } else if (c.mesure === "demande") {
     state.mod_persistent = state.mod_persistent || {};
-    const bonus = c.demande_min + Math.random() * (c.demande_max - c.demande_min);
+    const bonus = c.demande_min + random() * (c.demande_max - c.demande_min);
     state.mod_persistent["collab_" + c.id] = { duree: c.duree || 3, demande_bonus: bonus };
     state.collabs_resultats.push({ nom: c.nom, cout: c.cout, resultat: `Demande ×${bonus.toFixed(2)} pendant ${c.duree||3} trim.` });
     toast(`${c.nom} activé`);
@@ -2532,12 +2542,12 @@ function genPresse(s) {
   else if (b > -5000) ton = "moyen";
   else if (b > -15000) ton = "mauvais";
   else ton = "catastrophe";
-  const src = CONFIG.PRESSE.sources[Math.floor(Math.random() * CONFIG.PRESSE.sources.length)];
+  const src = CONFIG.PRESSE.sources[Math.floor(random() * CONFIG.PRESSE.sources.length)];
   const templates = CONFIG.PRESSE.templates[ton];
   const metrics = ["son chiffre d'affaires", "sa part de marché", "sa visibilité", "sa qualité produit"];
-  const txt = templates[Math.floor(Math.random() * templates.length)]
+  const txt = templates[Math.floor(random() * templates.length)]
                 .replace("{boite}", s.nom)
-                .replace("{metric}", metrics[Math.floor(Math.random() * metrics.length)]);
+                .replace("{metric}", metrics[Math.floor(random() * metrics.length)]);
   return { source: src, texte: txt, tour: s.tour };
 }
 
@@ -3811,7 +3821,7 @@ function simuler(n = 100, strat = "equilibre") {
       stratSim(strat, state);
       // auto-répond aux dilemmes
       if (state.dilemme_actif) {
-        repondreDilemme(Math.floor(Math.random() * state.dilemme_actif.choix.length));
+        repondreDilemme(Math.floor(random() * state.dilemme_actif.choix.length));
       } else {
         jouerTour();
       }

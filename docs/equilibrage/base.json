@@ -1,0 +1,75 @@
+{
+ "seed": 1000,
+ "n": 300,
+ "resultats": {
+  "facile": {
+   "equilibre": {
+    "survie": 100,
+    "avg": 561798,
+    "med": 530058,
+    "min": 204358,
+    "max": 1356919
+   },
+   "endette": {
+    "survie": 99.7,
+    "avg": 683729,
+    "med": 668175,
+    "min": 292605,
+    "max": 1215211
+   },
+   "intl_global": {
+    "survie": 98.3,
+    "avg": 874149,
+    "med": 741788,
+    "min": 232962,
+    "max": 2480119
+   }
+  },
+  "normal": {
+   "equilibre": {
+    "survie": 92.7,
+    "avg": 393193,
+    "med": 357810,
+    "min": 101803,
+    "max": 1052627
+   },
+   "endette": {
+    "survie": 85.3,
+    "avg": 498841,
+    "med": 491816,
+    "min": 170872,
+    "max": 877656
+   },
+   "intl_global": {
+    "survie": 68.7,
+    "avg": 645659,
+    "med": 582847,
+    "min": 193620,
+    "max": 1845466
+   }
+  },
+  "difficile": {
+   "equilibre": {
+    "survie": 39,
+    "avg": 297516,
+    "med": 278742,
+    "min": 78128,
+    "max": 548223
+   },
+   "endette": {
+    "survie": 50.3,
+    "avg": 373471,
+    "med": 362793,
+    "min": 139962,
+    "max": 636573
+   },
+   "intl_global": {
+    "survie": 22.3,
+    "avg": 514120,
+    "med": 520481,
+    "min": 175486,
+    "max": 887145
+   }
+  }
+ }
+}

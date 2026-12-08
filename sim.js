@@ -42,6 +42,8 @@ global.confirm = () => true;
 // exécute le script en exposant les symboles nécessaires à global
 const exposer = `
 ;globalThis.CONFIG = CONFIG;
+globalThis.setSeed = setSeed;
+globalThis.random = random;
 globalThis.initPartie = initPartie;
 globalThis.jouerTour = jouerTour;
 globalThis.repondreDilemme = repondreDilemme;
@@ -205,28 +207,34 @@ function stratSim(name, s) {
   }
 }
 
+function jouerPartieSim(strat, diffId, seed, i) {
+  const secteurs = Object.keys(global.CONFIG.SECTEURS);
+  const sec = secteurs[i % secteurs.length];
+  global.setSeed(seed);
+  setState(null);
+  global.initPartie(sec, "Sim", "standard", diffId || "normal");
+  while (!getState().fin) {
+    stratSim(strat, getState());
+    if (getState().dilemme_actif) {
+      global.repondreDilemme(Math.floor(global.random() * getState().dilemme_actif.choix.length));
+    } else {
+      global.jouerTour();
+    }
+    if (getState().tour > global.CONFIG.META.TRIMESTRES + 2) break;
+  }
+  return {
+    sec,
+    gagne: !!getState().fin.gagne,
+    score: getState().fin.gagne ? getState().fin.score : 0,
+    tours: getState().tour - 1
+  };
+}
+
 function simuler(n, strat, diffId) {
   const res = [];
   const secteurs = Object.keys(global.CONFIG.SECTEURS);
   for (let i = 0; i < n; i++) {
-    const sec = secteurs[i % secteurs.length];
-    setState(null);
-    global.initPartie(sec, "Sim", "standard", diffId || "normal");
-    while (!getState().fin) {
-      stratSim(strat, getState());
-      if (getState().dilemme_actif) {
-        global.repondreDilemme(Math.floor(Math.random() * getState().dilemme_actif.choix.length));
-      } else {
-        global.jouerTour();
-      }
-      if (getState().tour > global.CONFIG.META.TRIMESTRES + 2) break;
-    }
-    res.push({
-      sec,
-      gagne: !!getState().fin.gagne,
-      score: getState().fin.gagne ? getState().fin.score : 0,
-      tours: getState().tour - 1
-    });
+    res.push(jouerPartieSim(strat, diffId, SEED + i, i));
   }
   const wins = res.filter(r => r.gagne).length;
   const scores = res.filter(r => r.gagne).map(r => r.score);
@@ -245,13 +253,28 @@ function simuler(n, strat, diffId) {
 }
 
 const strategies = ["equilibre", "endette", "intl_global"];
-const N = 60;
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const N = +arg("--n", 300);
+const SEED = +arg("--seed", 1000);
+const JSON_OUT = arg("--json", null);
+const GOLDEN_OUT = arg("--golden", null);
+const DIFFS = ["facile", "normal", "difficile"];
+if (GOLDEN_OUT) {
+  const g = {};
+  for (const diff of DIFFS) { g[diff] = {};
+    for (const s of strategies) g[diff][s] = Array.from({ length: 12 }, (_, i) => jouerPartieSim(s, diff, SEED + i, i)); }
+  fs.writeFileSync(GOLDEN_OUT, JSON.stringify(g, null, 1));
+  console.log("golden écrit : " + GOLDEN_OUT);
+  process.exit(0);
+}
+const sortie = { seed: SEED, n: N, resultats: {} };
 console.log(`\nValidation équilibrage par difficulté (${N} parties par combinaison)\n`);
 console.log("difficulté  | stratégie   | survie    | score moy. | médian     | pire     | meilleur");
 console.log("-".repeat(100));
 for (const diff of ["facile", "normal", "difficile"]) {
 for (const s of strategies) {
   const r = simuler(N, s, diff);
+  (sortie.resultats[diff] = sortie.resultats[diff] || {})[s] = { survie: Math.round(r.wins / r.n * 1000) / 10, avg: r.avg, med: r.med, min: r.min, max: r.max };
   const surv = `${r.wins}/${r.n} (${Math.round(r.wins/r.n*100)}%)`;
   console.log(
     diff.padEnd(12) + "| " + s.padEnd(12) + "| " + surv.padEnd(10) +
@@ -263,3 +286,4 @@ for (const s of strategies) {
 }
 console.log("-".repeat(100));
 }
+if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify(sortie, null, 1));

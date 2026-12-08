@@ -1,0 +1,46 @@
+---
+import Site from '../../layouts/Site.astro';
+import { render } from 'astro:content';
+import { guidesTries, minutesDeLecture, dateFr } from '../../lib/guides.js';
+
+export async function getStaticPaths() {
+  const guides = await guidesTries();
+  return guides.map(g => ({ params: { id: g.id }, props: { guide: g, autres: guides.filter(x => x.id !== g.id && x.data.theme === g.data.theme).slice(0, 2) } }));
+}
+
+const { guide, autres } = Astro.props;
+const { Content } = await render(guide);
+const d = guide.data;
+---
+<Site titre={d.titre} description={d.description} image={`/og/guides/${guide.id}.png`} type="article">
+  <article class="conteneur">
+    <p class="etiquette">{d.theme === 'droit' ? 'Droit des affaires' : 'Gestion'} · {minutesDeLecture(guide.body)} min de lecture</p>
+    <h1>{d.titre}</h1>
+    <p class="chapeau">{d.description}</p>
+    <div class="prose">
+      <Content />
+    </div>
+    <aside class="carte essayer">
+      <p><b>Essayez dans le jeu.</b> Ma Boîte vous laisse tester ces choix sans risquer un euro.</p>
+      <a class="bouton" href="/jouer">Lancer une partie</a>
+    </aside>
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>{d.sources.map(s => <li><a href={s.url} rel="noopener">{s.nom}</a></li>)}</ul>
+      <p class="discret">Publié le {dateFr(d.date)}.</p>
+    </section>
+    {autres.length > 0 && (
+      <section>
+        <h2>À lire aussi</h2>
+        <ul class="autres">{autres.map(a => <li><a href={`/guides/${a.id}/`}>{a.data.titre}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Site>
+
+<style>
+  .essayer { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin: 40px 0; max-width: 68ch; }
+  .essayer p { margin: 0; }
+  .sources ul, .autres { padding-left: 1.2em; }
+  .sources li { margin: 6px 0; }
+</style>

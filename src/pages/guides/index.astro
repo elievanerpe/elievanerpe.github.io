@@ -1,0 +1,38 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guidesTries, minutesDeLecture } from '../../lib/guides.js';
+
+const guides = await guidesTries();
+const groupes = [
+  { theme: 'gestion', titre: 'Gérer sa boîte' },
+  { theme: 'droit', titre: 'Le droit des affaires' },
+];
+---
+<Site titre="Les guides" description="Des guides simples pour comprendre la gestion d'une entreprise et le droit des affaires : prix, financement, bilan, procès." image="/og/guides.png">
+  <div class="conteneur">
+    <h1>Les guides</h1>
+    <p class="chapeau">Ce que le jeu simplifie, expliqué en vrai. Chaque guide se lit en quelques minutes et sert aussi en dehors du jeu.</p>
+    {groupes.map(g => (
+      <section>
+        <h2>{g.titre}</h2>
+        <ul class="liste-guides">
+          {guides.filter(x => x.data.theme === g.theme).map(x => (
+            <li>
+              <a href={`/guides/${x.id}/`}>{x.data.titre}</a>
+              <p>{x.data.description}</p>
+              <span class="discret">{minutesDeLecture(x.body)} min de lecture</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Site>
+
+<style>
+  .liste-guides { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+  .liste-guides li { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .liste-guides a { font-size: 20px; font-weight: 800; color: var(--texte); text-decoration: none; }
+  .liste-guides a:hover { color: var(--accent); }
+  .liste-guides p { color: var(--texte-2); margin: 6px 0 4px; font-size: 16px; }
+</style>

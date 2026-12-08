@@ -1,4 +1,5 @@
 // Liste des images de partage à fabriquer : une par page du site.
+import { getCollection } from 'astro:content';
 import { PERSONNAGES } from '../game/donnees/personnages.js';
 
 const FIXES = [
@@ -16,5 +17,7 @@ export async function pagesPartage() {
   const personnages = PERSONNAGES
     .filter(p => p.sorte !== 'juge')
     .map(p => ({ slug: `personnages/${p.id}`, titre: p.nom, sousTitre: `${p.role}. ${p.description}` }));
-  return [...FIXES, ...personnages];
+  const guides = (await getCollection('guides'))
+    .map(g => ({ slug: `guides/${g.id}`, titre: g.data.titre, sousTitre: g.data.description }));
+  return [...FIXES, ...guides, ...personnages];
 }

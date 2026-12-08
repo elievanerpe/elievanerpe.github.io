@@ -195,11 +195,6 @@ export const CONFIG = {
     TOURS_RISQUE_PERTE: 3,         // nb tours consécutifs déficitaires avec part<50 avant perte de contrôle
     POURCENT_MAX_TOUR: 40,         // max % vendable en une opération
     POURCENT_MIN: 5,
-    INVESTISSEURS: [
-      { type:"ba",       nom:"Business Angel",  max_part:20, prime_valo:1.05, desc:"Payeur correct, prend peu de parts." },
-      { type:"vc_early", nom:"VC early-stage",  max_part:35, prime_valo:0.95, desc:"Valorisation standard, demande sièges d'observateur." },
-      { type:"vc_growth",nom:"VC growth",       max_part:50, prime_valo:0.85, desc:"Décote 15%, mais peut injecter gros." }
-    ]
   },
 
   RACHATS: {

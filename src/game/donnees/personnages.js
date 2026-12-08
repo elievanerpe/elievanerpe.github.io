@@ -40,7 +40,7 @@ export const PERSONNAGES = [
     id: "moreau", nom: "Lina Moreau", sorte: "banquier", vereux: false, fond: "#6b4a1f",
     role: "Fonds régional public", caractere: "Exigeante sur l'emploi",
     description: "Prêt à 0 %, à condition d'embaucher. Sinon, pénalité.",
-    regles: { montant: [10000, 80000], taux_fixe: 0, embauches_requises: 2, delai: 4, penalite: 5000 },
+    regles: { montant: [10000, 60000], taux_fixe: 0, embauches_requises: 2, delai: 4, penalite: 5000 },
     repliques: {
       ouverture: "« La région soutient les entreprises qui créent des emplois. Zéro intérêt, mais vous embauchez dans l'année. »",
       succes: "« C'est entendu, je l'inscris au dossier. »",
@@ -51,7 +51,7 @@ export const PERSONNAGES = [
     id: "valdez", nom: "Marc Valdez", sorte: "banquier", vereux: false, fond: "#7a3d2a",
     role: "Prêteur « à la croissance »", caractere: "Joueur",
     description: "Vous remboursez un pourcentage de votre chiffre d'affaires : peu quand ça va mal, beaucoup quand ça va bien.",
-    regles: { montant: [20000, 150000], pct_ca: 0.08, multiple_total: 1.35 },
+    regles: { montant: [20000, 150000], pct_ca: 0.125, multiple_total: 1.6 },
     repliques: {
       ouverture: "« Pas de mensualité fixe : vous me reversez une part de vos ventes jusqu'à ce que le compte soit bon. On grandit ensemble. »",
       succes: "« Vous savez négocier, j'aime ça. »",
@@ -150,7 +150,7 @@ export const PERSONNAGES = [
     id: "avocat_cabinet", nom: "Cabinet Ferrand & Associés", sorte: "avocat", vereux: false, fond: "#2c3b4b",
     role: "Cabinet d'avocats", caractere: "Solide, méthodique",
     description: "Un bon équilibre entre prix et efficacité.",
-    regles: { frais_trim: 5000, bonus: 0.15 },
+    regles: { frais_trim: 4000, bonus: 0.15 },
     repliques: { ouverture: "« Nous avons traité des dizaines d'affaires comme la vôtre. »" },
   },
   {

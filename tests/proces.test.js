@@ -75,8 +75,8 @@ test('gagner un procès abusif rembourse la moitié des frais d avocat', () => {
     const avant = s.tresorerie;
     tickProces(s, []); tickProces(s, []);
     if (p.verdict.gagne) {
-      expect(avant - s.tresorerie).toBe(10000 - 5000);
-      expect(p.verdict.montant).toBe(5000);
+      expect(avant - s.tresorerie).toBe(8000 - 4000);
+      expect(p.verdict.montant).toBe(4000);
       return;
     }
   }
@@ -92,7 +92,7 @@ test('perdre un procès contre le joueur : sanction, notoriété et scandale', (
     p.duree = 1;
     tickProces(s, []);
     if (!p.verdict.gagne) {
-      expect(-p.verdict.montant).toBeGreaterThanOrEqual(15000);
+      expect(-p.verdict.montant).toBeGreaterThanOrEqual(10000);
       expect(s.notoriete).toBe(7000);
       expect(s.scandales).toBe(1);
       return;

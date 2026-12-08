@@ -70,13 +70,13 @@ test('moreau ne pénalise pas si on a embauché', () => {
   expect(s.prets.find(x => x.banquierId === 'moreau').taux).toBe(0);
 });
 
-test('valdez prend 8 % du chiffre d affaires et se clôt à 1,35 fois', () => {
+test('valdez prend 12,5 % du chiffre d affaires et se clôt à 1,6 fois', () => {
   const s = partie();
   s.tresorerie = 100000;
   signerPretAvec(s, 'valdez', 20000, 8);
   const avant = s.tresorerie;
   tickPrets(s, [], 50000);
-  expect(avant - s.tresorerie).toBeCloseTo(4000, 5);
+  expect(avant - s.tresorerie).toBeCloseTo(6250, 5);
   for (let i = 0; i < 20; i++) tickPrets(s, [], 50000);
   expect(s.prets.find(x => x.banquierId === 'valdez')).toBeUndefined();
 });

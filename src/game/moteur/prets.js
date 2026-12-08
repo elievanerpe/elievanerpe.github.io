@@ -42,33 +42,6 @@ export function motifRefus(s, montant) {
   return null;
 }
 
-export function conditionsPret(s, montant, duree) {
-  const taux = calculerTauxPret(s, montant, duree);
-  const mens = mensualite_annuite(montant, taux, duree);
-  const total = mens * duree;
-  const interets = total - montant;
-  const refus = motifRefus(s, montant);
-  return { taux, mensualite: mens, total, interets, refus };
-}
-
-export function signerPret(s, montant, duree) {
-  const c = conditionsPret(s, montant, duree);
-  if (c.refus) return { ok: false, raison: c.refus };
-  s.prets.push({
-    id: Date.now(),
-    capital_initial: montant,
-    capital_restant: montant,
-    taux: c.taux,
-    mensualite: c.mensualite,
-    trimestres_restants: duree,
-    duree_init: duree,
-    impayes: 0
-  });
-  s.tresorerie += montant;
-  s.pret_form = null;
-  return { ok: true, message: `Prêt signé : +${fmt(montant)} €` };
-}
-
 // ---------- Prêts par banquier ----------
 
 const BANQUIERS = PERSONNAGES.filter(p => p.sorte === "banquier").map(p => p.id);

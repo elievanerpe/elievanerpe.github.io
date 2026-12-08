@@ -1,0 +1,142 @@
+{
+ "seed": 1000,
+ "n": 300,
+ "resultats": {
+  "facile": {
+   "equilibre": {
+    "survie": 100,
+    "avg": 555555,
+    "med": 530279,
+    "min": 238762,
+    "max": 1032044,
+    "choix": {},
+    "proces_par_partie": 0.47
+   },
+   "endette": {
+    "survie": 98.7,
+    "avg": 670324,
+    "med": 643745,
+    "min": 196030,
+    "max": 1153520,
+    "choix": {
+     "moreau": 300
+    },
+    "proces_par_partie": 0.42
+   },
+   "intl_global": {
+    "survie": 97,
+    "avg": 841274,
+    "med": 705601,
+    "min": 275495,
+    "max": 2367178,
+    "choix": {
+     "mollet": 300
+    },
+    "proces_par_partie": 0.4
+   },
+   "vereux": {
+    "survie": 95.7,
+    "avg": 294210,
+    "med": 282998,
+    "min": 77280,
+    "max": 629530,
+    "choix": {
+     "kessel": 300,
+     "lazare": 26
+    },
+    "proces_par_partie": 1.35
+   }
+  },
+  "normal": {
+   "equilibre": {
+    "survie": 89.7,
+    "avg": 386816,
+    "med": 374227,
+    "min": 134757,
+    "max": 791587,
+    "choix": {},
+    "proces_par_partie": 0.44
+   },
+   "endette": {
+    "survie": 84,
+    "avg": 484578,
+    "med": 480068,
+    "min": 168605,
+    "max": 856554,
+    "choix": {
+     "moreau": 300
+    },
+    "proces_par_partie": 0.38
+   },
+   "intl_global": {
+    "survie": 64.3,
+    "avg": 625192,
+    "med": 555406,
+    "min": 214104,
+    "max": 1405666,
+    "choix": {
+     "mollet": 103,
+     "valdez": 197
+    },
+    "proces_par_partie": 0.36
+   },
+   "vereux": {
+    "survie": 68.7,
+    "avg": 208042,
+    "med": 202302,
+    "min": 57941,
+    "max": 473529,
+    "choix": {
+     "kessel": 300,
+     "lazare": 79
+    },
+    "proces_par_partie": 1.35
+   }
+  },
+  "difficile": {
+   "equilibre": {
+    "survie": 35,
+    "avg": 272192,
+    "med": 255146,
+    "min": 79029,
+    "max": 566742,
+    "choix": {},
+    "proces_par_partie": 0.24
+   },
+   "endette": {
+    "survie": 45.7,
+    "avg": 356288,
+    "med": 352867,
+    "min": 147977,
+    "max": 654544,
+    "choix": {
+     "moreau": 300
+    },
+    "proces_par_partie": 0.31
+   },
+   "intl_global": {
+    "survie": 27,
+    "avg": 495076,
+    "med": 490965,
+    "min": 81626,
+    "max": 1008182,
+    "choix": {
+     "valdez": 300
+    },
+    "proces_par_partie": 0.18
+   },
+   "vereux": {
+    "survie": 20.3,
+    "avg": 162312,
+    "med": 158910,
+    "min": 62352,
+    "max": 302613,
+    "choix": {
+     "kessel": 300,
+     "lazare": 235
+    },
+    "proces_par_partie": 1.66
+   }
+  }
+ }
+}

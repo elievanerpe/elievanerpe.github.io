@@ -1,7 +1,42 @@
 import { CONFIG } from "../src/game/donnees/config.js";
 import { capacite_totale } from "../src/game/moteur/marche.js";
-import { signerPret } from "../src/game/moteur/prets.js";
-import { signerLevee } from "../src/game/moteur/levees.js";
+import { banquiersVisibles, offrePret, signerPretAvec } from "../src/game/moteur/prets.js";
+import { offreLevee, signerLeveeAvec, refuserOffreOrsini } from "../src/game/moteur/levees.js";
+import { choisirAvocat, ignorerAlerte } from "../src/game/moteur/proces.js";
+import { personnage, parSorte } from "../src/game/donnees/personnages.js";
+
+// Emprunte chez le banquier honnête qui fait rembourser le moins, parmi ceux qui acceptent.
+function emprunter(s, montant, duree) {
+  const offres = banquiersVisibles(s)
+    .filter(id => !personnage(id).vereux)
+    .map(id => ({ id, o: offrePret(s, id, montant, duree) }))
+    .filter(x => x.o.ok)
+    .sort((a, b) => a.o.total - b.o.total);
+  if (!offres.length) return null;
+  signerPretAvec(s, offres[0].id, montant, duree);
+  (s.choix_strat ||= []).push(offres[0].id);
+  return offres[0].id;
+}
+
+// Lève chez l'investisseur honnête qui apporte le plus, parmi ceux qui acceptent.
+function lever(s, pourcent) {
+  const offres = parSorte("investisseur")
+    .filter(p => !p.vereux)
+    .map(p => ({ id: p.id, o: offreLevee(s, p.id, pourcent) }))
+    .filter(x => x.o.ok)
+    .sort((a, b) => b.o.montant - a.o.montant);
+  if (!offres.length) return null;
+  signerLeveeAvec(s, offres[0].id, pourcent);
+  (s.choix_strat ||= []).push(offres[0].id);
+  return offres[0].id;
+}
+
+// Procès : cabinet solide (junior pour le véreux), jamais d'amiable ; alertes ignorées ; offre Orsini refusée.
+function gererJustice(name, s) {
+  for (const p of s.proces || []) if (p.statut === "choix_avocat") choisirAvocat(s, p.id, name === "vereux" ? "avocat_jeune" : "avocat_cabinet");
+  for (const a of [...(s.alertes || [])]) ignorerAlerte(s, a.id);
+  if (s.offre_orsini) refuserOffreOrsini(s);
+}
 import { accepterCollab } from "../src/game/moteur/collabs.js";
 import { prixRachatPropose, proposerRachat } from "../src/game/moteur/rachats.js";
 import { ouvrirPays } from "../src/game/moteur/international.js";
@@ -15,6 +50,7 @@ export function appliquerStrategie(name, s) {
   const cap = capacite_totale(s);
   const satured = last && last.ventes >= cap * 0.9;
   const bp = (social, seo, influ, presse) => { d.pub = {social, seo, influenceur: influ, presse}; };
+  gererJustice(name, s);
 
   switch (name) {
     case "prix_bas":
@@ -59,7 +95,7 @@ export function appliquerStrategie(name, s) {
       if (satured && tr > 20000) d.embauche.operations = 1;
       d.invest_produit = Math.min(2500, tr*0.07);
       if (s.tour === 1 && !s.prets.length) {
-        signerPret(s, 60000, 12);
+        emprunter(s, 60000, 12);
       }
       // essaie collabs rentables
       for (const c of (s.collabs_offertes || [])) {
@@ -75,7 +111,7 @@ export function appliquerStrategie(name, s) {
       if (satured && tr > 20000) d.embauche.operations = 1;
       d.invest_produit = Math.min(2500, tr*0.06);
       if (s.tour === 3 && !s.investisseurs.length) {
-        signerLevee(s, 20, "vc_early");
+        lever(s, 20);
       }
       break;
     case "intl_europe":
@@ -96,7 +132,7 @@ export function appliquerStrategie(name, s) {
       if (satured && tr > 20000) d.embauche.operations = 1;
       d.invest_produit = Math.min(2500, tr*0.06);
       if (s.tour === 2 && !s.prets.length) {
-        signerPret(s, 80000, 16);
+        emprunter(s, 80000, 16);
       }
       if (s.tour === 3 && !s.pays_ouverts.europe) {
         ouvrirPays(s, "europe");
@@ -125,6 +161,19 @@ export function appliquerStrategie(name, s) {
           proposerRachat(s, cibles[0].id);
          
         }
+      }
+      break;
+    case "vereux":
+      // comme équilibre, mais accepte Tony Lazare dès qu'il apparaît et lève 20 % chez Kessel au trimestre 3
+      d.prix = Math.round(sec.prix_ref * 1.1);
+      bp(Math.min(1500, tr*0.04), 800, 0, 1000);
+      if (satured && tr > 18000) d.embauche.operations = 1;
+      d.invest_produit = Math.min(1800, tr*0.05);
+      if (banquiersVisibles(s).includes("lazare") && !s.prets.some(p => p.banquierId === "lazare")) {
+        if (signerPretAvec(s, "lazare", 30000, 4).ok) (s.choix_strat ||= []).push("lazare");
+      }
+      if (s.tour === 3 && !s.investisseurs.some(i => i.investisseurId === "kessel")) {
+        if (signerLeveeAvec(s, "kessel", 20).ok) (s.choix_strat ||= []).push("kessel");
       }
       break;
     case "equilibre": default:

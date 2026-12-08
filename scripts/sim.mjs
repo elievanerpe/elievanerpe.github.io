@@ -19,7 +19,8 @@ export function jouerPartieSim(strat, diffId, seed, i) {
     else jouerTour(s);
     if (s.tour > CONFIG.META.TRIMESTRES + 2) break;
   }
-  return { sec, gagne: !!s.fin.gagne, score: s.fin.gagne ? s.fin.score : 0, tours: s.tour - 1 };
+  return { sec, gagne: !!(s.fin && s.fin.gagne), score: s.fin && s.fin.gagne ? s.fin.score : 0, tours: s.tour - 1,
+           choix: s.choix_strat || [], proces: (s.proces || []).length };
 }
 
 export function simuler(n, strat, diffId, seed) {
@@ -29,7 +30,10 @@ export function simuler(n, strat, diffId, seed) {
   const scores = res.filter(r => r.gagne).map(r => r.score).sort((a, b) => a - b);
   const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
   const med = scores.length ? scores[Math.floor(scores.length / 2)] : 0;
-  return { strat, wins, n, survie: Math.round(wins / n * 1000) / 10, avg, med, min: scores[0] || 0, max: scores[scores.length - 1] || 0 };
+  const choix = {};
+  for (const r of res) for (const id of r.choix) choix[id] = (choix[id] || 0) + 1;
+  const proces = Math.round(res.reduce((a, r) => a + r.proces, 0) / n * 100) / 100;
+  return { strat, wins, n, choix, proces, survie: Math.round(wins / n * 1000) / 10, avg, med, min: scores[0] || 0, max: scores[scores.length - 1] || 0 };
 }
 
 function principal() {
@@ -53,8 +57,9 @@ function principal() {
     sortie.resultats[d] = {};
     for (const st of strategies) {
       const r = simuler(N, st, d, SEED);
-      sortie.resultats[d][st] = { survie: r.survie, avg: r.avg, med: r.med, min: r.min, max: r.max };
-      console.log(d.padEnd(12) + "| " + st.padEnd(12) + "| " + (r.survie + " %").padEnd(8) + "| " + String(r.avg).padStart(10) + " | " + String(r.med).padStart(9));
+      sortie.resultats[d][st] = { survie: r.survie, avg: r.avg, med: r.med, min: r.min, max: r.max, choix: r.choix, proces_par_partie: r.proces };
+      const choix = Object.entries(r.choix).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ") || "aucun";
+      console.log(d.padEnd(12) + "| " + st.padEnd(12) + "| " + (r.survie + " %").padEnd(8) + "| " + String(r.avg).padStart(10) + " | " + String(r.med).padStart(9) + " | procès " + r.proces + " | " + choix);
     }
   }
   const json = arg("--json", null);

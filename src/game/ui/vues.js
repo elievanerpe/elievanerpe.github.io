@@ -182,6 +182,7 @@ export function renderJeu(main) {
   const h = jeu.s.historique;
   const dernier = h.length ? h[h.length - 1] : null;
   const dil = dilemmeActif(jeu.s);
+  const dec = renderDecisions(sec, d);
 
   main.innerHTML = `
     <div class="vue vue-${['argent','tribunal'].includes(jeu.onglet) ? jeu.onglet : 'plateau'}">
@@ -203,10 +204,15 @@ export function renderJeu(main) {
         ${renderConcurrents(sec)}
       </div>
       <div class="col ${jeu.onglet==='decisions'?'show':''}">
-        ${renderDecisions(sec, d)}
+        ${dec.choix}
+      </div>
+      <div class="col ${jeu.onglet==='decisions'?'show':''}">
+        ${dec.equipe}
       </div>
       <div class="col ${jeu.onglet==='bilan'?'show':''}">
         ${renderBilanCard(h)}
+        ${renderCroissance()}
+        <div class="journal-bureau">${renderPresse()}</div>
       </div>
     </div>
 
@@ -368,7 +374,7 @@ export function renderDecisions(sec, d) {
     return s;
   }, 0);
   const prev = previewTour(jeu.s);
-  return `
+  return { choix: `
     <div class="card">
       <h2><span class="ico"></span> Décisions · T${jeu.s.tour}</h2>
 
@@ -401,6 +407,18 @@ export function renderDecisions(sec, d) {
 
       <div class="field">
         <div class="field-head">
+          <span class="lbl" data-tt="Argent dépensé pour améliorer la qualité (qui se déprécie à chaque tour).">Invest. produit (R&D)</span>
+          <span class="val" id="v-inv">${fmt(d.invest_produit)} €</span>
+        </div>
+        <input type="range" id="i-inv" min="0" max="30000" step="500" value="${d.invest_produit}">
+        <div class="hint">Impact qualité sectoriel : ×${sec.qualite_impact}</div>
+      </div>
+    </div>
+  `, equipe: `
+    <div class="card">
+      <h2><span class="ico"></span> Équipe et prévision</h2>
+      <div class="field">
+        <div class="field-head">
           <span class="lbl" data-tt="Chaque profil apporte des bonus spécifiques. Tech : qualité. Commercial : ventes. Marketing : efficacité pub. Ops : capacité + baisse coût.">Équipe</span>
           <span class="val">${equipe_total_fn(jeu.s)} pers.</span>
         </div>
@@ -421,15 +439,6 @@ export function renderDecisions(sec, d) {
         <div class="hint">Embauche : ${fmt(CONFIG.COUT_RECRUT)} €/pers. · Licenciement : ${fmt(CONFIG.COUT_LICENCIEMENT)} €/pers.<br>Coût RH ponctuel ce tour : <b>${fmt(totalCoutRH)} €</b></div>
       </div>
 
-      <div class="field">
-        <div class="field-head">
-          <span class="lbl" data-tt="Argent dépensé pour améliorer la qualité (qui se déprécie à chaque tour).">Invest. produit (R&D)</span>
-          <span class="val" id="v-inv">${fmt(d.invest_produit)} €</span>
-        </div>
-        <input type="range" id="i-inv" min="0" max="30000" step="500" value="${d.invest_produit}">
-        <div class="hint">Impact qualité sectoriel : ×${sec.qualite_impact}</div>
-      </div>
-
       ${prev ? `
       <div class="preview-box">
         <h4>Prévisualisation du trimestre (sans événement)</h4>
@@ -441,11 +450,9 @@ export function renderDecisions(sec, d) {
         <div class="kpi-row"><span class="lbl">Δ Trésorerie</span><span class="val ${(prev.benefice - prev.invest) >= 0 ? 'pos' : 'neg'}">${(prev.benefice - prev.invest) >= 0 ? '+' : ''}${fmt(prev.benefice - prev.invest)} €</span></div>
       </div>
       ` : ''}
-
-      <button class="btn btn-ok" style="width:100%;margin-top:14px;padding:14px;font-size:17px" onclick="MB.validerTour()">Valider le trimestre </button>
     </div>
-    ${renderCroissance()}
-  `;
+    <button class="btn btn-ok valider-trimestre" onclick="MB.validerTour()">Valider le trimestre</button>
+  ` };
 }
 
 export function renderCroissance() {

@@ -55,3 +55,16 @@ test("sur téléphone, seules les colonnes de l'onglet choisi s'affichent", () =
   const bloc = css.slice(css.indexOf('/* ---------- Plateau sur un écran'));
   expect(bloc).toMatch(/@media \(max-width: 1000px\)\s*\{\s*\.col:not\(\.show\)\s*\{\s*display:\s*none/);
 });
+
+test('chaque jauge sait jusqu’où se remplir, et suit le curseur', () => {
+  window.MB.onglet('dashboard');
+  const prix = document.getElementById('i-prix');
+  const attendu = (r) => `${((r.value - r.min) / (r.max - r.min)) * 100}%`;
+  expect(prix.style.getPropertyValue('--rempli')).toBe(attendu(prix));
+  prix.value = prix.max;
+  prix.dispatchEvent(new Event('input'));
+  expect(prix.style.getPropertyValue('--rempli')).toBe('100%');
+  for (const r of document.querySelectorAll('#main input[type=range]')) {
+    expect(r.style.getPropertyValue('--rempli')).not.toBe('');
+  }
+});

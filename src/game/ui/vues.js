@@ -682,7 +682,16 @@ export function renderCollabs() {
   `;
 }
 
+function remplirJauge(r) {
+  const pct = ((r.value - r.min) / (r.max - r.min)) * 100;
+  r.style.setProperty('--rempli', `${pct}%`);
+}
+
 export function bindDecisionInputs() {
+  document.querySelectorAll('#main input[type=range]').forEach((r) => {
+    remplirJauge(r);
+    r.addEventListener('input', () => remplirJauge(r));
+  });
   const prixEl = document.getElementById("i-prix");
   const sec = CONFIG.SECTEURS[jeu.s.secteur];
   if (prixEl) {

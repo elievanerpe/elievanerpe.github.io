@@ -50,3 +50,17 @@ test("sans procès ni alerte, le compteur n'affiche rien", () => {
   const badge = main().querySelector('.tab[data-onglet="tribunal"] .badge');
   expect(badge).toBeNull();
 });
+
+test('la carte Attaquer range les motifs dans un menu déroulant fermé par concurrent', () => {
+  const s = window.MB.etat();
+  s.proces = []; s.alertes = [];
+  window.MB.onglet('tribunal');
+  const menus = [...main().querySelectorAll('.attaque details.attaque-ligne')];
+  const vivants = Object.values(s.concurrents).filter(c => c.alive);
+  expect(menus.length).toBe(vivants.length);
+  for (const m of menus) {
+    expect(m.open).toBe(false);
+    expect(m.querySelector('summary').textContent.trim().length).toBeGreaterThan(0);
+    expect(m.querySelectorAll('button').length).toBe(3);
+  }
+});

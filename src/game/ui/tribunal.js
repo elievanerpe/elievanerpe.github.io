@@ -125,9 +125,10 @@ function carteAttaque(s) {
   const lignes = vivants.map(([cid, c]) => {
     const motifs = motifsAttaque(s, cid);
     if (!motifs.length) return "";
-    return `<div class="attaque-ligne"><div class="attaque-nom">${c.nom}</div>
+    const meilleure = Math.max(...motifs.map(m => m.proba));
+    return `<details class="attaque-ligne"><summary class="attaque-nom">${c.nom} <span class="tag">jusqu'à ${pourcent(meilleure)} de chances</span></summary>
       ${motifs.map(m => `<button class="choix" onclick="MB.attaquer('${cid}','${m.typeId}')">${m.titre}
-        <span class="tag">${pourcent(m.proba)} de chances${m.indice ? ", indice repéré" : ", sans indice"}</span></button>`).join("")}</div>`;
+        <span class="tag">${pourcent(m.proba)} de chances${m.indice ? ", indice repéré" : ", sans indice"}</span></button>`).join("")}</details>`;
   }).join("");
   if (!lignes) return "";
   return `

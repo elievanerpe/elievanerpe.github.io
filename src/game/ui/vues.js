@@ -5,6 +5,7 @@ import { renderTribunal, affairesEnAttente } from "./tribunal.js";
 import { fmt, fmt1 } from "../format.js";
 import { jeu } from "./etat-ui.js";
 import { sauver } from "../sauvegarde.js";
+import { SUCCES, enregistrerFin, lirePalmares } from "../palmares.js";
 import { saisonCourante, budget_pub_total, salaires_total, capacite_totale, bonus_equipe, equipe_total_fn } from "../moteur/marche.js";
 import { valorisation, previewTour, dilemmeActif } from "../moteur/partie.js";
 import { dette_totale } from "../moteur/prets.js";
@@ -905,6 +906,23 @@ export function renderChart() {
   `;
 }
 
+// Palmarès et succès, gardés d'une partie à l'autre.
+function renderPalmares(s) {
+  enregistrerFin(s);
+  sauver(s);
+  const note = s.palmares_note;
+  const p = lirePalmares();
+  const items = SUCCES.map(x => {
+    const obtenu = p.succes.includes(x.id);
+    const nouveau = note.nouveauxSucces.includes(x.id);
+    return `<li class="${obtenu ? 'obtenu' : 'a-obtenir'}${nouveau ? ' nouveau' : ''}" title="${x.desc}"><b>${x.nom}</b>${nouveau ? ' <span class="tag">nouveau</span>' : ''}<br><small>${x.desc}</small></li>`;
+  }).join('');
+  return `
+    ${note.nouveauRecord ? '<p class="record">Nouveau record personnel !</p>' : ''}
+    <p class="palmares">${p.parties} partie${p.parties > 1 ? 's' : ''} jouée${p.parties > 1 ? 's' : ''} · meilleur score : <b>${fmt(p.meilleur_score)} €</b> · succès : ${p.succes.length}/${SUCCES.length}</p>
+    <ul class="succes-liste">${items}</ul>`;
+}
+
 export function renderFin(main) {
   const h = jeu.s.historique;
   const totalCA = h.reduce((s,x) => s + x.ca, 0);
@@ -934,7 +952,11 @@ export function renderFin(main) {
         ` : `
           <p style="color:var(--mut);font-size:16px">Vous avez tenu <b class="warn">${jeu.s.tour - 1}</b> trimestre${jeu.s.tour-1>1?'s':''}.</p>
         `}
-        <div style="margin-top:28px"><button class="btn" style="padding:14px 28px;font-size:17px" onclick="MB.nouvellePartie()">${jeu.s.fin.gagne ? 'Nouvelle partie' : 'Rejouer'}</button></div>
+        ${renderPalmares(jeu.s)}
+        <div class="fin-actions">
+          <button class="btn" style="padding:14px 28px;font-size:17px" onclick="MB.nouvellePartie()">${jeu.s.fin.gagne ? 'Nouvelle partie' : 'Rejouer'}</button>
+          <button class="btn btn-sec partager" style="padding:14px 28px;font-size:17px" onclick="MB.partager()">Partager mon score</button>
+        </div>
       </div>
     </div>
   `;

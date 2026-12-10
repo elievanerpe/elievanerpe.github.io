@@ -117,6 +117,7 @@ export function signerPretAvec(s, banquierId, montant, duree, ajustement = 0) {
   if (banquierId === "lazare") { p.trimestres_restants = r.echeance_trim; p.du = o.total; }
   if (banquierId === "moreau") { p.equipe_depart = equipe_total_fn(s); p.trims_ecoules = 0; }
   s.prets.push(p);
+  s.prets_contractes = (s.prets_contractes || 0) + 1;
   s.tresorerie += montant;
   return { ok: true, message: `Prêt signé avec ${personnage(banquierId).nom} : +${eur(montant)}` };
 }

@@ -1067,3 +1067,14 @@ details > *:last-child { margin-bottom: 8px; }
 @media (min-width: 1200px) {
   .aide-debut ol { grid-template-columns: repeat(4, 1fr); gap: 16px; }
 }
+
+/* ---------- Fin de partie : palmarès, succès, partage ---------- */
+.record { margin: 22px 0 0; font-weight: 800; font-size: 20px; color: var(--accent); }
+.palmares { margin: 18px 0 10px; color: var(--texte-2); }
+.succes-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; text-align: left; }
+.succes-liste li { padding: 10px 12px; border: 1px solid var(--bordure); border-radius: var(--rayon-ctrl); font-size: 14px; }
+.succes-liste small { color: var(--texte-3); }
+.succes-liste .a-obtenir { opacity: .5; }
+.succes-liste .obtenu { border-color: var(--positif); }
+.succes-liste .nouveau { border-color: var(--accent); background: var(--surface); }
+.fin-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }

@@ -1,6 +1,7 @@
 // Point d'entrée du jeu dans le navigateur : relie les boutons (window.MB) au moteur.
 import { jeu } from "./ui/etat-ui.js";
 import { render, toast } from "./ui/vues.js";
+import { texteDePartage } from "./palmares.js";
 import { sauver, charger } from "./sauvegarde.js";
 import { initPartie, jouerTour, repondreDilemme, valorisation } from "./moteur/partie.js";
 import { accepterOffreOrsini, refuserOffreOrsini } from "./moteur/levees.js";
@@ -40,6 +41,15 @@ const MB = {
   onglet(t) { jeu.onglet = t; render(); },
   switchTab(t) { MB.onglet(t); },
   reprendre() { render(); },
+  // Partage natif sur téléphone, sinon copie dans le presse-papiers.
+  async partager() {
+    const texte = texteDePartage(jeu.s, new URL('/jouer', location.href).href);
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Ma Boîte', text: texte }); return; }
+      await navigator.clipboard.writeText(texte);
+      toast('Texte copié : collez-le où vous voulez.');
+    } catch { toast('Partage impossible sur ce navigateur.'); }
+  },
   fermerAide() { jeu.s.aide_vue = true; sauver(jeu.s); render(); },
   terminerPartie() {
     const s = jeu.s;

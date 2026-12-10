@@ -40,6 +40,7 @@ const MB = {
   onglet(t) { jeu.onglet = t; render(); },
   switchTab(t) { MB.onglet(t); },
   reprendre() { render(); },
+  fermerAide() { jeu.s.aide_vue = true; sauver(jeu.s); render(); },
   terminerPartie() {
     const s = jeu.s;
     if (!s || s.fin) return;

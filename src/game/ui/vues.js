@@ -176,6 +176,22 @@ export function renderAccueil(main) {
 }
 
 
+// Encadré du premier trimestre : les 4 gestes d'un tour, fermé pour de bon par « J'ai compris ».
+function renderAideDebut() {
+  if (jeu.s.tour !== 1 || jeu.s.aide_vue) return '';
+  return `
+    <section class="aide-debut" aria-label="Comment jouer">
+      <p class="aide-titre">Votre premier trimestre</p>
+      <ol>
+        <li><b>Fixez votre prix.</b> Plus cher, vous gagnez plus par vente mais vous vendez moins.</li>
+        <li><b>Réglez la pub.</b> Elle attire des clients, mais chaque euro rapporte un peu moins que le précédent.</li>
+        <li><b>Ajustez l'équipe.</b> Assez de monde pour servir vos clients, pas trop pour garder de la trésorerie.</li>
+        <li><b>Cliquez sur Valider le trimestre.</b> La prévision vous montre le résultat attendu avant de valider.</li>
+      </ol>
+      <button class="btn btn-sec btn-xs" onclick="MB.fermerAide()">J'ai compris</button>
+    </section>`;
+}
+
 export function renderJeu(main) {
   const sec = CONFIG.SECTEURS[jeu.s.secteur];
   const d = jeu.s.decisions;
@@ -197,6 +213,7 @@ export function renderJeu(main) {
     </div>
 
     ${dil ? renderDilemme(dil) : ''}
+    ${renderAideDebut()}
 
     <div class="grid grid-plateau">
       <div class="col ${jeu.onglet==='dashboard'?'show':''}">

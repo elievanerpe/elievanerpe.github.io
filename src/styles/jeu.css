@@ -1052,3 +1052,6 @@ details > *:last-child { margin-bottom: 8px; }
 }
 
 .val.ca, .kpi-row .val.ca { color: var(--ca); }
+
+.attaque-ligne { margin-top: 14px; }
+.attaque-nom { font-weight: 700; margin-bottom: 6px; }

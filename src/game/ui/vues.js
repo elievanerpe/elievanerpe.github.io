@@ -1,7 +1,7 @@
 // Rendu du jeu (porté de l'ancien index.html). Les actions sont dans main.js (window.MB).
 import { CONFIG } from "../donnees/config.js";
 import { renderArgent } from "./argent.js";
-import { renderTribunal, procesOuverts } from "./tribunal.js";
+import { renderTribunal, affairesEnAttente } from "./tribunal.js";
 import { fmt, fmt1 } from "../format.js";
 import { jeu } from "./etat-ui.js";
 import { sauver } from "../sauvegarde.js";
@@ -191,7 +191,7 @@ export function renderJeu(main) {
       <button class="tab tab-mobile ${jeu.onglet==='dashboard'?'active':''}" data-onglet="dashboard" onclick="MB.switchTab('dashboard')">Tableau</button>
       <button class="tab tab-mobile ${jeu.onglet==='decisions'?'active':''}" data-onglet="decisions" onclick="MB.switchTab('decisions')">Décisions</button>
       <button class="tab ${jeu.onglet==='argent'?'active':''}" data-onglet="argent" onclick="MB.switchTab('argent')">Argent</button>
-      <button class="tab ${jeu.onglet==='tribunal'?'active':''}" data-onglet="tribunal" onclick="MB.switchTab('tribunal')">Tribunal <span class="badge">${procesOuverts(jeu.s).length || ''}</span></button>
+      <button class="tab ${jeu.onglet==='tribunal'?'active':''}" data-onglet="tribunal" onclick="MB.switchTab('tribunal')">Tribunal${affairesEnAttente(jeu.s) ? ` <span class="badge">${affairesEnAttente(jeu.s)}</span>` : ''}</button>
       <button class="tab tab-mobile ${jeu.onglet==='bilan'?'active':''}" data-onglet="bilan" onclick="MB.switchTab('bilan')">Bilan</button>
       <button class="tab tab-mobile ${jeu.onglet==='journal'?'active':''}" data-onglet="journal" onclick="MB.switchTab('journal')">Journal</button>
     </div>

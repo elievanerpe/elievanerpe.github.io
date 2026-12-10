@@ -3,13 +3,15 @@ import { jeu } from "./etat-ui.js";
 import { fmt } from "../format.js";
 import { parSorte, personnage } from "../donnees/personnages.js";
 import { typeProces, INFOS_JUSTICE } from "../donnees/proces.js";
-import { probaGagner, peutProposerAmiable } from "../moteur/proces.js";
+import { probaGagner, peutProposerAmiable, motifsAttaque } from "../moteur/proces.js";
 import { portrait } from "./argent.js";
 
 const eur = (n) => `${fmt(n)} €`;
 const pourcent = (x) => `${Math.round(x * 100)} %`;
 
 export const procesOuverts = (s) => (s.proces || []).filter(p => p.statut !== "clos");
+// Ce qui attend une réponse du joueur : procès ouverts et alertes.
+export const affairesEnAttente = (s) => procesOuverts(s).length + (s.alertes || []).length;
 
 function encartDroit(droit, source) {
   return `<div class="encart-droit"><b>Le droit, en bref.</b> ${droit}
@@ -66,7 +68,7 @@ function carteProces(s, p) {
       ${enCours ? `
         <p class="chances">Chances estimées de gagner : <b>${pourcent(probaGagner(s, p))}</b> · frais déjà payés : ${eur(p.frais_payes)}</p>
         ${peutProposerAmiable(s, p) ? `<button class="choix" onclick="MB.amiable('${p.id}')">${t.contre_joueur ? "Proposer un accord à l'amiable" : "Accepter de négocier un accord"} <span class="tag">l'autre partie peut refuser</span></button>` : ""}
-        <button class="choix" onclick="MB.onglet('tribunal')">Continuer le procès</button>` : ""}
+        <p class="aide">Le verdict tombera au fil des trimestres : continuez à jouer depuis le Plateau.</p>` : ""}
       ${p.statut === "verdict" ? blocVerdict(s, p, t) : ""}
       ${p.statut !== "choix_avocat" ? encartDroit(t.droit, t.source) : ""}
     </div>`;
@@ -76,16 +78,23 @@ const TEXTES_ALERTE = {
   copie: (c) => `${c.nom} vend presque le même produit que vous, au même prix.`,
   prix_predateurs: (c) => `${c.nom} vend très en dessous du prix du marché, peut-être sous ses coûts.`,
   denigrement: (c) => `${c.nom} critique publiquement votre produit sur les réseaux.`,
+  impaye: (c, a) => `Un gros client ne vous a toujours pas réglé une facture de ${eur(a.ctx.montant)}, échue depuis deux mois.`,
+  fournisseur: (c, a) => `Votre fournisseur principal livre avec des semaines de retard. Vous estimez la perte à ${eur(a.ctx.montant)}.`,
+};
+const TITRE_ALERTE = { impaye: "Facture impayée", fournisseur: "Fournisseur défaillant" };
+const EFFET_MISE_EN_DEMEURE = {
+  impaye: "une chance sur deux qu'il paie tout",
+  fournisseur: "une chance sur deux qu'il vous dédommage de moitié",
 };
 
 function carteAlerte(s, a) {
-  const c = s.concurrents[a.concurrentId];
+  const c = a.concurrentId ? s.concurrents[a.concurrentId] : null;
   return `
     <div class="card alerte">
-      <div class="lbl">Alerte concurrence</div>
-      <p class="alerte-texte">${TEXTES_ALERTE[a.type](c)}</p>
-      <button class="choix choix-principal" onclick="MB.miseEnDemeure('${a.id}')">Envoyer une mise en demeure (800 €) <span class="tag">une chance sur deux qu'il recule</span></button>
-      <button class="choix" onclick="MB.assigner('${a.id}')">L'attaquer en justice</button>
+      <div class="lbl">${TITRE_ALERTE[a.type] || "Alerte concurrence"}</div>
+      <p class="alerte-texte">${TEXTES_ALERTE[a.type](c, a)}</p>
+      <button class="choix choix-principal" onclick="MB.miseEnDemeure('${a.id}')">Envoyer une mise en demeure (800 €) <span class="tag">${EFFET_MISE_EN_DEMEURE[a.type] || "une chance sur deux qu'il recule pendant un an"}</span></button>
+      <button class="choix" onclick="MB.assigner('${a.id}')">${c ? "L'attaquer en justice" : "Saisir le tribunal"}</button>
       <button class="choix" onclick="MB.ignorer('${a.id}')">Ignorer</button>
       ${encartDroit(INFOS_JUSTICE.mise_en_demeure.droit, INFOS_JUSTICE.mise_en_demeure.source)}
     </div>`;
@@ -104,8 +113,27 @@ export function renderTribunal() {
         <p class="aide">Un procès vient presque toujours d'une faute : une pub trompeuse, un produit défectueux, un licenciement bâclé, ou un passage chez Tony Lazare ou Dimitri Kessel.</p>
         ${encartDroit(INFOS_JUSTICE.juridiction.droit, INFOS_JUSTICE.juridiction.source)}
       </div>` : ""}
+    ${carteAttaque(s)}
     ${termines.length ? `
       <div class="card"><h2>Procès terminés</h2><ul class="liste">
         ${termines.map(p => `<li>${typeProces(p.typeId).titre} : ${p.verdict ? (p.verdict.amiable ? "accord à l'amiable" : p.verdict.gagne ? "gagné" : "perdu") : "clos"}</li>`).join("")}
       </ul></div>` : ""}`;
+}
+
+function carteAttaque(s) {
+  const vivants = Object.entries(s.concurrents || {}).filter(([, c]) => c.alive);
+  const lignes = vivants.map(([cid, c]) => {
+    const motifs = motifsAttaque(s, cid);
+    if (!motifs.length) return "";
+    return `<div class="attaque-ligne"><div class="attaque-nom">${c.nom}</div>
+      ${motifs.map(m => `<button class="choix" onclick="MB.attaquer('${cid}','${m.typeId}')">${m.titre}
+        <span class="tag">${pourcent(m.proba)} de chances${m.indice ? ", indice repéré" : ", sans indice"}</span></button>`).join("")}</div>`;
+  }).join("");
+  if (!lignes) return "";
+  return `
+    <div class="card attaque">
+      <h2>Attaquer un concurrent</h2>
+      <p class="aide">Vous pouvez lancer un procès quand vous voulez. Sans indice repéré dans une alerte, votre dossier est plus faible. Les chances indiquées sont sans compter le bonus de l'avocat.</p>
+      ${lignes}
+    </div>`;
 }

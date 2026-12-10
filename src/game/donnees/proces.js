@@ -83,6 +83,38 @@ export const TYPES_PROCES = [
     droit: "Il est interdit de vendre aux consommateurs à des prix abusivement bas par rapport aux coûts, quand le but ou l'effet est d'éliminer un concurrent. Il faut prouver que le prix est sous les coûts, ce qui est souvent difficile.",
     source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037556675",
   },
+  {
+    id: "client_impaye", titre: "Vous réclamez une facture impayée à un client",
+    procedure: "Injonction de payer", juridiction: "Tribunal de commerce",
+    contre_joueur: false, duree: [1, 2], chances_base: 0.7, preuves: 0.5,
+    sanction: [0, 0], gain: [4000, 20000], notoriete: 1000,
+    droit: "Quand une facture d'un montant précis, fixé par le contrat, reste impayée, on peut demander au juge une injonction de payer : une procédure rapide, sur dossier, avec les pièces qui prouvent la créance (contrat, bon de commande, facture). Entre professionnels, les pénalités de retard courent dès l'échéance, sans rappel, avec une indemnité forfaitaire de 40 € pour frais de recouvrement.",
+    source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006412552",
+  },
+  {
+    id: "fournisseur_retard", titre: "Vous attaquez un fournisseur qui ne livre pas",
+    procedure: "Inexécution du contrat", juridiction: "Tribunal de commerce",
+    contre_joueur: false, duree: [2, 3], chances_base: 0.55, preuves: 0.3,
+    sanction: [0, 0], gain: [5000, 20000], notoriete: 1000,
+    droit: "Quand un fournisseur n'exécute pas le contrat, ou l'exécute mal, la loi vous laisse le choix : suspendre votre paiement, exiger l'exécution, réduire le prix, mettre fin au contrat ou demander des dommages et intérêts, qui peuvent s'ajouter aux autres sanctions. En général, il faut d'abord le mettre en demeure de s'exécuter dans un délai raisonnable.",
+    source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036829854",
+  },
+  {
+    id: "marque_proche", titre: "Une société vous accuse d'imiter sa marque",
+    procedure: "Contrefaçon de marque", juridiction: "Tribunal judiciaire",
+    contre_joueur: true, duree: [2, 4], chances_base: 0.5, preuves: 0,
+    sanction: [8000, 30000], gain: [0, 0], notoriete: 2000,
+    droit: "Une marque déposée protège son titulaire contre l'usage d'un signe identique ou similaire, pour des produits ou services identiques ou similaires, quand il existe un risque de confusion dans l'esprit du public. Ce risque s'apprécie globalement, du point de vue du client.",
+    source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039381601",
+  },
+  {
+    id: "rupture_brutale", titre: "Un ancien distributeur vous reproche une rupture brutale",
+    procedure: "Rupture brutale d'une relation commerciale établie", juridiction: "Tribunal de commerce",
+    contre_joueur: true, duree: [2, 4], chances_base: 0.45, preuves: -0.2,
+    sanction: [10000, 40000], gain: [0, 0], notoriete: 2000,
+    droit: "Mettre fin à une relation commerciale établie sans préavis écrit suffisant, compte tenu notamment de sa durée, engage la responsabilité de celui qui rompt. Un préavis de dix-huit mois suffit toujours à écarter ce reproche. Les juges regardent l'ancienneté de la relation, le volume d'affaires et la dépendance de la victime.",
+    source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047381704",
+  },
 ];
 
 export const typeProces = (id) => TYPES_PROCES.find(t => t.id === id) || null;

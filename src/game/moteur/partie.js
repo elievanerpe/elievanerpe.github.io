@@ -4,7 +4,7 @@ import { coutsInternational, multiplicateurInternational, tickPays } from "./int
 import { bonus_equipe, budget_pub_total, calc_force_concurrent, calc_force_joueur, capacite_totale, equipe_total_fn, saisonCourante, salaires_total } from "./marche.js";
 import { genDiagnostic, genPresse } from "./presse.js";
 import { dette_totale, tickPrets } from "./prets.js";
-import { tickProces, declencheurs, ouvrirEnAttente, alertesConcurrence, tirerDenigrement } from "./proces.js";
+import { tickProces, declencheurs, ouvrirEnAttente, alertesConcurrence, tirerDenigrement, evenementsJudiciaires } from "./proces.js";
 import { tickInvestisseurs, multiplicateurDemande, controlePrixStahl } from "./levees.js";
 import { CONFIG } from "../donnees/config.js";
 import { random } from "../hasard.js";
@@ -159,13 +159,16 @@ export function jouerTour(s) {
   // --- concurrents jouent (IA)
   for (const c of Object.values(s.concurrents)) {
     if (!c.alive) continue;
+    const recule = c.mise_en_demeure > 0;
     if (c.type === "copieur") {
       const ratio = d.prix / sec.prix_ref;
-      c.prix_facteur = c.prix_facteur * 0.55 + ratio * 0.45;
+      // après une mise en demeure ou un procès perdu, il cesse de coller à votre prix
+      c.prix_facteur = recule ? Math.max(c.prix_facteur, ratio * 1.2) : c.prix_facteur * 0.55 + ratio * 0.45;
       c.pub = Math.max(1500, budget_pub_total(d) * 0.65);
       c.qualite = c.qualite * 0.94 + 2.5;
     } else if (c.type === "casseur") {
-      if (c.pdm < 0.2) c.prix_facteur = Math.max(0.55, c.prix_facteur - 0.02);
+      if (recule) c.prix_facteur = Math.max(0.8, c.prix_facteur);
+      else if (c.pdm < 0.2) c.prix_facteur = Math.max(0.55, c.prix_facteur - 0.02);
       c.pub = 1800 + random() * 1000;
       c.qualite = c.qualite * 0.95 + 1.5;
     } else if (c.type === "premium") {
@@ -292,6 +295,7 @@ export function jouerTour(s) {
   ouvrirEnAttente(s, log);
   alertesConcurrence(s);
   tirerDenigrement(s);
+  evenementsJudiciaires(s, log, ca);
   s.prix_precedent = d.prix;
 
   // --- tick taux marché

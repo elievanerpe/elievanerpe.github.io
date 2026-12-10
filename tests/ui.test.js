@@ -60,10 +60,11 @@ test('négocier une levée avec Claire Dumas', () => {
   expect(window.MB.etat().investisseurs.some(i => i.investisseurId === 'dumas')).toBe(true);
 });
 
-test('le badge de l onglet Tribunal compte les procès non clos', async () => {
+test('le badge de l onglet Tribunal compte les procès non clos (sans alerte en attente)', async () => {
   const { declencherProces } = await import('../src/game/moteur/proces.js');
   const s = window.MB.etat();
   s.proces = [];
+  s.alertes = [];
   declencherProces(s, 'prudhommes');
   declencherProces(s, 'pub_trompeuse');
   window.MB.onglet('tribunal');

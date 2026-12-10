@@ -14,6 +14,13 @@ const AMIABLE_PART = 0.6, AMIABLE_PROBA = 0.6;
 const APPEL_COUT = 6000, APPEL_DUREE = 2, APPEL_MALUS = 0.05;
 const MISE_EN_DEMEURE_COUT = 800, MISE_EN_DEMEURE_PROBA = 0.5, MISE_EN_DEMEURE_TRIMS = 4;
 const PROBA_DENIGREMENT = 0.05;
+const ALERTE_DELAI = 4;          // une même alerte ne revient pas avant 4 trimestres
+const ALERTE_DELAI_COPIE = 8;    // le copieur copie en continu : on ne le signale que tous les deux ans
+const RECUL_TRIMS = 4;           // un concurrent mis en demeure ou condamné recule un an
+const PREUVES_SANS_ALERTE = -0.5; // attaquer sans indice solide : dossier plus faible
+const PROBA_EVENEMENT = 0.15, EVENEMENT_DELAI = 6;
+const MOTIFS = ["contrefacon", "denigrement", "prix_predateurs"];
+const ALERTE_DU_MOTIF = { contrefacon: "copie", denigrement: "denigrement", prix_predateurs: "prix_predateurs" };
 
 function liste(s) { if (!s.proces) s.proces = []; return s.proces; }
 const trouver = (s, id) => liste(s).find(p => p.id === id) || null;
@@ -77,7 +84,12 @@ function rendreVerdict(s, p, log) {
     }
     if (p.typeId === "recouvrement_lazare") retirerPretLitige(s, p);
   } else {
-    if (gagne) { montant = entre(t.gain); s.tresorerie += montant; s.notoriete += t.notoriete; }
+    if (gagne) {
+      montant = p.ctx && p.ctx.montant ? p.ctx.montant : entre(t.gain);
+      s.tresorerie += montant; s.notoriete += t.notoriete;
+      const c = p.concurrentId && s.concurrents && s.concurrents[p.concurrentId];
+      if (c) c.mise_en_demeure = Math.max(c.mise_en_demeure || 0, RECUL_TRIMS);
+    }
     else s.notoriete = Math.max(0, s.notoriete - t.notoriete);
   }
 
@@ -150,7 +162,7 @@ export function proposerAmiable(s, procesId) {
   const t = typeProces(p.typeId);
   const base = t.contre_joueur
     ? (p.typeId === "recouvrement_lazare" ? (p.ctx.du || 0) : milieu(t.sanction))
-    : milieu(t.gain);
+    : (p.ctx && p.ctx.montant) || milieu(t.gain);
   const cout = AMIABLE_PART * base;
   if (t.contre_joueur && s.tresorerie < cout) return { accepte: false, cout, raison: `Trésorerie insuffisante pour payer ${eur(cout)}.` };
   const accepte = random() < AMIABLE_PROBA;
@@ -183,14 +195,13 @@ export function faireAppel(s, procesId) {
 
 export function alertesConcurrence(s) {
   if (!s.alertes) s.alertes = [];
-  const existe = (type, cid) => s.alertes.some(a => a.type === type && a.concurrentId === cid)
-    || liste(s).some(p => p.concurrentId === cid && p.statut !== "clos" && p.alerte === type);
   const ajouter = (type, cid) => {
-    if (existe(type, cid)) return;
+    if (alerteBloquee(s, type, cid)) return;
+    noterAlerte(s, type, cid);
     s.alertes.push({ id: `${type}-${cid}-${s.tour}`, type, concurrentId: cid, tour: s.tour });
   };
   for (const [cid, c] of Object.entries(s.concurrents || {})) {
-    if (!c.alive) continue;
+    if (!c.alive || c.mise_en_demeure > 0) continue;
     const prixJ = s.decisions.prix;
     if (c.type === "copieur" && Math.abs(c.prix - prixJ) / prixJ < 0.05 && c.qualite >= 0.9 * s.qualite) ajouter("copie", cid);
     if (c.type === "casseur" && c.prix_facteur < 0.6) ajouter("prix_predateurs", cid);
@@ -198,18 +209,33 @@ export function alertesConcurrence(s) {
   return s.alertes;
 }
 
+function alerteBloquee(s, type, cid) {
+  const derniere = (s.alertes_vues || {})[`${type}-${cid}`];
+  return (s.alertes || []).some(a => a.type === type && a.concurrentId === cid)
+    || liste(s).some(p => p.concurrentId === cid && p.statut !== "clos" && p.alerte === type)
+    || (derniere !== undefined && s.tour - derniere < (type === "copie" ? ALERTE_DELAI_COPIE : ALERTE_DELAI));
+}
+function noterAlerte(s, type, cid) {
+  if (!s.alertes_vues) s.alertes_vues = {};
+  s.alertes_vues[`${type}-${cid}`] = s.tour;
+}
+
 export function tirerDenigrement(s) {
-  const vivants = Object.entries(s.concurrents || {}).filter(([, c]) => c.alive);
+  const vivants = Object.entries(s.concurrents || {}).filter(([, c]) => c.alive && !(c.mise_en_demeure > 0));
   if (!vivants.length || random() >= PROBA_DENIGREMENT) return null;
   const [cid] = vivants[Math.floor(random() * vivants.length)];
   if (!s.alertes) s.alertes = [];
-  if (s.alertes.some(a => a.type === "denigrement" && a.concurrentId === cid)) return null;
+  if (alerteBloquee(s, "denigrement", cid)) return null;
+  noterAlerte(s, "denigrement", cid);
   const a = { id: `denigrement-${cid}-${s.tour}`, type: "denigrement", concurrentId: cid, tour: s.tour };
   s.alertes.push(a);
   return a;
 }
 
-const TYPE_ALERTE = { copie: "contrefacon", prix_predateurs: "prix_predateurs", denigrement: "denigrement" };
+const TYPE_ALERTE = { copie: "contrefacon", prix_predateurs: "prix_predateurs", denigrement: "denigrement",
+  impaye: "client_impaye", fournisseur: "fournisseur_retard" };
+// part de la somme en jeu obtenue quand la mise en demeure suffit
+const MISE_EN_DEMEURE_PART = { impaye: 1, fournisseur: 0.5 };
 
 function retirerAlerte(s, alerteId) {
   const a = (s.alertes || []).find(x => x.id === alerteId);
@@ -223,17 +249,81 @@ export function envoyerMiseEnDemeure(s, alerteId) {
   const a = retirerAlerte(s, alerteId);
   s.tresorerie -= MISE_EN_DEMEURE_COUT;
   const succes = random() < MISE_EN_DEMEURE_PROBA;
-  if (succes) s.concurrents[a.concurrentId].mise_en_demeure = MISE_EN_DEMEURE_TRIMS;
-  return { succes };
+  let montant = 0;
+  if (succes && a.concurrentId) s.concurrents[a.concurrentId].mise_en_demeure = MISE_EN_DEMEURE_TRIMS;
+  if (succes && MISE_EN_DEMEURE_PART[a.type]) {
+    montant = Math.round(((a.ctx && a.ctx.montant) || 0) * MISE_EN_DEMEURE_PART[a.type]);
+    s.tresorerie += montant;
+  }
+  return { succes, montant, type: a.type };
 }
 
 export function assigner(s, alerteId) {
   const a = retirerAlerte(s, alerteId);
   if (!a) return null;
-  const p = declencherProces(s, TYPE_ALERTE[a.type], {});
-  p.concurrentId = a.concurrentId;
+  const p = declencherProces(s, TYPE_ALERTE[a.type], a.ctx || {});
+  if (a.concurrentId) p.concurrentId = a.concurrentId;
   p.alerte = a.type;
   return p;
+}
+
+// ---------- Attaquer un concurrent de sa propre initiative ----------
+
+const dejaAttaque = (s, cid, typeId) =>
+  liste(s).some(p => p.concurrentId === cid && p.typeId === typeId && p.statut !== "clos");
+
+// Les motifs possibles contre un concurrent, avec les chances estimées (avocat standard non compris).
+export function motifsAttaque(s, cid) {
+  return MOTIFS.filter(typeId => !dejaAttaque(s, cid, typeId)).map(typeId => {
+    const t = typeProces(typeId);
+    const alerte = (s.alertes || []).find(a => a.concurrentId === cid && a.type === ALERTE_DU_MOTIF[typeId]);
+    const preuves = t.preuves + (alerte ? 0 : PREUVES_SANS_ALERTE);
+    const proba = Math.min(0.95, Math.max(0.05, t.chances_base + preuves * 0.25));
+    return { typeId, titre: t.procedure, indice: !!alerte, proba };
+  });
+}
+
+export function attaquerConcurrent(s, cid, typeId) {
+  const c = s.concurrents && s.concurrents[cid];
+  if (!c || !c.alive || !MOTIFS.includes(typeId) || dejaAttaque(s, cid, typeId)) return null;
+  const alerte = (s.alertes || []).find(a => a.concurrentId === cid && a.type === ALERTE_DU_MOTIF[typeId]);
+  if (alerte) return assigner(s, alerte.id);
+  const p = declencherProces(s, typeId, {});
+  p.concurrentId = cid;
+  p.alerte = ALERTE_DU_MOTIF[typeId];
+  p.preuves += PREUVES_SANS_ALERTE;
+  return p;
+}
+
+// ---------- Affaires tirées au hasard : clients, fournisseurs, marques, distributeurs ----------
+
+const EVENEMENTS = {
+  impaye: (s, ca) => ({ alerte: { type: "impaye", ctx: { montant: Math.min(25000, Math.max(3000, Math.round(ca * 0.15 / 500) * 500)) } } }),
+  fournisseur: () => ({ alerte: { type: "fournisseur", ctx: { montant: entre([5000, 20000]) } } }),
+  marque: () => ({ proces: "marque_proche" }),
+  rupture: () => ({ proces: "rupture_brutale" }),
+};
+
+export function evenementsJudiciaires(s, log, ca = 0) {
+  if (s.tour < 3 || random() >= PROBA_EVENEMENT) return null;
+  if (!s.evenements_vus) s.evenements_vus = {};
+  const libres = Object.keys(EVENEMENTS).filter(k => {
+    const vu = s.evenements_vus[k];
+    return vu === undefined || s.tour - vu >= EVENEMENT_DELAI;
+  });
+  if (!libres.length) return null;
+  const cle = libres[Math.floor(random() * libres.length)];
+  s.evenements_vus[cle] = s.tour;
+  const e = EVENEMENTS[cle](s, ca);
+  if (e.alerte) {
+    if (!s.alertes) s.alertes = [];
+    s.alertes.push({ id: `${e.alerte.type}-${s.tour}`, tour: s.tour, ...e.alerte });
+    log.push({ sign: "info", txt: "Nouvelle affaire à régler dans l'onglet Tribunal." });
+  } else {
+    declencherProces(s, e.proces, {});
+    log.push({ sign: "moins", txt: `Nouveau procès : ${typeProces(e.proces).titre}. Choisissez un avocat dans l'onglet Tribunal.` });
+  }
+  return cle;
 }
 
 export function ignorerAlerte(s, alerteId) {

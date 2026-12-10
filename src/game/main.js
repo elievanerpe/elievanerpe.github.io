@@ -6,7 +6,7 @@ import { initPartie, jouerTour, repondreDilemme, valorisation } from "./moteur/p
 import { accepterOffreOrsini, refuserOffreOrsini } from "./moteur/levees.js";
 import { ouvrirNegociation, repondreNegociation } from "./moteur/negociation.js";
 import { demande } from "./ui/argent.js";
-import { choisirAvocat, proposerAmiable, faireAppel, envoyerMiseEnDemeure, assigner, ignorerAlerte } from "./moteur/proces.js";
+import { choisirAvocat, proposerAmiable, faireAppel, envoyerMiseEnDemeure, assigner, ignorerAlerte, attaquerConcurrent } from "./moteur/proces.js";
 import { accepterCollab } from "./moteur/collabs.js";
 import { ouvrirPays } from "./moteur/international.js";
 import { proposerRachat, prixRachatPropose } from "./moteur/rachats.js";
@@ -87,9 +87,13 @@ const MB = {
   miseEnDemeure(alerteId) {
     const r = envoyerMiseEnDemeure(jeu.s, alerteId);
     if (r.raison) return apres({ raison: r.raison });
-    return apres({ message: r.succes ? "Le concurrent recule et réduit sa publicité." : "Le concurrent ignore votre lettre." });
+    if (!r.succes) return apres({ message: r.type === "impaye" ? "Le client ignore votre lettre." : r.type === "fournisseur" ? "Le fournisseur ignore votre lettre." : "Le concurrent ignore votre lettre." });
+    if (r.type === "impaye") return apres({ message: `Le client paie : +${fmt(r.montant)} €.` });
+    if (r.type === "fournisseur") return apres({ message: `Le fournisseur vous dédommage : +${fmt(r.montant)} €.` });
+    return apres({ message: "Le concurrent recule pendant un an." });
   },
   assigner(alerteId) { assigner(jeu.s, alerteId); return apres({ message: "Procès lancé. Choisissez un avocat." }); },
+  attaquer(cid, typeId) { return apres(attaquerConcurrent(jeu.s, cid, typeId) ? { message: "Procès lancé. Choisissez un avocat." } : null); },
   ignorer(alerteId) { ignorerAlerte(jeu.s, alerteId); return apres(); },
   refuserOrsini() { refuserOffreOrsini(jeu.s); return apres(); },
   accepterCollab(id) { return apres(accepterCollab(jeu.s, id)); },

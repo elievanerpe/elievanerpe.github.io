@@ -268,7 +268,7 @@ export function renderDashboard(sec, dernier) {
         <div class="kpi-grid kpi-grid-2" style="margin-bottom:10px">
           <div class="kpi-box" data-tt="Chiffre d'affaires du dernier trimestre.">
             <div class="lbl">CA · trim.</div>
-            <div class="val">${fmt(dernier.ca)} €</div>
+            <div class="val ca">${fmt(dernier.ca)} €</div>
           </div>
           <div class="kpi-box" data-tt="Part de marché agrégée sur tous les segments (national + international).">
             <div class="lbl">Part de marché</div>
@@ -443,7 +443,7 @@ export function renderDecisions(sec, d) {
       <div class="preview-box">
         <h4>Prévisualisation du trimestre (sans événement)</h4>
         <div class="kpi-row"><span class="lbl">Ventes estimées</span><span class="val">${fmt(prev.ventes)} u. ${prev.saturation ? '<span class="warn">(cap. saturée)</span>' : ''}</span></div>
-        <div class="kpi-row"><span class="lbl">CA estimé</span><span class="val">${fmt(prev.ca)} €</span></div>
+        <div class="kpi-row"><span class="lbl">CA estimé</span><span class="val ca">${fmt(prev.ca)} €</span></div>
         <div class="kpi-row"><span class="lbl">Charges estimées</span><span class="val">-${fmt(prev.charges)} €</span></div>
         <div class="kpi-row"><span class="lbl">Bénéfice estimé</span><span class="val ${prev.benefice >= 0 ? 'pos' : 'neg'}">${prev.benefice >= 0 ? '+' : ''}${fmt(prev.benefice)} €</span></div>
         <div class="kpi-row"><span class="lbl">Invest produit</span><span class="val">-${fmt(prev.invest)} €</span></div>
@@ -869,20 +869,20 @@ export function renderChart() {
           <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="g-ca" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+          <stop offset="0%" stop-color="var(--ca)" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="var(--ca)" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <line x1="${pad}" y1="${H/2}" x2="${w-pad}" y2="${H/2}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2,4"/>
       <path d="${areaCA}" fill="url(#g-ca)" stroke="none"/>
       <path d="${areaTr}" fill="url(#g-tr)" stroke="none"/>
-      <path d="${pathCA}" stroke="var(--accent)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${pathCA}" stroke="var(--ca)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="${pathTr}" stroke="var(--accent)" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="${pathB}" stroke="var(--positif)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
     </svg>
     <div class="chart-legend">
       <span style="color:var(--accent)">Trésorerie</span>
-      <span style="color:var(--accent)">CA</span>
+      <span style="color:var(--ca)">CA</span>
       <span style="color:var(--positif)">Bénéfice</span>
     </div>
   `;
@@ -909,7 +909,7 @@ export function renderFin(main) {
             <div class="sub">${fmt(valo)} € × ${(jeu.s.part_detenue||100).toFixed(0)}% de parts</div>
           </div>
           <div class="kpi-grid kpi-grid-2" style="margin-top:14px">
-            <div class="kpi-box"><div class="lbl">CA cumulé</div><div class="val">${fmt(totalCA)} €</div></div>
+            <div class="kpi-box"><div class="lbl">CA cumulé</div><div class="val ca">${fmt(totalCA)} €</div></div>
             <div class="kpi-box"><div class="lbl">Bénéf. cumulés</div><div class="val ${totalB>=0?'pos':'neg'}">${totalB>=0?'+':''}${fmt(totalB)} €</div></div>
             <div class="kpi-box"><div class="lbl">Jalons</div><div class="val">${jeu.s.milestones_atteints.length}/${CONFIG.MILESTONES.length}</div></div>
             <div class="kpi-box"><div class="lbl">Trimestres</div><div class="val">${jeu.s.tour - 1}/${jeu.s.duree_max}</div></div>

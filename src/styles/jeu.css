@@ -1050,3 +1050,5 @@ details > *:last-child { margin-bottom: 8px; }
 @media (max-width: 1000px) {
   .col:not(.show) { display: none; }
 }
+
+.val.ca, .kpi-row .val.ca { color: var(--ca); }

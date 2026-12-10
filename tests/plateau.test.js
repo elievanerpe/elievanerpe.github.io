@@ -68,3 +68,18 @@ test('chaque jauge sait jusqu’où se remplir, et suit le curseur', () => {
     expect(r.style.getPropertyValue('--rempli')).not.toBe('');
   }
 });
+
+test("le chiffre d'affaires a sa propre couleur, différente de la trésorerie", () => {
+  window.MB.valider();
+  window.MB.valider();
+  window.MB.onglet('dashboard');
+  const main = document.getElementById('main');
+  const legende = [...main.querySelectorAll('.chart-legend span')];
+  const ca = legende.find((s) => s.textContent === 'CA');
+  const tr = legende.find((s) => s.textContent === 'Trésorerie');
+  expect(ca.getAttribute('style')).toContain('var(--ca)');
+  expect(tr.getAttribute('style')).not.toContain('var(--ca)');
+  expect(main.querySelector('.chart path[stroke="var(--ca)"]')).not.toBeNull();
+  expect(main.querySelectorAll('.val.ca').length).toBeGreaterThanOrEqual(2);
+  expect(readFileSync('src/styles/base.css', 'utf8')).toMatch(/--ca:\s*#/);
+});

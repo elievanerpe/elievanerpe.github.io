@@ -2,8 +2,13 @@ import { lireHtml } from './dist.js';
 
 export const GUIDES_ATTENDUS = ['fixer-son-prix', 'pret-ou-levee-de-fonds',
   'action-de-groupe', 'prud-hommes', 'concurrence-deloyale', 'mise-en-demeure',
-  'lire-un-bilan', 'choisir-son-secteur', 'part-de-marche', 'se-lancer-a-l-international'];
-const GUIDES_DROIT = ['action-de-groupe', 'prud-hommes', 'concurrence-deloyale', 'mise-en-demeure'];
+  'lire-un-bilan', 'choisir-son-secteur', 'part-de-marche', 'se-lancer-a-l-international',
+  'plan-de-tresorerie', 'besoin-en-fonds-de-roulement', 'compte-de-resultat', 'cout-d-acquisition-client',
+  'choisir-son-statut', 'mentions-obligatoires-facture', 'delais-de-paiement', 'conditions-generales-de-vente',
+  'deposer-une-marque', 'recruter-son-premier-salarie'];
+const GUIDES_DROIT = ['action-de-groupe', 'prud-hommes', 'concurrence-deloyale', 'mise-en-demeure',
+  'choisir-son-statut', 'mentions-obligatoires-facture', 'delais-de-paiement', 'conditions-generales-de-vente',
+  'deposer-une-marque', 'recruter-son-premier-salarie'];
 const MOTS_IA = /\b(boost\w*|révolutionn\w*|propuls\w*|sans effort|seamless|game[- ]changer|incontournable)\b/i;
 const EMOJI = /\p{Extended_Pictographic}/u;
 
@@ -28,7 +33,7 @@ describe.each(GUIDES_ATTENDUS)('guide %s', (id) => {
 
   test.runIf(GUIDES_DROIT.includes(id))('un guide de droit cite une source officielle', () => {
     const urls = [...doc.querySelectorAll('.sources a')].map(a => a.href);
-    expect(urls.some(u => /^https:\/\/(www\.)?(legifrance\.gouv\.fr|service-public\.fr|entreprendre\.service-public\.fr)\//.test(u))).toBe(true);
+    expect(urls.some(u => /^https:\/\/(www\.)?(legifrance\.gouv\.fr|service-public\.fr|entreprendre\.service-public\.(gouv\.)?fr)\//.test(u))).toBe(true);
   });
 
   test('est listé sur la page des guides', () => {
@@ -37,7 +42,7 @@ describe.each(GUIDES_ATTENDUS)('guide %s', (id) => {
   });
 });
 
-test('la page des guides en liste exactement 10', () => {
+test('la page des guides en liste exactement 20', () => {
   const liens = new Set([...lireHtml('/guides/').querySelectorAll('.liste-guides a')].map(a => a.getAttribute('href')));
-  expect(liens.size).toBe(10);
+  expect(liens.size).toBe(20);
 });

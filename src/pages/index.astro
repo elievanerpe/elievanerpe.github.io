@@ -4,9 +4,20 @@ import { guidesTries } from '../lib/guides.js';
 import { personnage } from '../game/donnees/personnages.js';
 
 const derniers = (await guidesTries()).slice(0, 3);
+const site = new URL('/', Astro.site).href.slice(0, -1);
+const donnees = [
+  { '@type': 'WebSite', name: 'Ma Boîte', url: `${site}/`, inLanguage: 'fr' },
+  {
+    '@type': 'VideoGame', name: 'Ma Boîte', url: `${site}/jouer`, inLanguage: 'fr',
+    description: 'Simulateur de startup : prix, pub, équipe, banquiers, investisseurs et procès.',
+    genre: 'Simulation de gestion', gamePlatform: 'Navigateur web', applicationCategory: 'Game',
+    isAccessibleForFree: true, image: `${site}/og/accueil.png`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  },
+];
 const visages = ['mollet', 'lazare', 'dumas', 'stahl', 'kessel', 'avocat_star'].map(personnage);
 ---
-<Site pub titre="Ma Boîte, le simulateur de startup gratuit" description="Montez votre boîte avec 50 000 € : prix, pub, équipe, banquiers, investisseurs et procès. Gratuit, dans le navigateur, sans inscription.">
+<Site pub donnees={donnees} titre="Ma Boîte, le simulateur de startup gratuit" description="Montez votre boîte avec 50 000 € : prix, pub, équipe, banquiers, investisseurs et procès. Gratuit, dans le navigateur, sans inscription.">
   <div class="conteneur">
     <section class="hero">
       <div>

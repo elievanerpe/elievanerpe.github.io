@@ -6,8 +6,9 @@ import PiedDePage from '../components/PiedDePage.astro';
 import { CLIENT_PUB, PUB_ACTIVE } from '../lib/pub.js';
 
 // pub : seules l'accueil et les pages de guides l'activent, jamais le jeu.
-interface Props { titre: string; description: string; image?: string; type?: string; pub?: boolean }
-const { titre, description, image = '/og/accueil.png', type = 'website', pub = false } = Astro.props;
+// donnees : objets schema.org décrivant la page pour les moteurs de recherche.
+interface Props { titre: string; description: string; image?: string; type?: string; pub?: boolean; donnees?: object[] }
+const { titre, description, image = '/og/accueil.png', type = 'website', pub = false, donnees = [] } = Astro.props;
 const accueil = Astro.url.pathname === '/';
 const titreComplet = accueil ? titre : `${titre} · Ma Boîte`;
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
@@ -35,6 +36,7 @@ const imageAbs = new URL(image, Astro.site).href;
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#16202b">
+  {donnees.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': donnees })} />}
   {pub && PUB_ACTIVE && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT_PUB}`} crossorigin="anonymous" is:inline></script>}
 </head>
 <body>

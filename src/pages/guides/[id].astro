@@ -11,9 +11,28 @@ export async function getStaticPaths() {
 const { guide, autres } = Astro.props;
 const { Content } = await render(guide);
 const d = guide.data;
+const site = new URL('/', Astro.site).href.slice(0, -1);
+const adresse = `${site}/guides/${guide.id}/`;
+const jour = d.date.toISOString().slice(0, 10);
+const donnees = [
+  {
+    '@type': 'Article', headline: d.titre, description: d.description, inLanguage: 'fr',
+    datePublished: jour, dateModified: jour, image: `${site}/og/guides/${guide.id}.png`,
+    mainEntityOfPage: adresse, author: { '@type': 'Organization', name: 'Ma Boîte', url: `${site}/` },
+    publisher: { '@type': 'Organization', name: 'Ma Boîte', url: `${site}/` },
+  },
+  {
+    '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${site}/guides` },
+      { '@type': 'ListItem', position: 3, name: d.titre, item: adresse },
+    ],
+  },
+];
 ---
-<Site pub titre={d.titre} description={d.description} image={`/og/guides/${guide.id}.png`} type="article">
+<Site pub titre={d.titre} description={d.description} image={`/og/guides/${guide.id}.png`} type="article" donnees={donnees}>
   <article class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/guides">Guides</a></nav>
     <p class="etiquette">{d.theme === 'droit' ? 'Droit des affaires' : 'Gestion'} · {minutesDeLecture(guide.body)} min de lecture</p>
     <h1>{d.titre}</h1>
     <p class="chapeau">{d.description}</p>
@@ -39,6 +58,8 @@ const d = guide.data;
 </Site>
 
 <style>
+  .fil { font-size: .9rem; color: var(--texte-3); margin: 0 0 8px; }
+  .fil a { color: inherit; }
   .essayer { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin: 40px 0; max-width: 68ch; }
   .essayer p { margin: 0; }
   .sources ul, .autres { padding-left: 1.2em; }

@@ -4,6 +4,7 @@ import { PERSONNAGES } from '../game/donnees/personnages.js';
 
 const FIXES = [
   { slug: 'accueil', titre: '50 000 € en poche. Jusqu\'où irez-vous ?', sousTitre: 'Le simulateur de startup gratuit, dans le navigateur.' },
+  { slug: 'jouer', titre: 'Lancez votre boîte', sousTitre: 'Prix, pub, équipe, banquiers et procès. Gratuit, sans inscription.' },
   { slug: 'guides', titre: 'Les guides', sousTitre: 'Gestion et droit des affaires, expliqués simplement.' },
   { slug: 'personnages', titre: 'Les personnages', sousTitre: 'Banquiers, investisseurs et avocats du jeu.' },
   { slug: 'a-propos', titre: 'À propos', sousTitre: '' },

@@ -1,7 +1,7 @@
 import { existe, fichiers, lireHtml, SITE } from './dist.js';
 
 const pages = fichiers().filter(f => f.endsWith('.html'));
-const EXTERNES_PERMIS = /^https:\/\/((www\.)?(legifrance\.gouv\.fr|service-public\.fr|entreprendre\.service-public\.fr|economie\.gouv\.fr|cnil\.fr|bpifrance\.fr|bpifrance-creation\.fr|teamfrance-export\.fr|code\.travail\.gouv\.fr)|flash\.bpifrance\.fr|(policies|support|adssettings|myadcenter)\.google\.com)\//;
+const EXTERNES_PERMIS = /^https:\/\/((www\.)?(legifrance\.gouv\.fr|service-public\.fr|entreprendre\.service-public\.(gouv\.)?fr|inpi\.fr|urssaf\.fr|economie\.gouv\.fr|cnil\.fr|bpifrance\.fr|bpifrance-creation\.fr|teamfrance-export\.fr|code\.travail\.gouv\.fr)|flash\.bpifrance\.fr|(policies|support|adssettings|myadcenter)\.google\.com)\//;
 
 test.each(pages)('les liens internes de %s mènent à une page existante', (f) => {
   const doc = lireHtml(f);

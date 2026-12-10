@@ -3,9 +3,11 @@
 import '../styles/site.css';
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
+import { CLIENT_PUB, PUB_ACTIVE } from '../lib/pub.js';
 
-interface Props { titre: string; description: string; image?: string; type?: string }
-const { titre, description, image = '/og/accueil.png', type = 'website' } = Astro.props;
+// pub : seules l'accueil et les pages de guides l'activent, jamais le jeu.
+interface Props { titre: string; description: string; image?: string; type?: string; pub?: boolean }
+const { titre, description, image = '/og/accueil.png', type = 'website', pub = false } = Astro.props;
 const accueil = Astro.url.pathname === '/';
 const titreComplet = accueil ? titre : `${titre} · Ma Boîte`;
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
@@ -33,6 +35,7 @@ const imageAbs = new URL(image, Astro.site).href;
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#16202b">
+  {pub && PUB_ACTIVE && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT_PUB}`} crossorigin="anonymous" is:inline></script>}
 </head>
 <body>
   <EnTete />

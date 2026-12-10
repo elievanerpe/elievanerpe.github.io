@@ -12,7 +12,7 @@ const { guide, autres } = Astro.props;
 const { Content } = await render(guide);
 const d = guide.data;
 ---
-<Site titre={d.titre} description={d.description} image={`/og/guides/${guide.id}.png`} type="article">
+<Site pub titre={d.titre} description={d.description} image={`/og/guides/${guide.id}.png`} type="article">
   <article class="conteneur">
     <p class="etiquette">{d.theme === 'droit' ? 'Droit des affaires' : 'Gestion'} · {minutesDeLecture(guide.body)} min de lecture</p>
     <h1>{d.titre}</h1>

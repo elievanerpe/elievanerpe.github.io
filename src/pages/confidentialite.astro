@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import A from '../components/ACompleter.astro';
+import { PUB_ACTIVE } from '../lib/pub.js';
 ---
 <Site titre="Politique de confidentialité" description="Quelles données le site Ma Boîte utilise, pourquoi, combien de temps, et comment exercer vos droits." image="/og/confidentialite.png">
   <div class="conteneur prose">
@@ -17,11 +18,15 @@ import A from '../components/ACompleter.astro';
     <p>Comme pour tout site, l'hébergeur reçoit des informations techniques quand vous chargez une page, notamment votre adresse IP, la page demandée et la date. Elles servent à faire fonctionner le site et à le protéger. Base légale : l'intérêt légitime de l'éditeur à assurer le fonctionnement et la sécurité du site. Hébergeur : <A quoi="nom de l'hébergeur et lien vers sa politique de confidentialité" />. Durée de conservation des journaux : <A quoi="durée fixée par l'hébergeur, connue au chantier 3" />.</p>
 
     <h2>La publicité</h2>
-    <p>Le site n'affiche pas encore de publicité. Quand ce sera le cas, des publicités Google AdSense seront affichées sur l'accueil et dans les guides, jamais pendant une partie. Cette section sera alors complétée. En résumé :</p>
+    {PUB_ACTIVE ? (
+      <p>Des publicités Google AdSense sont affichées sur l'accueil et dans les guides, jamais pendant une partie.</p>
+    ) : (
+      <p>Le site n'affiche pas encore de publicité. Quand ce sera le cas, des publicités Google AdSense seront affichées sur l'accueil et dans les guides, jamais pendant une partie. En résumé :</p>
+    )}
     <ul>
       <li>des fournisseurs tiers, dont Google, utilisent des cookies pour afficher des annonces en fonction de vos visites précédentes sur ce site ou sur d'autres sites ;</li>
-      <li>ces cookies ne sont déposés qu'avec votre accord, recueilli par un bandeau de consentement ;</li>
-      <li>vous pourrez refuser les annonces personnalisées, et retirer votre accord à tout moment ;</li>
+      <li>ces cookies ne sont déposés qu'avec votre accord, recueilli par le message de consentement de Google, certifié selon le cadre de transparence et de consentement de l'IAB (TCF). Base légale : votre consentement ;</li>
+      <li>vous pouvez refuser, et retirer votre accord à tout moment avec le lien de paramètres de confidentialité et de cookies que Google affiche en bas des pages avec publicité (en anglais : « Privacy and cookie settings ») ;</li>
       <li>Google explique son utilisation des données sur sa page <a href="https://policies.google.com/technologies/partner-sites">Comment Google utilise les informations des sites qui utilisent ses services</a>, et vous pouvez régler vos préférences publicitaires dans <a href="https://myadcenter.google.com/">Mon Centre publicités</a>.</li>
     </ul>
 

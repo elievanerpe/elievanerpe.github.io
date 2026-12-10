@@ -30,4 +30,5 @@ export function fichiers(dossier = DIST) {
   return out;
 }
 
-export const SITE = 'https://ma-boite.example';
+import { REGLAGES } from '../../reglages.mjs';
+export const SITE = REGLAGES.domaine;

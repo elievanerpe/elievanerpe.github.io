@@ -1,16 +1,31 @@
 ---
 import Site from '../layouts/Site.astro';
+import { PUB_ACTIVE } from '../lib/pub.js';
 ---
 <Site titre="Cookies" description="Les cookies et le stockage local utilisés par Ma Boîte, et comment les gérer." image="/og/cookies.png">
   <div class="conteneur prose">
     <h1>Cookies</h1>
-    <h2>Aujourd'hui</h2>
-    <p>Le site ne dépose aucun cookie.</p>
+    <h2>Le jeu</h2>
+    {PUB_ACTIVE ? (
+      <p>Le jeu lui-même ne dépose aucun cookie et n'affiche aucune publicité.</p>
+    ) : (
+      <p>Le site ne dépose aucun cookie.</p>
+    )}
     <p>Le jeu utilise le stockage local de votre navigateur (<code>localStorage</code>) pour une seule chose : garder votre partie en cours, que vous avez lancée vous-même, pour que vous puissiez la reprendre. Cet enregistrement sert uniquement à fournir le jeu que vous avez demandé. Selon les lignes directrices de la CNIL, les traceurs strictement nécessaires à un service expressément demandé par l'utilisateur ne demandent pas de consentement.</p>
     <p>Pour l'effacer, lancez une nouvelle partie, ou supprimez les données de ce site dans les réglages de votre navigateur.</p>
 
-    <h2>Plus tard : la publicité</h2>
-    <p>Quand des publicités seront affichées sur le site, Google et ses partenaires pourront déposer des cookies publicitaires. Ils ne le feront qu'après votre accord, recueilli par un bandeau de consentement certifié qui vous laissera accepter, refuser ou choisir. Vous pourrez changer d'avis à tout moment. Cette page sera alors mise à jour avec la liste des partenaires.</p>
+    {PUB_ACTIVE ? (
+      <>
+        <h2>La publicité</h2>
+        <p>Sur l'accueil et dans les guides, Google et ses partenaires publicitaires peuvent déposer des cookies pour afficher et mesurer des annonces. Ils ne le font qu'après votre accord, recueilli par le message de consentement de Google, qui vous laisse accepter, refuser ou choisir partenaire par partenaire. La liste des partenaires s'affiche dans ce message, avec l'option de gérer vos choix.</p>
+        <p>Pour changer d'avis à tout moment, utilisez le lien de paramètres de confidentialité et de cookies que Google affiche en bas des pages avec publicité (en anglais : « Privacy and cookie settings »).</p>
+      </>
+    ) : (
+      <>
+        <h2>Plus tard : la publicité</h2>
+        <p>Quand des publicités seront affichées sur le site, Google et ses partenaires pourront déposer des cookies publicitaires. Ils ne le feront qu'après votre accord, recueilli par un message de consentement certifié qui vous laissera accepter, refuser ou choisir. Vous pourrez changer d'avis à tout moment.</p>
+      </>
+    )}
 
     <p class="discret">Sources : <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi">Cookies et traceurs : que dit la loi ?, CNIL</a> · <a href="https://support.google.com/adsense/answer/7549925?hl=fr">Comment AdSense utilise les cookies, Google</a>.</p>
   </div>

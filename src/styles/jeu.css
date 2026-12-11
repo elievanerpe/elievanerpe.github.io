@@ -1078,3 +1078,23 @@ details > *:last-child { margin-bottom: 8px; }
 .succes-liste .obtenu { border-color: var(--positif); }
 .succes-liste .nouveau { border-color: var(--accent); background: var(--surface); }
 .fin-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* ---------- Histoire : chapitre, objectifs, mentore ---------- */
+.histoire { flex-shrink: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 12px 20px; align-items: start; margin: 0 0 12px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--bordure); border-left: 4px solid var(--accent); border-radius: var(--rayon-carte); }
+.histoire p { margin: 0; }
+.histoire-num { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--texte-3); }
+.histoire-titre { font-weight: 800; font-size: 18px; color: var(--accent); margin: 2px 0 6px !important; }
+.objectifs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; color: var(--texte-2); }
+.objectifs li { position: relative; padding-left: 22px; }
+.objectifs li::before { content: ""; position: absolute; left: 0; top: 3px; width: 12px; height: 12px; border: 2px solid var(--texte-3); border-radius: 50%; }
+.objectifs li.fait { color: var(--texte); }
+.objectifs li.fait::before { background: var(--positif); border-color: var(--positif); }
+.histoire-mentore { display: flex; gap: 12px; align-items: flex-start; }
+.pastille { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--accent); color: var(--fond); }
+.mentore-nom { font-weight: 700; font-size: 14px; }
+.mentore-nom small { font-weight: 400; color: var(--texte-3); }
+.mentore-texte { font-size: 15px; line-height: 1.45; color: var(--texte); margin-top: 2px !important; }
+.reprendre-histoire { margin: 0 0 8px; }
+@media (max-width: 760px) {
+  .histoire { grid-template-columns: 1fr; }
+}

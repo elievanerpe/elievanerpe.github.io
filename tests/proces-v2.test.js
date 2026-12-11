@@ -107,7 +107,8 @@ test('sur 30 parties, les affaires sont variées et la copie ne domine plus', ()
     const s = partie(seed);
     for (let t = 0; t < 16 && !s.fin; t++) {
       tour(s);
-      for (const a of [...(s.alertes || [])]) { compte['alerte ' + a.type] = (compte['alerte ' + a.type] || 0) + 1; ignorerAlerte(s, a.id); }
+      // l'attaque écrite du chapitre 3 de l'histoire n'est pas tirée au hasard : on ne la compte pas
+      for (const a of [...(s.alertes || [])]) { if (a.id.endsWith('-histoire')) { ignorerAlerte(s, a.id); continue; } compte['alerte ' + a.type] = (compte['alerte ' + a.type] || 0) + 1; ignorerAlerte(s, a.id); }
     }
     for (const p of s.proces || []) compte['procès ' + p.typeId] = (compte['procès ' + p.typeId] || 0) + 1;
   }

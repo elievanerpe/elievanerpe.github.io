@@ -17,6 +17,7 @@ export const SUCCES = [
   { id: 'racheteur', nom: 'Prédateur', desc: 'Racheter un concurrent.', check: s => (s.rachats || []).length > 0 },
   { id: 'international', nom: 'Passeport', desc: 'Ouvrir au moins un marché à l\'étranger.', check: s => Object.keys(s.pays_ouverts || {}).length > 0 },
   { id: 'dur_a_cuire', nom: 'Dur à cuire', desc: 'Finir une partie gagnée en difficulté Dur à cuire.', check: s => gagne(s) && s.difficulte_id === 'difficile' },
+  { id: 'histoire', nom: "Toute l'histoire", desc: "Réussir les 5 chapitres de l'histoire.", check: s => !!(s.histoire && s.histoire.reussis.length >= 5) },
   { id: 'millionnaire', nom: 'Millionnaire', desc: 'Atteindre un score final d\'un million d\'euros.', check: s => gagne(s) && (s.fin.score || 0) >= 1000000 },
 ];
 

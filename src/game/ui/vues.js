@@ -6,6 +6,8 @@ import { fmt, fmt1 } from "../format.js";
 import { jeu } from "./etat-ui.js";
 import { sauver } from "../sauvegarde.js";
 import { SUCCES, enregistrerFin, lirePalmares } from "../palmares.js";
+import { CHAPITRES, MENTORE } from "../donnees/histoire.js";
+import { initHistoire, chapitreCourant, objectifsDuChapitre, conseil, trimestresRestants } from "../moteur/histoire.js";
 import { saisonCourante, budget_pub_total, salaires_total, capacite_totale, bonus_equipe, equipe_total_fn } from "../moteur/marche.js";
 import { valorisation, previewTour, dilemmeActif } from "../moteur/partie.js";
 import { dette_totale } from "../moteur/prets.js";
@@ -177,6 +179,44 @@ export function renderAccueil(main) {
 }
 
 
+// Bandeau de l'histoire : chapitre en cours, objectifs, et la parole de la mentore.
+function renderHistoire() {
+  const s = jeu.s;
+  if (!s.histoire) initHistoire(s);
+  const h = s.histoire;
+  if (!h.actif) return `<p class="reprendre-histoire"><button class="btn btn-sec btn-xs" onclick="MB.modeLibre()">Reprendre l'histoire</button></p>`;
+  const c = chapitreCourant(s);
+  if (!c) {
+    if (s.tour !== h.debut) return '';
+    return `<section class="histoire"><div class="histoire-mentore"><span class="pastille">${MENTORE.initiales}</span><div>
+      <p class="mentore-nom">${MENTORE.nom}</p>
+      <p class="mentore-texte">Fin de l'histoire : ${h.reussis.length} chapitre${h.reussis.length > 1 ? 's' : ''} réussi${h.reussis.length > 1 ? 's' : ''} sur ${CHAPITRES.length}. La suite, c'est vous qui l'écrivez.</p>
+      </div></div><button class="btn btn-sec btn-xs" onclick="MB.modeLibre()">Mode libre</button></section>`;
+  }
+  const reste = trimestresRestants(s);
+  const objectifs = objectifsDuChapitre(s).map(o => `<li class="${o.fait ? 'fait' : ''}">${o.texte}</li>`).join('');
+  const rate = h.chapitre > 0 && !h.reussis.includes(h.chapitre - 1);
+  const texte = s.tour === h.debut
+    ? (rate ? "Le chapitre précédent ne s'est pas passé comme prévu, mais on continue. " : '') + c.intro
+    : conseil(s);
+  return `
+    <section class="histoire" aria-label="Histoire">
+      <div class="histoire-chapitre">
+        <p class="histoire-num">Chapitre ${h.chapitre + 1}/${CHAPITRES.length} · ${reste} trimestre${reste > 1 ? 's' : ''} restant${reste > 1 ? 's' : ''}</p>
+        <p class="histoire-titre">${c.titre}</p>
+        <ul class="objectifs">${objectifs}</ul>
+      </div>
+      <div class="histoire-mentore">
+        <span class="pastille" aria-hidden="true">${MENTORE.initiales}</span>
+        <div>
+          <p class="mentore-nom">${MENTORE.nom} <small>${MENTORE.role}</small></p>
+          <p class="mentore-texte">${texte}</p>
+        </div>
+      </div>
+      <button class="btn btn-sec btn-xs" onclick="MB.modeLibre()" title="Jouer sans objectifs ni mentore">Mode libre</button>
+    </section>`;
+}
+
 // Encadré du premier trimestre : les 4 gestes d'un tour, fermé pour de bon par « J'ai compris ».
 function renderAideDebut() {
   if (jeu.s.tour !== 1 || jeu.s.aide_vue) return '';
@@ -215,6 +255,7 @@ export function renderJeu(main) {
 
     ${dil ? renderDilemme(dil) : ''}
     ${renderAideDebut()}
+    ${renderHistoire()}
 
     <div class="grid grid-plateau">
       <div class="col ${jeu.onglet==='dashboard'?'show':''}">

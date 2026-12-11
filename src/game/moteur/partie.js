@@ -8,6 +8,7 @@ import { tickProces, declencheurs, ouvrirEnAttente, alertesConcurrence, tirerDen
 import { tickInvestisseurs, multiplicateurDemande, controlePrixStahl } from "./levees.js";
 import { CONFIG } from "../donnees/config.js";
 import { random } from "../hasard.js";
+import { initHistoire, avancerHistoire } from "./histoire.js";
 
 export function initPartie(secteurId, nomBoite, dureeId, difficulteId) {
   const sec = CONFIG.SECTEURS[secteurId];
@@ -81,6 +82,7 @@ export function initPartie(secteurId, nomBoite, dureeId, difficulteId) {
       alive: true
     };
   }
+  initHistoire(s);
   genererCollabs(s);
   return s;
 }
@@ -330,6 +332,9 @@ export function jouerTour(s) {
     }
   }
   s.bilan_dernier.milestones_new = reach;
+
+  // --- histoire : objectifs du chapitre, récompense, chapitre suivant
+  avancerHistoire(s, log);
 
   // --- tick persistents
   for (const [k, p] of Object.entries(persist)) {

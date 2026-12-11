@@ -50,6 +50,12 @@ const MB = {
       toast('Texte copié : collez-le où vous voulez.');
     } catch { toast('Partage impossible sur ce navigateur.'); }
   },
+  modeLibre() {
+    const h = jeu.s.histoire;
+    h.actif = !h.actif;
+    toast(h.actif ? "L'histoire reprend." : "Mode libre : l'histoire est en pause.");
+    sauver(jeu.s); render();
+  },
   fermerAide() { jeu.s.aide_vue = true; sauver(jeu.s); render(); },
   terminerPartie() {
     const s = jeu.s;

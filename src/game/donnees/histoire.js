@@ -14,12 +14,13 @@ export const MENTORE = {
 const derniers = (s, n) => s.historique.slice(-n);
 const pct = x => `${(x * 100).toFixed(1).replace('.', ',')} %`;
 const pdmActuelle = s => { const h = s.historique[s.historique.length - 1]; return h ? h.pdm || 0 : 0; };
-// trimestres bénéficiaires d'affilée, en partant du plus récent
-const vertsDAffilee = s => { let n = 0; for (let i = s.historique.length - 1; i >= 0 && s.historique[i].benefice > 0; i--) n++; return n; };
+// trimestres bénéficiaires parmi les quatre derniers
+const vertsSurQuatre = s => derniers(s, 4).filter(h => h.benefice > 0).length;
+const VALEUR_SORTIE = 6; // la boîte doit valoir six fois le capital de départ
 const capitalDepart = (s) => CONFIG.META.CAPITAL_DEPART * ((s.diff && s.diff.capital_mul) || 1);
 
 // Le concurrent visé par l'attaque du chapitre 3 a-t-il été repoussé ?
-function adversaireRepousse(s) {
+export function adversaireRepousse(s) {
   const cid = s.histoire && s.histoire.adversaire;
   if (!cid) return false;
   const c = s.concurrents[cid];
@@ -59,7 +60,7 @@ export const CHAPITRES = [
     id: 'bagarre',
     titre: 'La bagarre',
     intro: "Votre boîte commence à se faire remarquer, et ça attire les copieurs. Un concurrent vient de sortir un produit qui ressemble beaucoup trop au vôtre, au même prix. Ne laissez pas passer : envoyez une mise en demeure ou allez au tribunal. Tout se passe dans l'onglet Tribunal.",
-    conseil: "Une mise en demeure suffit souvent à faire reculer un concurrent. Le procès coûte plus cher, mais rapporte plus si vous gagnez.",
+    conseil: "Une mise en demeure coûte peu et marche une fois sur deux. Si elle échoue, attaquez-le en justice : c'est plus long, mais une victoire le fait reculer.",
     objectifs: [
       { id: 'repousser', texte: 'Faire reculer le concurrent qui vous copie', check: adversaireRepousse },
     ],
@@ -95,12 +96,12 @@ export const CHAPITRES = [
     intro: "Dernière ligne droite. Ce qui compte maintenant, c'est la valeur de votre boîte : des bénéfices réguliers, une marque forte, peu de dettes. Les acheteurs regardent les quatre derniers trimestres.",
     conseil: "Évitez les gros paris : un trimestre dans le rouge fait baisser la valeur de votre boîte. Remboursez ce que vous pouvez.",
     objectifs: [
-      { id: 'quatre_verts', texte: 'Enchaîner quatre trimestres bénéficiaires',
-        check: s => s.historique.length >= 4 && derniers(s, 4).every(h => h.benefice > 0),
-        progres: s => `${Math.min(4, vertsDAffilee(s))}/4 pour l'instant` },
-      { id: 'valeur', texte: 'Faire valoir votre boîte dix fois votre capital de départ',
-        check: s => valorisation(s) >= 10 * capitalDepart(s),
-        progres: s => `${fmt(valorisation(s))} € sur ${fmt(10 * capitalDepart(s))} €` },
+      { id: 'trois_sur_quatre', texte: 'Être bénéficiaire trois trimestres sur les quatre derniers',
+        check: s => s.historique.length >= 4 && vertsSurQuatre(s) >= 3,
+        progres: s => `${Math.min(3, vertsSurQuatre(s))}/3 pour l'instant` },
+      { id: 'valeur', texte: 'Faire valoir votre boîte six fois votre capital de départ',
+        check: s => valorisation(s) >= VALEUR_SORTIE * capitalDepart(s),
+        progres: s => `${fmt(valorisation(s))} € sur ${fmt(VALEUR_SORTIE * capitalDepart(s))} €` },
     ],
     recompense: { texte: "Vous avez bouclé l'histoire. Je suis fière de vous." },
   },

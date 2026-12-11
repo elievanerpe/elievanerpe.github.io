@@ -138,7 +138,7 @@ test('chaque objectif chiffrable dit où on en est', () => {
   expect(financement.progres).toMatch(/caisse/);
   s.histoire.chapitre = 4;
   s.historique.push({ benefice: 10, pdm: 0.1 }, { benefice: 20, pdm: 0.1 });
-  expect(objectifsDuChapitre(s)[0].progres).toMatch(/^2\/4/);
+  expect(objectifsDuChapitre(s)[0].progres).toMatch(/^2\/3/);
   expect(objectifsDuChapitre(s)[1].progres).toMatch(/€/);
 });
 
@@ -150,4 +150,50 @@ test('l\'histoire garde le résultat du dernier chapitre fermé', () => {
   s.tour = s.histoire.debut + dureeChapitre(s);
   avancerHistoire(s, []);
   expect(s.histoire.dernier).toMatchObject({ chapitre: 1, reussi: false });
+});
+
+// Chapitre 3 : un procès contre le copieur dure souvent plus longtemps que le chapitre.
+const auChapitre3 = () => {
+  const s = nouvelle();
+  s.histoire.chapitre = 1;
+  s.historique.push({ benefice: 1000, pdm: 0.05 });
+  s.equipe = { tech: 2, commercial: 2, marketing: 1, operations: 1 };
+  s.prets_contractes = 1;
+  avancerHistoire(s, []);
+  return s;
+};
+
+test('le chapitre 3 attend le verdict d\'un procès contre le copieur', () => {
+  const s = auChapitre3();
+  const cid = s.histoire.adversaire;
+  s.alertes = [];
+  s.proces = [{ concurrentId: cid, statut: 'en_cours' }];
+  s.tour = s.histoire.debut + dureeChapitre(s) + 2;
+  avancerHistoire(s, []);
+  expect(s.histoire.chapitre).toBe(2);
+  s.proces[0] = { concurrentId: cid, statut: 'verdict', verdict: { gagne: true } };
+  avancerHistoire(s, []);
+  expect(s.histoire.chapitre).toBe(3);
+  expect(s.histoire.reussis).toContain(2);
+});
+
+test('si la mise en demeure échoue, la mentore conseille d\'attaquer le copieur au tribunal', () => {
+  const s = auChapitre3();
+  s.alertes = [];
+  s.tour += 1;
+  expect(conseil(s)).toMatch(/Attaquer un concurrent/);
+  expect(conseil(s)).toContain(s.concurrents[s.histoire.adversaire].nom);
+});
+
+test('chapitre 5 : trois trimestres bénéficiaires sur les quatre derniers suffisent', () => {
+  const s = nouvelle();
+  s.histoire.chapitre = 4;
+  s.historique.push({ benefice: 10 }, { benefice: -5 }, { benefice: 10 }, { benefice: 10 });
+  expect(objectifsDuChapitre(s)[0].fait).toBe(true);
+  s.historique.push({ benefice: -5 });
+  expect(objectifsDuChapitre(s)[0].fait).toBe(false);
+});
+
+test('chapitre 5 : la boîte doit valoir six fois le capital de départ', () => {
+  expect(CHAPITRES[4].objectifs[1].texte).toMatch(/six fois/);
 });

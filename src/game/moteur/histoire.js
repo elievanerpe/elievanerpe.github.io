@@ -1,5 +1,5 @@
 // Moteur de l'histoire : avance les chapitres, verse les récompenses, choisit le conseil du trimestre.
-import { CHAPITRES } from '../donnees/histoire.js';
+import { CHAPITRES, adversaireRepousse } from '../donnees/histoire.js';
 import { CONFIG } from '../donnees/config.js';
 import { budget_pub_total } from './marche.js';
 
@@ -35,6 +35,18 @@ export function trimestresRestants(s) {
   return Math.max(1, s.histoire.debut + dureeChapitre(s) - s.tour);
 }
 
+const procesEnCoursContre = (s, cid) => (s.proces || []).some(p => p.concurrentId === cid && p.statut !== 'clos' && p.statut !== 'verdict');
+
+// Au chapitre 3, si l'attaque n'a plus de réponse en cours, il faut aller au tribunal.
+function conseilCopieur(s) {
+  const h = s.histoire;
+  if (!h || !h.actif || !h.adversaire || chapitreCourant(s)?.id !== 'bagarre' || adversaireRepousse(s)) return null;
+  const cid = h.adversaire;
+  if ((s.alertes || []).some(a => a.concurrentId === cid) || procesEnCoursContre(s, cid)) return null;
+  const nom = s.concurrents[cid] ? s.concurrents[cid].nom : 'Le copieur';
+  return `${nom} continue de vous copier. Dans l'onglet Tribunal, section « Attaquer un concurrent », lancez un procès contre lui.`;
+}
+
 function ouvrirChapitre(s, index, log) {
   const h = s.histoire;
   h.chapitre = index;
@@ -56,7 +68,9 @@ export function avancerHistoire(s, log) {
   const c = chapitreCourant(s);
   if (!c) return;
   const reussi = c.objectifs.every(o => o.check(s));
-  const temps_ecoule = s.tour - h.debut + 1 >= dureeChapitre(s);
+  // un procès en cours contre le copieur du chapitre 3 : l'histoire attend le verdict
+  const verdictAttendu = !!h.adversaire && procesEnCoursContre(s, h.adversaire);
+  const temps_ecoule = s.tour - h.debut + 1 >= dureeChapitre(s) && !verdictAttendu;
   if (!reussi && !temps_ecoule) return;
 
   if (reussi) {
@@ -76,6 +90,8 @@ export function avancerHistoire(s, log) {
 // Le conseil de la mentore pour le trimestre, du plus urgent au plus général.
 export function conseil(s) {
   const sec = CONFIG.SECTEURS[s.secteur];
+  const copieur = conseilCopieur(s);
+  if (copieur) return copieur;
   // une affaire nouvelle (de ce trimestre ou du précédent), ou un procès sans avocat
   const recente = (s.alertes || []).some(a => a.tour === undefined || a.tour >= s.tour - 1);
   if (recente || (s.proces || []).some(p => p.statut === 'choix_avocat')) return "Une affaire vous attend dans l'onglet Tribunal. Ne la laissez pas traîner.";

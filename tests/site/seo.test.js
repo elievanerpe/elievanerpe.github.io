@@ -38,3 +38,8 @@ test('la page Jouer a une adresse canonique et un aperçu de partage', () => {
   expect(doc.querySelector('meta[name="twitter:card"]').content).toBe('summary_large_image');
   expect(existe('/og/jouer.png')).toBe(true);
 });
+
+test("l'accueil porte la balise de vérification Google Search Console", () => {
+  const meta = lireHtml('/').querySelector('meta[name="google-site-verification"]');
+  expect(meta.getAttribute('content')).toBe('WzDAVUiW-05uJnpD4oL1ua4dbZf8oPxDgMguYczxHag');
+});

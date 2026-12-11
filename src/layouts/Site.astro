@@ -4,6 +4,7 @@ import '../styles/site.css';
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import { CLIENT_PUB, PUB_ACTIVE } from '../lib/pub.js';
+import { REGLAGES } from '../../reglages.mjs';
 
 // pub : seules l'accueil et les pages de guides l'activent, jamais le jeu.
 // donnees : objets schema.org décrivant la page pour les moteurs de recherche.
@@ -19,6 +20,7 @@ const imageAbs = new URL(image, Astro.site).href;
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  {accueil && REGLAGES.google_verification && <meta name="google-site-verification" content={REGLAGES.google_verification} />}
   <title>{titreComplet}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonique}>

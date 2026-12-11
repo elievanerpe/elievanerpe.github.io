@@ -29,8 +29,9 @@ export function initPartie(secteurId, nomBoite, dureeId, difficulteId) {
     notoriete: 800,
     nps: 0,
     decisions: {
-      prix: sec.prix_ref,
-      pub: { social: 500, seo: 0, influenceur: 0, presse: 500 },
+      // réglages de départ qui font vivre la boîte sans la rendre riche : au joueur de faire mieux
+      prix: Math.round(sec.prix_ref * 1.3),
+      pub: { social: 1500, seo: 0, influenceur: 0, presse: 1500 },
       embauche: { tech: 0, commercial: 0, marketing: 0, operations: 0 },
       invest_produit: 500
     },

@@ -15,7 +15,7 @@ const APPEL_COUT = 6000, APPEL_DUREE = 2, APPEL_MALUS = 0.05;
 const MISE_EN_DEMEURE_COUT = 800, MISE_EN_DEMEURE_PROBA = 0.5, MISE_EN_DEMEURE_TRIMS = 4;
 const PROBA_DENIGREMENT = 0.05;
 const ALERTE_DELAI = 4;          // une même alerte ne revient pas avant 4 trimestres
-const ALERTE_DELAI_COPIE = 8;    // le copieur copie en continu : on ne le signale que tous les deux ans
+const ALERTE_DELAI_COPIE = 10;   // le copieur copie en continu : on ne le signale que tous les deux ans et demi
 const RECUL_TRIMS = 4;           // un concurrent mis en demeure ou condamné recule un an
 const PREUVES_SANS_ALERTE = -0.5; // attaquer sans indice solide : dossier plus faible
 const PROBA_EVENEMENT = 0.15, EVENEMENT_DELAI = 6;

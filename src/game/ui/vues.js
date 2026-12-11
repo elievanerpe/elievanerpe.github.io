@@ -194,13 +194,17 @@ function renderHistoire() {
       </div></div><button class="btn btn-sec btn-xs" onclick="MB.modeLibre()">Mode libre</button></section>`;
   }
   const reste = trimestresRestants(s);
-  const objectifs = objectifsDuChapitre(s).map(o => `<li class="${o.fait ? 'fait' : ''}">${o.texte}</li>`).join('');
-  const rate = h.chapitre > 0 && !h.reussis.includes(h.chapitre - 1);
-  const texte = s.tour === h.debut
-    ? (rate ? "Le chapitre précédent ne s'est pas passé comme prévu, mais on continue. " : '') + c.intro
-    : conseil(s);
+  const objectifs = objectifsDuChapitre(s).map(o => `<li class="${o.fait ? 'fait' : ''}">${o.texte}${o.progres ? ` <span class="progres">${o.progres}</span>` : ''}</li>`).join('');
+  const debut = s.tour === h.debut;
+  const texte = debut ? c.intro : conseil(s);
+  // au premier trimestre d'un chapitre, on rappelle comment s'est fini le précédent
+  const d = debut && h.dernier && h.dernier.chapitre === h.chapitre - 1 ? h.dernier : null;
+  const annonce = !d ? ''
+    : d.reussi ? `<p class="histoire-bravo">Chapitre ${d.chapitre + 1} réussi. ${d.texte || ''}</p>`
+    : `<p class="histoire-rate">Le chapitre ${d.chapitre + 1} n'est pas réussi, mais l'histoire continue.</p>`;
   return `
     <section class="histoire" aria-label="Histoire">
+      ${annonce}
       <div class="histoire-chapitre">
         <p class="histoire-num">Chapitre ${h.chapitre + 1}/${CHAPITRES.length} · ${reste} trimestre${reste > 1 ? 's' : ''} restant${reste > 1 ? 's' : ''}</p>
         <p class="histoire-titre">${c.titre}</p>
@@ -948,6 +952,20 @@ export function renderChart() {
 }
 
 // Palmarès et succès, gardés d'une partie à l'autre.
+// Résumé de l'histoire sur l'écran de fin : un rond par chapitre.
+function renderFinHistoire(s) {
+  const h = s.histoire;
+  if (!h || (!h.actif && h.chapitre === 0 && !h.reussis.length)) return '';
+  const n = h.reussis.length;
+  const etat = i => h.reussis.includes(i) ? 'fait' : i < h.chapitre ? 'rate' : i === h.chapitre ? 'en-cours' : 'pas-joue';
+  const legende = { fait: 'réussi', rate: 'manqué', 'en-cours': 'pas terminé', 'pas-joue': 'pas joué' };
+  return `
+    <div class="fin-histoire">
+      <p><b>Histoire :</b> ${n} chapitre${n > 1 ? 's' : ''} réussi${n > 1 ? 's' : ''} sur ${CHAPITRES.length}</p>
+      <ol>${CHAPITRES.map((c, i) => `<li class="${etat(i)}">${c.titre} <small>${legende[etat(i)]}</small></li>`).join('')}</ol>
+    </div>`;
+}
+
 function renderPalmares(s) {
   enregistrerFin(s);
   sauver(s);
@@ -993,6 +1011,7 @@ export function renderFin(main) {
         ` : `
           <p style="color:var(--mut);font-size:16px">Vous avez tenu <b class="warn">${jeu.s.tour - 1}</b> trimestre${jeu.s.tour-1>1?'s':''}.</p>
         `}
+        ${renderFinHistoire(jeu.s)}
         ${renderPalmares(jeu.s)}
         <div class="fin-actions">
           <button class="btn" style="padding:14px 28px;font-size:17px" onclick="MB.nouvellePartie()">${jeu.s.fin.gagne ? 'Nouvelle partie' : 'Rejouer'}</button>

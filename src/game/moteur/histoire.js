@@ -23,7 +23,10 @@ export function chapitreCourant(s) {
 export function objectifsDuChapitre(s) {
   const c = chapitreCourant(s);
   if (!c) return [];
-  return c.objectifs.map(o => ({ id: o.id, texte: o.texte, fait: !!o.check(s) }));
+  return c.objectifs.map(o => {
+    const fait = !!o.check(s);
+    return { id: o.id, texte: o.texte, fait, progres: !fait && o.progres ? o.progres(s) : undefined };
+  });
 }
 
 // Trimestres restants dans le chapitre, celui en cours compris.
@@ -62,8 +65,10 @@ export function avancerHistoire(s, log) {
     if (r.notoriete) s.notoriete += r.notoriete;
     if (r.tresorerie) s.tresorerie += r.tresorerie;
     log.push({ sign: 'plus', txt: `Chapitre ${h.chapitre + 1} réussi. ${r.texte || ''}`.trim() });
+    h.dernier = { chapitre: h.chapitre, reussi: true, texte: r.texte };
   } else {
     log.push({ sign: 'info', txt: `Le chapitre ${h.chapitre + 1} se termine sans que tous les objectifs soient atteints. L'histoire continue.` });
+    h.dernier = { chapitre: h.chapitre, reussi: false };
   }
   ouvrirChapitre(s, h.chapitre + 1, log);
 }

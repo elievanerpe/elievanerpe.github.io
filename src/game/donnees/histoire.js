@@ -3,6 +3,7 @@
 import { equipe_total_fn } from '../moteur/marche.js';
 import { valorisation } from '../moteur/partie.js';
 import { CONFIG } from './config.js';
+import { fmt } from '../format.js';
 
 export const MENTORE = {
   nom: 'Hélène Marchal',
@@ -11,6 +12,10 @@ export const MENTORE = {
 };
 
 const derniers = (s, n) => s.historique.slice(-n);
+const pct = x => `${(x * 100).toFixed(1).replace('.', ',')} %`;
+const pdmActuelle = s => { const h = s.historique[s.historique.length - 1]; return h ? h.pdm || 0 : 0; };
+// trimestres bénéficiaires d'affilée, en partant du plus récent
+const vertsDAffilee = s => { let n = 0; for (let i = s.historique.length - 1; i >= 0 && s.historique[i].benefice > 0; i--) n++; return n; };
 const capitalDepart = (s) => CONFIG.META.CAPITAL_DEPART * ((s.diff && s.diff.capital_mul) || 1);
 
 // Le concurrent visé par l'attaque du chapitre 3 a-t-il été repoussé ?
@@ -31,7 +36,8 @@ export const CHAPITRES = [
     conseil: "Ce chapitre, une seule obsession : gagner de l'argent sur chaque vente. Regardez la prévision avant de valider.",
     objectifs: [
       { id: 'benef', texte: 'Faire un trimestre bénéficiaire', check: s => s.historique.some(h => h.benefice > 0) },
-      { id: 'pdm5', texte: 'Atteindre 5 % de part de marché', check: s => s.historique.some(h => h.pdm >= 0.05) },
+      { id: 'pdm5', texte: 'Atteindre 5 % de part de marché', check: s => s.historique.some(h => h.pdm >= 0.05),
+        progres: s => `${pct(pdmActuelle(s))} aujourd'hui` },
     ],
     recompense: { notoriete: 3000, texte: 'Un blog local parle de vous : +3 000 de notoriété.' },
   },
@@ -41,9 +47,11 @@ export const CHAPITRES = [
     intro: "Il est temps de grandir : vous ne pouvez plus tout faire seul. Il faut recruter, et pour recruter il faut de l'argent : un prêt, des investisseurs, ou une trésorerie solide. Allez voir l'onglet Argent.",
     conseil: "Recrutez là où vous perdez des ventes, et financez-vous avant d'être à sec : une banque prête plus facilement à une boîte qui va bien.",
     objectifs: [
-      { id: 'equipe6', texte: 'Avoir une équipe de 6 personnes', check: s => equipe_total_fn(s) >= 6 },
+      { id: 'equipe6', texte: 'Avoir une équipe de 6 personnes', check: s => equipe_total_fn(s) >= 6,
+        progres: s => `${equipe_total_fn(s)}/6 aujourd'hui` },
       { id: 'financement', texte: 'Trouver de quoi grandir : un prêt, un investisseur ou 100 000 € en caisse',
-        check: s => (s.prets_contractes || 0) > 0 || (s.investisseurs || []).length > 0 || s.tresorerie >= 100000 },
+        check: s => (s.prets_contractes || 0) > 0 || (s.investisseurs || []).length > 0 || s.tresorerie >= 100000,
+        progres: s => `${fmt(Math.max(0, s.tresorerie))} € en caisse` },
     ],
     recompense: { tresorerie: 8000, texte: 'Vous remportez un concours de jeunes entreprises : +8 000 €.' },
   },
@@ -76,7 +84,8 @@ export const CHAPITRES = [
     objectifs: [
       { id: 'accelerer', texte: 'Lever des fonds ou ouvrir un pays',
         check: s => (s.investisseurs || []).length > 0 || Object.keys(s.pays_ouverts || {}).length > 0 },
-      { id: 'pdm10', texte: 'Atteindre 10 % de part de marché', check: s => derniers(s, 1).some(h => h.pdm >= 0.10) },
+      { id: 'pdm10', texte: 'Atteindre 10 % de part de marché', check: s => derniers(s, 1).some(h => h.pdm >= 0.10),
+        progres: s => `${pct(pdmActuelle(s))} aujourd'hui` },
     ],
     recompense: { tresorerie: 15000, texte: 'Un grand client signe un contrat cadre : +15 000 €.' },
   },
@@ -87,9 +96,11 @@ export const CHAPITRES = [
     conseil: "Évitez les gros paris : un trimestre dans le rouge fait baisser la valeur de votre boîte. Remboursez ce que vous pouvez.",
     objectifs: [
       { id: 'quatre_verts', texte: 'Enchaîner quatre trimestres bénéficiaires',
-        check: s => s.historique.length >= 4 && derniers(s, 4).every(h => h.benefice > 0) },
+        check: s => s.historique.length >= 4 && derniers(s, 4).every(h => h.benefice > 0),
+        progres: s => `${Math.min(4, vertsDAffilee(s))}/4 pour l'instant` },
       { id: 'valeur', texte: 'Faire valoir votre boîte dix fois votre capital de départ',
-        check: s => valorisation(s) >= 10 * capitalDepart(s) },
+        check: s => valorisation(s) >= 10 * capitalDepart(s),
+        progres: s => `${fmt(valorisation(s))} € sur ${fmt(10 * capitalDepart(s))} €` },
     ],
     recompense: { texte: "Vous avez bouclé l'histoire. Je suis fière de vous." },
   },

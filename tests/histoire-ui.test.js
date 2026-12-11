@@ -47,3 +47,37 @@ test('le mode libre range l\'histoire, et on peut la reprendre', () => {
   window.MB.modeLibre();
   expect(bandeau()).not.toBeNull();
 });
+
+test('au début d\'un chapitre, le bandeau annonce le chapitre réussi et sa récompense', () => {
+  const s = window.MB.etat();
+  s.histoire = { actif: true, chapitre: 1, debut: s.tour, reussis: [0], adversaire: null,
+    dernier: { chapitre: 0, reussi: true, texte: CHAPITRES[0].recompense.texte } };
+  window.MB.reprendre();
+  const bravo = bandeau().querySelector('.histoire-bravo');
+  expect(bravo.textContent).toContain('Chapitre 1 réussi');
+  expect(bravo.textContent).toContain(CHAPITRES[0].recompense.texte);
+  s.histoire.dernier = { chapitre: 0, reussi: false };
+  window.MB.reprendre();
+  expect(bandeau().querySelector('.histoire-bravo')).toBeNull();
+  expect(bandeau().querySelector('.histoire-rate')).not.toBeNull();
+});
+
+test('la progression chiffrée s\'affiche à côté des objectifs non atteints', () => {
+  const s = window.MB.etat();
+  s.histoire = { actif: true, chapitre: 1, debut: s.tour - 1, reussis: [0], adversaire: null };
+  window.MB.reprendre();
+  expect(bandeau().querySelector('.objectifs li .progres').textContent).toMatch(/\/6/);
+});
+
+test('l\'écran de fin résume l\'histoire chapitre par chapitre', () => {
+  const s = window.MB.etat();
+  s.histoire = { actif: true, chapitre: 3, debut: s.tour, reussis: [0, 2], adversaire: null };
+  s.tour = 21;
+  s.fin = { gagne: true, score: 100000, raison: 'Fin des 5 ans.' };
+  window.MB.reprendre();
+  const bloc = document.querySelector('#main .fin-histoire');
+  expect(bloc.textContent).toMatch(/2 chapitres réussis sur 5/);
+  const lis = [...bloc.querySelectorAll('li')];
+  expect(lis).toHaveLength(5);
+  expect(lis.map(l => l.className)).toEqual(['fait', 'rate', 'fait', 'en-cours', 'pas-joue']);
+});

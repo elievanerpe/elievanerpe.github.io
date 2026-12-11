@@ -1096,5 +1096,26 @@ details > *:last-child { margin-bottom: 8px; }
 .mentore-texte { font-size: 15px; line-height: 1.45; color: var(--texte); margin-top: 2px !important; }
 .reprendre-histoire { margin: 0 0 8px; }
 @media (max-width: 760px) {
-  .histoire { grid-template-columns: 1fr; }
+  .histoire { grid-template-columns: 1fr; gap: 8px; padding: 10px 12px; }
+  .histoire-titre { font-size: 16px; margin-bottom: 4px !important; }
+  .objectifs, .mentore-texte { font-size: 14px; }
+  .mentore-nom small { display: none; }
+  .pastille { width: 32px; height: 32px; font-size: 13px; }
+  .histoire > .btn { justify-self: start; }
 }
+.histoire-bravo, .histoire-rate { grid-column: 1 / -1; font-size: 14px; font-weight: 700; padding: 6px 10px; border-radius: 6px; }
+.histoire-bravo { background: rgba(95, 211, 141, .12); color: var(--positif); }
+.histoire-rate { background: var(--surface-2); color: var(--texte-2); }
+.objectifs .progres { color: var(--texte-3); font-size: 13px; white-space: nowrap; }
+.objectifs .progres::before { content: "· "; }
+
+/* ---------- Écran de fin : résumé de l'histoire ---------- */
+.fin-histoire { text-align: left; margin: 22px 0 6px; padding: 14px 16px; border: 1px solid var(--bordure); border-radius: var(--rayon-carte); }
+.fin-histoire p { margin: 0 0 8px; }
+.fin-histoire ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fin-histoire li { position: relative; padding-left: 22px; }
+.fin-histoire li::before { content: ""; position: absolute; left: 0; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--texte-3); }
+.fin-histoire li.fait::before { background: var(--positif); border-color: var(--positif); }
+.fin-histoire li.rate::before { border-color: var(--negatif); }
+.fin-histoire li.en-cours::before { border-color: var(--accent); }
+.fin-histoire li small { color: var(--texte-3); margin-left: 6px; }

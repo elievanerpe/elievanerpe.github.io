@@ -125,3 +125,29 @@ test("une vieille affaire déjà signalée ne cache pas les autres conseils", ()
 test('les introductions ne félicitent pas d\'avance', () => {
   for (const c of CHAPITRES.slice(1)) expect(c.intro).not.toMatch(/^(Bravo|Vous avez tenu)/);
 });
+
+test('chaque objectif chiffrable dit où on en est', () => {
+  const s = nouvelle();
+  s.historique.push({ benefice: -100, pdm: 0.032 });
+  const [benef, pdm] = objectifsDuChapitre(s);
+  expect(benef.progres).toBeUndefined();
+  expect(pdm.progres).toMatch(/3,2\s%/);
+  s.histoire.chapitre = 1;
+  const [equipe, financement] = objectifsDuChapitre(s);
+  expect(equipe.progres).toMatch(/^\d+\/6/);
+  expect(financement.progres).toMatch(/caisse/);
+  s.histoire.chapitre = 4;
+  s.historique.push({ benefice: 10, pdm: 0.1 }, { benefice: 20, pdm: 0.1 });
+  expect(objectifsDuChapitre(s)[0].progres).toMatch(/^2\/4/);
+  expect(objectifsDuChapitre(s)[1].progres).toMatch(/€/);
+});
+
+test('l\'histoire garde le résultat du dernier chapitre fermé', () => {
+  const s = nouvelle();
+  s.historique.push({ benefice: 5000, pdm: 0.08 });
+  avancerHistoire(s, []);
+  expect(s.histoire.dernier).toEqual({ chapitre: 0, reussi: true, texte: CHAPITRES[0].recompense.texte });
+  s.tour = s.histoire.debut + dureeChapitre(s);
+  avancerHistoire(s, []);
+  expect(s.histoire.dernier).toMatchObject({ chapitre: 1, reussi: false });
+});

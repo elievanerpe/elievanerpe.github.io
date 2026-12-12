@@ -2,6 +2,7 @@
 // dans le stockage local du navigateur. Rien n'est envoyé ailleurs.
 import { CONFIG } from './donnees/config.js';
 import { fmt } from './format.js';
+import { libelleDate } from './defi.js';
 
 const CLE = 'ma-boite-palmares';
 const VIDE = () => ({ parties: 0, meilleur_score: 0, succes: [] });
@@ -53,6 +54,10 @@ export function enregistrerFin(s) {
 export function texteDePartage(s, lien) {
   const secteur = CONFIG.SECTEURS[s.secteur]?.nom || '';
   const tenus = s.tour - 1;
+  if (s.defi) {
+    const quoi = gagne(s) ? `je finis avec ${fmt(s.fin.score || 0)} €` : `ma boîte a tenu ${tenus} trimestre${tenus > 1 ? 's' : ''}`;
+    return `Sur Ma Boîte, au défi du ${libelleDate(s.defi)} (${secteur}), ${quoi}. Même départ pour tout le monde aujourd'hui : tu fais mieux ? ${lien}`;
+  }
   const phrase = gagne(s)
     ? `J'ai monté ma boîte (${secteur}) sur Ma Boîte et je finis avec un score de ${fmt(s.fin.score || 0)} €.`
     : `Ma boîte (${secteur}) a tenu ${tenus} trimestre${tenus > 1 ? 's' : ''} sur Ma Boîte avant la faillite.`;

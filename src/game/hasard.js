@@ -2,6 +2,7 @@
 let graine = Date.now() >>> 0;
 
 export function setSeed(n) { graine = n >>> 0; }
+export function getSeed() { return graine; }
 
 export function random() {
   graine = (graine + 0x6D2B79F5) >>> 0;

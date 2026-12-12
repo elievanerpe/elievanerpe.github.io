@@ -13,6 +13,8 @@ import { ouvrirPays } from "./moteur/international.js";
 import { proposerRachat, prixRachatPropose } from "./moteur/rachats.js";
 import { CONFIG } from "./donnees/config.js";
 import { fmt } from "./format.js";
+import { lancerDefi } from "./defi.js";
+import { setSeed } from "./hasard.js";
 
 function apres(resultat) {
   if (resultat && resultat.raison) toast(resultat.raison);
@@ -29,8 +31,18 @@ const MB = {
     jeu.onglet = "dashboard";
     return apres();
   },
+  // Défi du jour : même secteur, même durée et même hasard pour tout le monde aujourd'hui.
+  defiDuJour() {
+    if (jeu.s && !jeu.s.fin && !confirm("Abandonner la partie en cours ?")) return;
+    const nom = document.getElementById("boite-name")?.value.trim() || "Ma Boîte";
+    jeu.s = lancerDefi(nom);
+    jeu.onglet = "dashboard";
+    return apres({ message: "Défi du jour lancé : même départ pour tout le monde." });
+  },
   nouvellePartie() {
     if (jeu.s && !jeu.s.fin && !confirm("Abandonner la partie en cours ?")) return;
+    // après un défi, la partie suivante retrouve un hasard à elle
+    if (jeu.s && jeu.s.defi) setSeed(Date.now());
     jeu.s = null;
     jeu.onglet = "dashboard";
     return apres();

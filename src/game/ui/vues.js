@@ -6,6 +6,7 @@ import { fmt, fmt1 } from "../format.js";
 import { jeu } from "./etat-ui.js";
 import { sauver } from "../sauvegarde.js";
 import { SUCCES, enregistrerFin, lirePalmares } from "../palmares.js";
+import { defiDuJour, libelleDate, lireDefi, enregistrerDefi } from "../defi.js";
 import { CHAPITRES, MENTORE } from "../donnees/histoire.js";
 import { initHistoire, chapitreCourant, objectifsDuChapitre, conseil, trimestresRestants } from "../moteur/histoire.js";
 import { saisonCourante, budget_pub_total, salaires_total, capacite_totale, bonus_equipe, equipe_total_fn } from "../moteur/marche.js";
@@ -59,12 +60,34 @@ export function render() {
   const annee = Math.ceil(jeu.s.tour / 4);
   hdrSub.textContent = jeu.s.fin
     ? (jeu.s.fin.gagne ? "Partie terminée" : "Game Over")
-    : `Année ${annee}${jeu.s.duree_id === "sandbox" ? "" : "/"+Math.ceil(jeu.s.duree_max/4)} · ${saison.ico} ${saison.libel}`;
+    : (jeu.s.defi ? "Défi du jour · " : "") + `Année ${annee}${jeu.s.duree_id === "sandbox" ? "" : "/"+Math.ceil(jeu.s.duree_max/4)} · ${saison.ico} ${saison.libel}`;
   hdrCash.textContent = `${fmt(jeu.s.tresorerie)} €`;
   hdrCash.className = "badge " + (jeu.s.tresorerie < 10000 ? "bad" : jeu.s.tresorerie < 30000 ? "warn" : "ok");
 
   if (jeu.s.fin) { renderFin(main); return; }
   renderJeu(main);
+}
+
+// Carte du défi du jour sur l'accueil : même départ pour tout le monde aujourd'hui.
+function renderCarteDefi() {
+  const d = defiDuJour();
+  const r = lireDefi();
+  const sec = CONFIG.SECTEURS[d.secteur];
+  const duree = CONFIG.DUREES.find(x => x.id === d.duree);
+  const diff = CONFIG.DIFFICULTES.find(x => x.id === d.difficulte);
+  const suivi = r.essais
+    ? `Votre meilleur score aujourd'hui : <b>${fmt(r.meilleur)} €</b> (${r.essais} essai${r.essais > 1 ? 's' : ''}).`
+    : "Pas encore tenté aujourd'hui.";
+  return `
+      <section class="defi-jour">
+        <div class="defi-texte">
+          <div class="defi-date">Défi du ${libelleDate(d.date)}</div>
+          <h2>Même départ pour tout le monde aujourd'hui</h2>
+          <p>${sec.nom} · ${duree.nom} de ${duree.trimestres / 4} ans · ${diff.nom}. Même hasard pour tous : seules vos décisions font la différence.</p>
+          <p class="defi-suivi">${suivi}</p>
+        </div>
+        <button class="btn" onclick="MB.defiDuJour()">Relever le défi</button>
+      </section>`;
 }
 
 export function renderAccueil(main) {
@@ -84,6 +107,8 @@ export function renderAccueil(main) {
           <input type="text" id="boite-name" value="Ma Boîte" placeholder="Nova, Lumen, Stride…" autocomplete="off">
         </div>
       </div>
+
+      ${renderCarteDefi()}
 
       <div class="step-block">
         <div class="step-num">1</div>
@@ -184,6 +209,7 @@ function renderHistoire() {
   const s = jeu.s;
   if (!s.histoire) initHistoire(s);
   const h = s.histoire;
+  if (s.defi) return ''; // le défi du jour se joue sans histoire, pour que tout le monde parte pareil
   if (!h.actif) return `<p class="reprendre-histoire"><button class="btn btn-sec btn-xs" onclick="MB.modeLibre()">Reprendre l'histoire</button></p>`;
   const c = chapitreCourant(s);
   if (!c) {
@@ -966,6 +992,17 @@ function renderFinHistoire(s) {
     </div>`;
 }
 
+function renderFinDefi(s) {
+  if (!s.defi) return '';
+  const note = enregistrerDefi(s);
+  sauver(s);
+  return `
+    <div class="fin-defi">
+      ${note.nouveauRecord && note.essais > 1 ? '<p class="record">Nouveau record du jour !</p>' : ''}
+      <p><b>Défi du ${libelleDate(s.defi)} :</b> votre meilleur score aujourd'hui est de <b>${fmt(note.meilleur)} €</b> (${note.essais} essai${note.essais > 1 ? 's' : ''}). Le défi change demain.</p>
+    </div>`;
+}
+
 function renderPalmares(s) {
   enregistrerFin(s);
   sauver(s);
@@ -1011,6 +1048,7 @@ export function renderFin(main) {
         ` : `
           <p style="color:var(--mut);font-size:16px">Vous avez tenu <b class="warn">${jeu.s.tour - 1}</b> trimestre${jeu.s.tour-1>1?'s':''}.</p>
         `}
+        ${renderFinDefi(jeu.s)}
         ${renderFinHistoire(jeu.s)}
         ${renderPalmares(jeu.s)}
         <div class="fin-actions">

@@ -1119,3 +1119,26 @@ details > *:last-child { margin-bottom: 8px; }
 .fin-histoire li.rate::before { border-color: var(--negatif); }
 .fin-histoire li.en-cours::before { border-color: var(--accent); }
 .fin-histoire li small { color: var(--texte-3); margin-left: 6px; }
+
+/* ---------- Défi du jour : carte de l'accueil et bilan de fin ---------- */
+.defi-jour {
+  margin-top: 24px;
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon-carte);
+}
+.defi-texte { flex: 1; min-width: 0; }
+.defi-date { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+.defi-jour h2 { margin: 4px 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+.defi-jour p { margin: 0; color: var(--texte-2); font-size: 15px; }
+.defi-jour .defi-suivi { margin-top: 6px; color: var(--texte-3); }
+.defi-jour .btn { flex-shrink: 0; padding: 12px 22px; }
+@media (max-width: 760px) {
+  .defi-jour { flex-direction: column; align-items: stretch; gap: 14px; }
+}
+.fin-defi { text-align: left; margin: 22px 0 6px; padding: 14px 16px; border: 1px solid var(--accent); border-radius: var(--rayon-carte); }
+.fin-defi p { margin: 0; }
+.fin-defi .record { margin: 0 0 8px; font-size: 18px; }

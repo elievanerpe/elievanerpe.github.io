@@ -23,6 +23,17 @@ test('le défi dépend seulement de la date du jour', () => {
   expect(defiDuJour(LENDEMAIN).graine).not.toBe(a.graine);
 });
 
+test("le module léger de l'accueil tire le même défi que le jeu, sans le moteur", async () => {
+  const leger = await import('../src/game/defi-jour.js');
+  const ids = Object.keys(CONFIG.SECTEURS);
+  for (const d of [JOUR, LENDEMAIN, new Date(2027, 0, 1)]) {
+    expect(leger.tirerDefi(d, ids)).toEqual(defiDuJour(d));
+  }
+  const { readFileSync } = await import('node:fs');
+  const source = readFileSync('src/game/defi-jour.js', 'utf8');
+  expect(source).not.toMatch(/^import /m);
+});
+
 test('la date du défi se lit en français', () => {
   expect(libelleDate('2026-12-12')).toBe('12 décembre');
   expect(libelleDate('2027-01-01')).toBe('1er janvier');

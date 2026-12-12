@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import { guidesTries } from '../lib/guides.js';
 import { personnage } from '../game/donnees/personnages.js';
+import { CONFIG } from '../game/donnees/config.js';
 
 const derniers = (await guidesTries()).slice(0, 3);
 const site = new URL('/', Astro.site).href.slice(0, -1);
@@ -16,30 +17,26 @@ const donnees = [
   },
 ];
 const visages = ['mollet', 'lazare', 'dumas', 'stahl', 'kessel', 'avocat_star'].map(personnage);
+// secteurs dans l'ordre du jeu : la carte calcule dans le navigateur le même défi que /jouer
+const secteurs = JSON.stringify(Object.entries(CONFIG.SECTEURS).map(([id, s]) => [id, s.nom]));
 ---
 <Site pub donnees={donnees} titre="Ma Boîte, le simulateur de startup gratuit" description="Montez votre boîte avec 50 000 € (mode Équilibré) : prix, pub, équipe, banquiers, investisseurs et procès. Gratuit, dans le navigateur, sans inscription.">
   <div class="conteneur">
     <section class="hero">
       <div>
-        <h1>50 000 € en poche. Jusqu'où irez-vous ?</h1>
+        <h1>50 000 € en poche. Jusqu'où irez-vous&nbsp;?</h1>
         <p class="chapeau">Fixez vos prix, recrutez, négociez avec les banquiers et les investisseurs, et défendez-vous au tribunal. Trois niveaux de difficulté, de 37 500 à 70 000 € de départ. Gratuit, dans le navigateur, sans inscription.</p>
         <p class="actions">
           <a class="bouton bouton-grand" href="/jouer">Lancer une partie</a>
           <a class="bouton-sec" href="/guides">Lire les guides</a>
         </p>
       </div>
-      <figure class="apercu" aria-label="Aperçu d'une partie">
-        <div class="carte">
-          <div class="etiquette">Trésorerie · trimestre 6</div>
-          <div class="gros">74 320 €</div>
-          <div><span class="pos">+8 410 €</span> ce trimestre · part de marché 12,4 %</div>
-          <div class="barres" aria-hidden="true">
-            <span style="height:30%"></span><span style="height:22%"></span><span style="height:40%"></span>
-            <span style="height:55%"></span><span style="height:68%"></span><span class="actuel" style="height:90%"></span>
-          </div>
-        </div>
-        <figcaption class="discret">Aperçu d'une partie</figcaption>
-      </figure>
+      <aside class="carte defi-accueil" data-secteurs={secteurs} aria-label="Défi du jour">
+        <div class="etiquette" data-defi="date">Défi du jour</div>
+        <div class="gros" data-defi="secteur">Un secteur par jour</div>
+        <p>Sprint de 3 ans, mode Équilibré. Même départ et même hasard pour tout le monde aujourd'hui : seules vos décisions font la différence.</p>
+        <a class="bouton-sec" href="/jouer">Relever le défi</a>
+      </aside>
     </section>
 
     <section>
@@ -49,6 +46,7 @@ const visages = ['mollet', 'lazare', 'dumas', 'stahl', 'kessel', 'avocat_star'].
         <li><b>Décidez chaque trimestre.</b> Prix, publicité, embauches, qualité. Les concurrents réagissent à vos choix.</li>
         <li><b>Financez votre croissance.</b> Négociez avec six banquiers et six investisseurs, dont deux à éviter.</li>
         <li><b>Gérez les coups durs.</b> Procès, scandales, copieurs : vous choisissez votre avocat et votre stratégie.</li>
+        <li><b>Suivez l'histoire, ou relevez le défi du jour.</b> Une mentore vous guide sur 5 chapitres avec des objectifs. Le défi du jour donne la même partie à tout le monde : comparez vos scores entre amis.</li>
       </ol>
     </section>
 
@@ -73,17 +71,26 @@ const visages = ['mollet', 'lazare', 'dumas', 'stahl', 'kessel', 'avocat_star'].
   </div>
 </Site>
 
+<script>
+  // Remplit la carte avec le défi d'aujourd'hui (date de l'appareil), sans charger le jeu.
+  import { tirerDefi, libelleDate } from '../game/defi-jour.js';
+  const carte = document.querySelector('.defi-accueil');
+  if (carte) {
+    const secteurs = JSON.parse(carte.dataset.secteurs);
+    const d = tirerDefi(new Date(), secteurs.map(([id]) => id));
+    const nom = Object.fromEntries(secteurs)[d.secteur];
+    carte.querySelector('[data-defi="date"]').textContent = `Défi du ${libelleDate(d.date)}`;
+    carte.querySelector('[data-defi="secteur"]').textContent = nom;
+  }
+</script>
+
 <style>
   .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 24px; }
   .hero h1 { font-size: 48px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
-  .apercu { margin: 0; }
-  .apercu figcaption { margin-top: 8px; }
-  .gros { font-size: 48px; font-weight: 800; color: var(--accent); line-height: 1.1; margin: 4px 0; }
-  .pos { color: var(--positif); }
-  .barres { display: flex; align-items: flex-end; gap: 6px; height: 80px; margin-top: 16px; }
-  .barres span { flex: 1; background: var(--bordure); border-radius: 3px; }
-  .barres .actuel { background: var(--accent); }
+  .defi-accueil { border-left: 4px solid var(--accent); }
+  .defi-accueil p { color: var(--texte-2); margin: 10px 0 16px; }
+  .gros { font-size: 36px; font-weight: 800; color: var(--accent); line-height: 1.15; margin: 6px 0 0; }
   .etapes { padding-left: 1.3em; max-width: 68ch; }
   .etapes li { margin: 10px 0; }
   .derniers-guides { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -102,6 +109,6 @@ const visages = ['mollet', 'lazare', 'dumas', 'stahl', 'kessel', 'avocat_star'].
   }
   @media (max-width: 640px) {
     .hero h1 { font-size: 36px; }
-    .gros { font-size: 40px; }
+    .gros { font-size: 30px; }
   }
 </style>

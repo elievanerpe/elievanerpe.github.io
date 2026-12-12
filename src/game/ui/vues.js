@@ -95,7 +95,6 @@ export function renderAccueil(main) {
   main.innerHTML = `
     <div class="accueil-wrap">
       <div class="accueil-hero">
-        <div class="accueil-sparkle"></div>
         <div class="accueil-eyebrow">SIMULATEUR DE STARTUP</div>
         <h1 class="accueil-title">De zéro à l'empire</h1>
         <p class="accueil-lead">

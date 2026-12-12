@@ -2,7 +2,7 @@
 // dans le stockage local du navigateur. Rien n'est envoyé ailleurs.
 import { CONFIG } from './donnees/config.js';
 import { fmt } from './format.js';
-import { libelleDate } from './defi.js';
+import { libelleDate } from './defi-jour.js';
 
 const CLE = 'ma-boite-palmares';
 const VIDE = () => ({ parties: 0, meilleur_score: 0, succes: [] });

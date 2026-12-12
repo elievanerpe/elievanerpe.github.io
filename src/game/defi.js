@@ -3,32 +3,14 @@
 import { CONFIG } from './donnees/config.js';
 import { setSeed } from './hasard.js';
 import { initPartie } from './moteur/partie.js';
+import { cleDuJour, tirerDefi, libelleDate } from './defi-jour.js';
+
+export { libelleDate };
 
 const CLE = 'ma-boite-defi';
-const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
-  'septembre', 'octobre', 'novembre', 'décembre'];
-
-const deux = n => String(n).padStart(2, '0');
-const cleDuJour = (date = new Date()) =>
-  `${date.getFullYear()}-${deux(date.getMonth() + 1)}-${deux(date.getDate())}`;
-
-// FNV-1a : transforme la date en un nombre stable.
-function hacher(texte) {
-  let h = 0x811c9dc5;
-  for (const c of texte) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
-  return h;
-}
 
 export function defiDuJour(date = new Date()) {
-  const jour = cleDuJour(date);
-  const graine = hacher('ma-boite-' + jour);
-  const secteurs = Object.keys(CONFIG.SECTEURS);
-  return { date: jour, graine, secteur: secteurs[graine % secteurs.length], duree: 'sprint', difficulte: 'normal' };
-}
-
-export function libelleDate(jour) {
-  const [, m, j] = jour.split('-').map(Number);
-  return `${j === 1 ? '1er' : j} ${MOIS[m - 1]}`;
+  return tirerDefi(date, Object.keys(CONFIG.SECTEURS));
 }
 
 export function lancerDefi(nom, date = new Date()) {

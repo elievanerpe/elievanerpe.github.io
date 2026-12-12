@@ -9,6 +9,7 @@ beforeAll(async () => {
   await import('../src/game/main.js');
   setSeed(3);
   window.MB.demarrer('ecommerce', 'Nova', 'standard', 'normal');
+  window.MB.fermerAide(); // les 4 gestes du début sont testés dans aide-premier-tour.test.js
 });
 
 const bandeau = () => document.querySelector('#main .histoire');

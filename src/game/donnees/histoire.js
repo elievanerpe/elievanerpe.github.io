@@ -9,6 +9,8 @@ export const MENTORE = {
   nom: 'Hélène Marchal',
   role: 'Votre mentore, ancienne fondatrice',
   initiales: 'HM',
+  // dite au tout premier trimestre, à côté des 4 gestes, à la place de l'intro du chapitre 1
+  bienvenue: "Bienvenue ! Je vous accompagne pendant les 5 chapitres. On commence par les 4 gestes de chaque trimestre, juste en dessous.",
 };
 
 const derniers = (s, n) => s.historique.slice(-n);

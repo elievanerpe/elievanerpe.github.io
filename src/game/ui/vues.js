@@ -233,7 +233,7 @@ function renderHistoire() {
       <button class="btn btn-sec btn-xs histoire-replier" onclick="MB.replierHistoire()" aria-expanded="false">Afficher</button>
     </section>`;
   }
-  const texte = debut ? c.intro : conseil(s);
+  const texte = aideDebutVisible(s) ? MENTORE.bienvenue : debut ? c.intro : conseil(s);
   // au premier trimestre d'un chapitre, on rappelle comment s'est fini le précédent
   const d = debut && h.dernier && h.dernier.chapitre === h.chapitre - 1 ? h.dernier : null;
   const annonce = !d ? ''
@@ -258,21 +258,34 @@ function renderHistoire() {
         <button class="btn btn-sec btn-xs" onclick="MB.modeLibre()" title="Jouer sans objectifs ni mentore">Mode libre</button>
         <button class="btn btn-sec btn-xs histoire-replier" onclick="MB.replierHistoire()" aria-expanded="true">Réduire</button>
       </div>
+      ${aideDebutVisible(s) ? `
+      <div class="histoire-etapes">
+        <p class="mentore-etapes-titre">Votre premier trimestre, en 4 gestes</p>
+        <ol class="mentore-etapes">${ETAPES_DEBUT}</ol>
+        <button class="btn btn-xs" onclick="MB.fermerAide()">J'ai compris</button>
+      </div>` : ''}
     </section>`;
 }
 
-// Encadré du premier trimestre : les 4 gestes d'un tour, fermé pour de bon par « J'ai compris ».
-function renderAideDebut() {
-  if (jeu.s.tour !== 1 || jeu.s.aide_vue) return '';
-  return `
-    <section class="aide-debut" aria-label="Comment jouer">
-      <p class="aide-titre">Votre premier trimestre</p>
-      <ol>
+// Les 4 gestes d'un tour, montrés au premier trimestre jusqu'à « J'ai compris ».
+const ETAPES_DEBUT = `
         <li><b>Fixez votre prix.</b> Plus cher, vous gagnez plus par vente mais vous vendez moins.</li>
         <li><b>Réglez la pub.</b> Elle attire des clients, mais chaque euro rapporte un peu moins que le précédent.</li>
         <li><b>Ajustez l'équipe.</b> Assez de monde pour servir vos clients, pas trop pour garder de la trésorerie.</li>
-        <li><b>Cliquez sur Valider le trimestre.</b> La prévision vous montre le résultat attendu avant de valider.</li>
-      </ol>
+        <li><b>Cliquez sur Valider le trimestre.</b> La prévision vous montre le résultat attendu avant de valider.</li>`;
+
+const aideDebutVisible = s => s.tour === 1 && !s.aide_vue;
+
+// Avec l'histoire, c'est la mentore qui donne les gestes dans son bandeau ; sans histoire
+// (mode libre, défi du jour), ils restent dans cet encadré à part.
+function renderAideDebut() {
+  const s = jeu.s;
+  if (!aideDebutVisible(s)) return '';
+  if (!s.defi && s.histoire && s.histoire.actif && chapitreCourant(s)) return '';
+  return `
+    <section class="aide-debut" aria-label="Comment jouer">
+      <p class="aide-titre">Votre premier trimestre</p>
+      <ol>${ETAPES_DEBUT}</ol>
       <button class="btn btn-sec btn-xs" onclick="MB.fermerAide()">J'ai compris</button>
     </section>`;
 }

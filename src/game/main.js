@@ -68,6 +68,14 @@ const MB = {
     toast(h.actif ? "L'histoire reprend." : "Mode libre : l'histoire est en pause.");
     sauver(jeu.s); render();
   },
+  // Replie ou rouvre le bandeau de l'histoire (pratique sur téléphone). Le trimestre est noté
+  // pour qu'un bandeau replié se rouvre seul au début du chapitre suivant.
+  replierHistoire() {
+    const h = jeu.s.histoire;
+    h.replie = !h.replie;
+    h.replie_tour = jeu.s.tour;
+    sauver(jeu.s); render();
+  },
   fermerAide() { jeu.s.aide_vue = true; sauver(jeu.s); render(); },
   terminerPartie() {
     const s = jeu.s;

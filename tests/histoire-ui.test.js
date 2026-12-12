@@ -69,6 +69,41 @@ test('la progression chiffrée s\'affiche à côté des objectifs non atteints',
   expect(bandeau().querySelector('.objectifs li .progres').textContent).toMatch(/\/6/);
 });
 
+test('le bandeau se replie en une ligne, puis se rouvre', () => {
+  const s = window.MB.etat();
+  s.histoire = { actif: true, chapitre: 1, debut: s.tour - 1, reussis: [0], adversaire: null };
+  window.MB.reprendre();
+  const bouton = bandeau().querySelector('.histoire-replier');
+  expect(bouton.getAttribute('aria-expanded')).toBe('true');
+  window.MB.replierHistoire();
+  const b = bandeau();
+  expect(b.classList.contains('replie')).toBe(true);
+  expect(b.textContent).toContain('Chapitre 2/5');
+  expect(b.textContent).toContain(CHAPITRES[1].titre);
+  expect(b.textContent).toMatch(/0\/2 objectifs/);
+  expect(b.querySelector('.mentore-texte')).toBeNull();
+  expect(b.querySelector('.objectifs')).toBeNull();
+  expect(b.querySelector('.histoire-replier').getAttribute('aria-expanded')).toBe('false');
+  expect(JSON.parse(localStorage.getItem('ma-boite-v3')).histoire.replie).toBe(true);
+  window.MB.replierHistoire();
+  expect(bandeau().classList.contains('replie')).toBe(false);
+  expect(bandeau().querySelector('.mentore-texte')).not.toBeNull();
+});
+
+test('au premier trimestre d\'un chapitre, le bandeau replié se rouvre tout seul', () => {
+  const s = window.MB.etat();
+  s.histoire = { actif: true, chapitre: 1, debut: s.tour, reussis: [0], adversaire: null, replie: true,
+    dernier: { chapitre: 0, reussi: true, texte: CHAPITRES[0].recompense.texte } };
+  window.MB.reprendre();
+  expect(bandeau().classList.contains('replie')).toBe(false);
+  expect(bandeau().querySelector('.histoire-bravo')).not.toBeNull();
+  // mais si le joueur le replie lui-même ce trimestre-là, il reste replié
+  s.histoire.replie = false;
+  window.MB.replierHistoire();
+  expect(bandeau().classList.contains('replie')).toBe(true);
+  s.histoire.replie = false;
+});
+
 test('l\'écran de fin résume l\'histoire chapitre par chapitre', () => {
   const s = window.MB.etat();
   s.histoire = { actif: true, chapitre: 3, debut: s.tour, reussis: [0, 2], adversaire: null };

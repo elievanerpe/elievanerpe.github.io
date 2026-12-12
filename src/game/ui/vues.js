@@ -220,8 +220,19 @@ function renderHistoire() {
       </div></div><button class="btn btn-sec btn-xs" onclick="MB.modeLibre()">Mode libre</button></section>`;
   }
   const reste = trimestresRestants(s);
-  const objectifs = objectifsDuChapitre(s).map(o => `<li class="${o.fait ? 'fait' : ''}">${o.texte}${o.progres ? ` <span class="progres">${o.progres}</span>` : ''}</li>`).join('');
+  const liste = objectifsDuChapitre(s);
+  const objectifs = liste.map(o => `<li class="${o.fait ? 'fait' : ''}">${o.texte}${o.progres ? ` <span class="progres">${o.progres}</span>` : ''}</li>`).join('');
   const debut = s.tour === h.debut;
+  const restants = `${reste} trimestre${reste > 1 ? 's' : ''} restant${reste > 1 ? 's' : ''}`;
+  // replié, le bandeau tient sur une ligne ; il se rouvre seul au premier trimestre d'un chapitre
+  if (h.replie && (!debut || h.replie_tour === s.tour)) {
+    const faits = liste.filter(o => o.fait).length;
+    return `
+    <section class="histoire replie" aria-label="Histoire">
+      <p class="histoire-resume"><b>Chapitre ${h.chapitre + 1}/${CHAPITRES.length} · ${c.titre}</b> <span>${faits}/${liste.length} objectifs · ${restants}</span></p>
+      <button class="btn btn-sec btn-xs histoire-replier" onclick="MB.replierHistoire()" aria-expanded="false">Afficher</button>
+    </section>`;
+  }
   const texte = debut ? c.intro : conseil(s);
   // au premier trimestre d'un chapitre, on rappelle comment s'est fini le précédent
   const d = debut && h.dernier && h.dernier.chapitre === h.chapitre - 1 ? h.dernier : null;
@@ -232,7 +243,7 @@ function renderHistoire() {
     <section class="histoire" aria-label="Histoire">
       ${annonce}
       <div class="histoire-chapitre">
-        <p class="histoire-num">Chapitre ${h.chapitre + 1}/${CHAPITRES.length} · ${reste} trimestre${reste > 1 ? 's' : ''} restant${reste > 1 ? 's' : ''}</p>
+        <p class="histoire-num">Chapitre ${h.chapitre + 1}/${CHAPITRES.length} · ${restants}</p>
         <p class="histoire-titre">${c.titre}</p>
         <ul class="objectifs">${objectifs}</ul>
       </div>
@@ -243,7 +254,10 @@ function renderHistoire() {
           <p class="mentore-texte">${texte}</p>
         </div>
       </div>
-      <button class="btn btn-sec btn-xs" onclick="MB.modeLibre()" title="Jouer sans objectifs ni mentore">Mode libre</button>
+      <div class="histoire-actions">
+        <button class="btn btn-sec btn-xs" onclick="MB.modeLibre()" title="Jouer sans objectifs ni mentore">Mode libre</button>
+        <button class="btn btn-sec btn-xs histoire-replier" onclick="MB.replierHistoire()" aria-expanded="true">Réduire</button>
+      </div>
     </section>`;
 }
 

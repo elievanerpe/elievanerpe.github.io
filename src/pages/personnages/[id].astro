@@ -45,11 +45,11 @@ const autres = PERSONNAGES.filter(x => x.sorte === p.sorte && x.id !== p.id);
 <style>
   .etiquette a { color: var(--texte-3); }
   .fiche { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: start; margin: 12px 0 8px; }
-  .fiche img { width: 240px; height: 240px; border-radius: var(--rayon-carte); border: 2px solid var(--bordure); }
+  .fiche img { width: 240px; height: 240px; border: 1px solid var(--filet-fort); }
   .role { color: var(--texte-2); font-size: 19px; margin: 0 0 12px; }
   .description { font-size: 20px; margin: 0 0 16px; }
-  .avertissement { background: #5a2620; color: #ffd6cf; border-radius: var(--rayon-ctrl); padding: 12px 16px; margin: 0; }
-  .avertissement b { color: #ffb4a8; }
+  .avertissement { background: rgba(179,38,30,.07); color: var(--texte); border-left: 3px solid var(--negatif); padding: 12px 16px; margin: 0; }
+  .avertissement b { color: var(--negatif); }
   .autres { padding-left: 1.2em; }
   .autres li { margin: 6px 0; }
   @media (max-width: 640px) {

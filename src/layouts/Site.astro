@@ -26,7 +26,7 @@ const imageAbs = new URL(image, Astro.site).href;
   <link rel="canonical" href={canonique}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/polices/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/polices/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:site_name" content="Ma Boîte">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content={type}>
@@ -37,7 +37,7 @@ const imageAbs = new URL(image, Astro.site).href;
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#16202b">
+  <meta name="theme-color" content="#f3eee3">
   {donnees.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': donnees })} />}
   {pub && PUB_ACTIVE && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT_PUB}`} crossorigin="anonymous" is:inline></script>}
 </head>

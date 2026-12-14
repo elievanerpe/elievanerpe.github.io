@@ -21,25 +21,24 @@ export const CONFIG = {
   ],
 
   DIFFICULTES: [
-    { id: "facile",    nom: "Détente",    ico: "🌱", sub: "Plus de marge",       desc: "Capital +40%, marché porteur, concurrence douce, prêts avantageux.",
+    { id: "facile",    nom: "Détente", sub: "Plus de marge",       desc: "Capital +40%, marché porteur, concurrence douce, prêts avantageux.",
       capital_mul: 1.4, demande_mul: 1.18, competitor_mul: 0.75, taux_bonus: -0.004 },
-    { id: "normal",    nom: "Équilibré",  ico: "⚖️", sub: "La vraie expérience", desc: "Paramètres standards, calibrés pour un défi juste.",
+    { id: "normal",    nom: "Équilibré", sub: "La vraie expérience", desc: "Paramètres standards, calibrés pour un défi juste.",
       capital_mul: 1.0, demande_mul: 1.00, competitor_mul: 1.00, taux_bonus:  0.000 },
-    { id: "difficile", nom: "Dur à cuire",ico: "🔥", sub: "Marché impitoyable",  desc: "Capital -25%, demande en retrait, rivaux acharnés, prêts chers.",
+    { id: "difficile", nom: "Dur à cuire", sub: "Marché impitoyable",  desc: "Capital -25%, demande en retrait, rivaux acharnés, prêts chers.",
       capital_mul: 0.75, demande_mul: 0.85, competitor_mul: 1.28, taux_bonus: 0.005 }
   ],
 
   SAISONS: [
-    { nom: "T1", libel: "Hiver", ico: "❄️", coef_demande: 0.85 },
-    { nom: "T2", libel: "Printemps", ico: "🌸", coef_demande: 1.00 },
-    { nom: "T3", libel: "Été", ico: "☀️", coef_demande: 1.05 },
-    { nom: "T4", libel: "Fêtes", ico: "🎄", coef_demande: 1.35 }
+    { nom: "T1", libel: "Hiver", coef_demande: 0.85 },
+    { nom: "T2", libel: "Printemps", coef_demande: 1.00 },
+    { nom: "T3", libel: "Été", coef_demande: 1.05 },
+    { nom: "T4", libel: "Fêtes", coef_demande: 1.35 }
   ],
 
   SECTEURS: {
     appli: {
       nom: "Application / SaaS",
-      ico: "📱",
       desc: "Marge forte, qualité clé, peu sensible au prix.",
       prix_ref: 20, prix_min: 5, prix_max: 100,
       cout_unitaire: 2, elasticite: 0.6,
@@ -54,7 +53,6 @@ export const CONFIG = {
     },
     ecommerce: {
       nom: "E-commerce",
-      ico: "🛒",
       desc: "Équilibré, logistique coûteuse, Q4 explose.",
       prix_ref: 50, prix_min: 15, prix_max: 300,
       cout_unitaire: 22, elasticite: 1.2,
@@ -69,7 +67,6 @@ export const CONFIG = {
     },
     food: {
       nom: "Food / Restauration",
-      ico: "🍔",
       desc: "Volumes élevés, marges fines, été fort.",
       prix_ref: 15, prix_min: 6, prix_max: 50,
       cout_unitaire: 6, elasticite: 1.5,
@@ -84,7 +81,6 @@ export const CONFIG = {
     },
     mode: {
       nom: "Mode / Fast-fashion",
-      ico: "👗",
       desc: "Cycles courts, tendance capricieuse, fêtes clés.",
       prix_ref: 40, prix_min: 12, prix_max: 200,
       cout_unitaire: 17, elasticite: 1.3,
@@ -101,22 +97,22 @@ export const CONFIG = {
 
   CANAUX_PUB: {
     social: {
-      nom: "Réseaux sociaux", ico: "📲",
+      nom: "Réseaux sociaux",
       efficacite: 1.0, variance: 0.12, notoriete_ratio: 0.35,
       affinite: { appli: 1.1, ecommerce: 1.0, food: 1.1, mode: 1.3 }
     },
     seo: {
-      nom: "SEO / Contenu", ico: "🔍",
+      nom: "SEO / Contenu",
       efficacite: 0.7, variance: 0.03, notoriete_ratio: 0.55, cumule: true,
       affinite: { appli: 1.3, ecommerce: 1.2, food: 0.8, mode: 0.9 }
     },
     influenceur: {
-      nom: "Influenceurs", ico: "⭐",
+      nom: "Influenceurs",
       efficacite: 1.2, variance: 0.35, notoriete_ratio: 0.45,
       affinite: { appli: 1.0, ecommerce: 1.0, food: 1.1, mode: 1.4 }
     },
     presse: {
-      nom: "Presse / RP", ico: "📰",
+      nom: "Presse / RP",
       efficacite: 0.85, variance: 0.18, notoriete_ratio: 0.65,
       affinite: { appli: 1.1, ecommerce: 0.9, food: 1.0, mode: 1.1 }
     }
@@ -124,22 +120,22 @@ export const CONFIG = {
 
   PROFILS: {
     tech: {
-      nom: "Tech", ico: "💻", salaire: 6000,
+      nom: "Tech", salaire: 6000,
       capacite: 400,
       bonus_qualite: 2.2, bonus_vente: 0, bonus_pub: 0, bonus_cout: 0
     },
     commercial: {
-      nom: "Commercial", ico: "🤝", salaire: 4500,
+      nom: "Commercial", salaire: 4500,
       capacite: 650,
       bonus_qualite: 0, bonus_vente: 0.08, bonus_pub: 0, bonus_cout: 0
     },
     marketing: {
-      nom: "Marketing", ico: "📢", salaire: 5000,
+      nom: "Marketing", salaire: 5000,
       capacite: 400,
       bonus_qualite: 0, bonus_vente: 0, bonus_pub: 0.15, bonus_cout: 0
     },
     operations: {
-      nom: "Opérations", ico: "⚙️", salaire: 3500,
+      nom: "Opérations", salaire: 3500,
       capacite: 800,
       bonus_qualite: 0, bonus_vente: 0, bonus_pub: 0, bonus_cout: -0.025
     }
@@ -173,18 +169,18 @@ export const CONFIG = {
   },
 
   COLLABS: [
-    { id:"micro_influ", nom:"Micro-influenceur niche", ico:"⭐", cout:2500, gain_min:1500, gain_max:7500, mesure:"notoriete" },
-    { id:"macro_influ", nom:"Macro-influenceur", ico:"🌟", cout:10000, gain_min:-2000, gain_max:28000, mesure:"notoriete" },
-    { id:"co_brand", nom:"Co-branding", ico:"🤝", cout:7000, gain_min:2000, gain_max:16000, mesure:"notoriete" },
-    { id:"event_local", nom:"Event local", ico:"🎪", cout:4000, gain_min:2000, gain_max:8000, mesure:"notoriete" },
-    { id:"placement_prod", nom:"Placement produit série", ico:"🎬", cout:15000, gain_min:-3000, gain_max:36000, mesure:"notoriete" },
-    { id:"ambassadeur", nom:"Programme ambassadeur", ico:"🎗️", cout:12000, gain_min:4000, gain_max:22000, mesure:"notoriete", duree:3 },
-    { id:"distrib_niche", nom:"Distributeur spécialisé", ico:"🏬", cout:8000, demande_min:1.05, demande_max:1.18, mesure:"demande", duree:3 },
-    { id:"podcast", nom:"Podcast sponso", ico:"🎙️", cout:3500, gain_min:1000, gain_max:9000, mesure:"notoriete" },
-    { id:"guest_post", nom:"Guest post / tribune", ico:"📝", cout:1500, gain_min:500, gain_max:4000, mesure:"notoriete" },
-    { id:"street_mkt", nom:"Street marketing", ico:"🎨", cout:5000, gain_min:500, gain_max:12000, mesure:"notoriete" },
-    { id:"partenaire_tech", nom:"Partenariat technique", ico:"🔗", cout:6000, qualite_bonus:5, mesure:"qualite" },
-    { id:"roadshow", nom:"Mini-roadshow", ico:"🚐", cout:8500, gain_min:3000, gain_max:14000, mesure:"notoriete" }
+    { id:"micro_influ", nom:"Micro-influenceur niche", cout:2500, gain_min:1500, gain_max:7500, mesure:"notoriete" },
+    { id:"macro_influ", nom:"Macro-influenceur", cout:10000, gain_min:-2000, gain_max:28000, mesure:"notoriete" },
+    { id:"co_brand", nom:"Co-branding", cout:7000, gain_min:2000, gain_max:16000, mesure:"notoriete" },
+    { id:"event_local", nom:"Event local", cout:4000, gain_min:2000, gain_max:8000, mesure:"notoriete" },
+    { id:"placement_prod", nom:"Placement produit série", cout:15000, gain_min:-3000, gain_max:36000, mesure:"notoriete" },
+    { id:"ambassadeur", nom:"Programme ambassadeur", cout:12000, gain_min:4000, gain_max:22000, mesure:"notoriete", duree:3 },
+    { id:"distrib_niche", nom:"Distributeur spécialisé", cout:8000, demande_min:1.05, demande_max:1.18, mesure:"demande", duree:3 },
+    { id:"podcast", nom:"Podcast sponso", cout:3500, gain_min:1000, gain_max:9000, mesure:"notoriete" },
+    { id:"guest_post", nom:"Guest post / tribune", cout:1500, gain_min:500, gain_max:4000, mesure:"notoriete" },
+    { id:"street_mkt", nom:"Street marketing", cout:5000, gain_min:500, gain_max:12000, mesure:"notoriete" },
+    { id:"partenaire_tech", nom:"Partenariat technique", cout:6000, qualite_bonus:5, mesure:"qualite" },
+    { id:"roadshow", nom:"Mini-roadshow", cout:8500, gain_min:3000, gain_max:14000, mesure:"notoriete" }
   ],
 
   PROBA_COLLAB: 0.65,              // chance d'avoir des offres de collab chaque tour
@@ -208,7 +204,7 @@ export const CONFIG = {
 
   PAYS: {
     europe: {
-      nom: "Europe élargie", ico: "🇪🇺",
+      nom: "Europe élargie",
       cout_ouverture: 70000,
       cout_trim: 5000,
       demande_mul: 0.6,
@@ -216,16 +212,16 @@ export const CONFIG = {
       affinite_secteur: { appli: 1.1, ecommerce: 1.0, food: 0.95, mode: 1.15 },
       risque: 0.10,
       evenements_locaux: [
-        { titre: "Nouvelle régulation UE", ico:"⚖️",
+        { titre: "Nouvelle régulation UE",
           effet: s => { s.mod.cout *= 1.10; return "Coût +10% (UE)"; } },
-        { titre: "Grève logistique EU", ico:"🚚",
+        { titre: "Grève logistique EU",
           effet: s => { s.mod.capacite *= 0.90; return "Capacité -10%"; } },
-        { titre: "Succès en Allemagne/UK", ico:"🎯",
+        { titre: "Succès en Allemagne/UK",
           effet: s => { s.mod.notoriete_bonus = 6000; return "+6 000 notoriété"; } }
       ]
     },
     usa: {
-      nom: "États-Unis", ico: "🇺🇸",
+      nom: "États-Unis",
       cout_ouverture: 160000,
       cout_trim: 10000,
       demande_mul: 0.95,
@@ -233,18 +229,18 @@ export const CONFIG = {
       affinite_secteur: { appli: 1.30, ecommerce: 1.20, food: 0.90, mode: 1.20 },
       risque: 0.18,
       evenements_locaux: [
-        { titre: "Procès class-action US", ico:"⚔️",
+        { titre: "Procès class-action US",
           effet: s => { (s.proces_a_ouvrir ||= []).push("class_action_us"); return "des consommateurs américains vous attaquent ensemble. Choisissez un avocat dans l'onglet Tribunal."; } },
-        { titre: "Hype aux US", ico:"🚀",
+        { titre: "Hype aux US",
           effet: s => { s.mod.demande *= 1.20; return "Demande US +20%"; } },
-        { titre: "Tweet viral d'un VIP", ico:"🐦",
+        { titre: "Tweet viral d'un VIP",
           effet: s => { s.mod.notoriete_bonus = 15000; return "+15 000 notoriété"; } },
-        { titre: "Régulation FTC renforcée", ico:"🏛️",
+        { titre: "Régulation FTC renforcée",
           effet: s => { s.mod.cout *= 1.15; return "Coût +15%"; } }
       ]
     },
     asie: {
-      nom: "Asie-Pacifique", ico: "🌏",
+      nom: "Asie-Pacifique",
       cout_ouverture: 230000,
       cout_trim: 13000,
       demande_mul: 1.35,
@@ -252,13 +248,13 @@ export const CONFIG = {
       affinite_secteur: { appli: 0.85, ecommerce: 1.15, food: 1.25, mode: 1.35 },
       risque: 0.20,
       evenements_locaux: [
-        { titre: "Produit mal perçu culturellement", ico:"😶",
+        { titre: "Produit mal perçu culturellement",
           effet: s => { s.notoriete = Math.max(0, s.notoriete - 10000); return "-10 000 notoriété"; } },
-        { titre: "Hit viral en Asie", ico:"⭐",
+        { titre: "Hit viral en Asie",
           effet: s => { s.mod.notoriete_bonus = 22000; return "+22 000 notoriété"; } },
-        { titre: "Contrefaçon massive", ico:"🪞",
+        { titre: "Contrefaçon massive",
           effet: s => { s.mod.demande *= 0.82; return "Ventes -18%"; } },
-        { titre: "Partenariat local décroché", ico:"🤝",
+        { titre: "Partenariat local décroché",
           effet: s => { s.mod.demande *= 1.18; return "Demande +18%"; } }
       ]
     }
@@ -266,25 +262,25 @@ export const CONFIG = {
 
   CONCURRENTS: {
     discount: {
-      nom: "DiscountPro", type: "casseur", ico: "🏷️",
+      nom: "DiscountPro", type: "casseur",
       personnalite: "Agressif sur les prix, qualité limitée.",
       prix_facteur_init: 0.75, qualite_init: 22,
       pub_init: 1800, notoriete_init: 1500, cash: 80000
     },
     premium: {
-      nom: "LuxeBrand", type: "premium", ico: "💎",
+      nom: "LuxeBrand", type: "premium",
       personnalite: "Vise le haut de gamme, inertie forte.",
       prix_facteur_init: 1.55, qualite_init: 60,
       pub_init: 3500, notoriete_init: 2200, cash: 90000
     },
     copieur: {
-      nom: "MimicCo", type: "copieur", ico: "🪞",
+      nom: "MimicCo", type: "copieur",
       personnalite: "Vous imite avec un trimestre de retard.",
       prix_facteur_init: 1.0, qualite_init: 32,
       pub_init: 2500, notoriete_init: 1500, cash: 70000
     },
     geant: {
-      nom: "TitanCorp", type: "geant", ico: "🏛️",
+      nom: "TitanCorp", type: "geant",
       personnalite: "Géant installé, moyens massifs mais lent.",
       prix_facteur_init: 1.1, qualite_init: 45,
       pub_init: 4500, notoriete_init: 3500, cash: 200000
@@ -306,31 +302,31 @@ export const CONFIG = {
   ],
 
   EVENEMENTS: [
-    { id:"ia_boom", titre:"Boom de l'IA", ico:"🤖",
+    { id:"ia_boom", titre:"Boom de l'IA",
       texte:"Tech en effervescence, les apps innovantes attirent.",
       effet: s => { if (s.secteur === "appli") { s.mod.demande *= 1.4; return "Demande +40% (appli)"; } return "Peu d'effet."; } },
-    { id:"ia_boom2", titre:"Nouveau framework IA à la mode", ico:"🧠",
+    { id:"ia_boom2", titre:"Nouveau framework IA à la mode",
       texte:"Tout le monde veut l'IA dans son produit.",
       effet: s => { if (s.secteur === "appli") { s.mod.notoriete_bonus = 6000; return "+6 000 de notoriété (appli)"; } s.mod.cout *= 1.05; return "Fournisseurs en profitent (+5% coûts)."; } },
-    { id:"droits_douane", titre:"Nouveaux droits de douane", ico:"🚢",
+    { id:"droits_douane", titre:"Nouveaux droits de douane",
       texte:"Hausse des droits de douane sur les imports.",
       effet: s => { s.mod.cout *= 1.15; return "Coût produit +15%"; } },
-    { id:"recession", titre:"Récession annoncée", ico:"📉",
+    { id:"recession", titre:"Récession annoncée",
       texte:"Les analystes s'inquiètent, pouvoir d'achat sous pression.",
       effet: s => { s.mod.demande *= 0.75; return "Demande marché -25%"; } },
-    { id:"reprise", titre:"Reprise économique", ico:"📈",
+    { id:"reprise", titre:"Reprise économique",
       texte:"L'économie redémarre fort.",
       effet: s => { s.mod.demande *= 1.20; return "Demande +20%"; } },
-    { id:"viralite", titre:"Vous devenez viral", ico:"🔥",
+    { id:"viralite", titre:"Vous devenez viral",
       texte:"Un contenu vous concernant explose.",
       effet: s => { s.mod.notoriete_bonus = 18000; return "+18 000 de notoriété"; }, condition: s => s.notoriete > 3000 },
-    { id:"scandale_secteur", titre:"Scandale sectoriel", ico:"😱",
+    { id:"scandale_secteur", titre:"Scandale sectoriel",
       texte:"Un acteur fait scandale, par association l'image souffre.",
       effet: s => { s.mod.notoriete_malus = 5000; s.mod.nps_malus = 3; return "-5 000 de notoriété, NPS -3"; } },
-    { id:"greve", titre:"Grève / absentéisme", ico:"✊",
+    { id:"greve", titre:"Grève / absentéisme",
       texte:"Mouvement social qui touche l'activité.",
       effet: s => { s.mod.capacite *= 0.72; return "Capacité -28%"; } },
-    { id:"hype_concurrent", titre:"Un concurrent cartonne", ico:"🚀",
+    { id:"hype_concurrent", titre:"Un concurrent cartonne",
       texte:"Un rival signe un gros coup médiatique.",
       effet: s => {
         const ids = Object.keys(s.concurrents);
@@ -339,7 +335,7 @@ export const CONFIG = {
         return `${s.concurrents[id].nom} gagne +8 000 de notoriété`;
       }
     },
-    { id:"concurrent_scandale", titre:"Un concurrent fait scandale", ico:"💥",
+    { id:"concurrent_scandale", titre:"Un concurrent fait scandale",
       texte:"Un rival perd des parts suite à un scandale.",
       effet: s => {
         const ids = Object.keys(s.concurrents);
@@ -348,34 +344,34 @@ export const CONFIG = {
         return `${s.concurrents[id].nom} perd 12 000 de notoriété`;
       }
     },
-    { id:"aubaine_pub", titre:"Opportunité publicitaire", ico:"🎯",
+    { id:"aubaine_pub", titre:"Opportunité publicitaire",
       texte:"Une régie casse ses prix.",
       effet: s => { s.mod.pub_bonus = 1.4; return "Pub +40% d'efficacité"; } },
-    { id:"fournisseur_defaut", titre:"Fournisseur défaillant", ico:"📦",
+    { id:"fournisseur_defaut", titre:"Fournisseur défaillant",
       texte:"Un fournisseur fait défaut, vos coûts grimpent.",
       effet: s => { s.mod.cout *= 1.2; return "Coût produit +20%"; }, condition: s => s.secteur !== "appli" },
-    { id:"mode_sante", titre:"Tendance bien-être", ico:"🥗",
+    { id:"mode_sante", titre:"Tendance bien-être",
       texte:"Les consommateurs cherchent du sain / durable.",
       effet: s => { if (s.secteur === "food") { s.mod.demande *= 1.3; return "Food +30%"; } return "Peu d'effet."; } },
-    { id:"hausse_taux", titre:"Hausse des taux directeurs", ico:"🏦",
+    { id:"hausse_taux", titre:"Hausse des taux directeurs",
       texte:"La BCE remonte ses taux. Les prêts coûtent plus cher.",
       effet: s => { s.mod.demande *= 0.9; s.taux_marche_bonus = (s.taux_marche_bonus||0) + 0.005; s.taux_marche_duree = 4; return "Demande -10%, prime de taux +2% annuel pendant 4 trim."; } },
-    { id:"baisse_taux", titre:"Baisse des taux", ico:"🪙",
+    { id:"baisse_taux", titre:"Baisse des taux",
       texte:"Politique monétaire accommodante.",
       effet: s => { s.mod.demande *= 1.06; s.taux_marche_bonus = Math.max(0, (s.taux_marche_bonus||0) - 0.003); return "Demande +6%, prime de taux réduite"; } },
-    { id:"appstore_rank", titre:"Nouvel algo App Store", ico:"🏆",
+    { id:"appstore_rank", titre:"Nouvel algo App Store",
       texte:"Mise à jour de l'algorithme de classement.",
       effet: s => { s.mod.notoriete_bonus = 6000; return "+6 000 de visibilité"; }, condition: s => s.secteur === "appli" },
-    { id:"tendance_mode", titre:"Nouvelle tendance mode", ico:"•",
+    { id:"tendance_mode", titre:"Nouvelle tendance mode",
       texte:"Une tendance émerge, à vous de surfer.",
       effet: s => { s.mod.demande *= (s.secteur === "mode" ? 1.35 : 1); return s.secteur === "mode" ? "Demande mode +35%" : "Pas d'effet direct."; } },
-    { id:"demode", titre:"Produit perçu comme démodé", ico:"😶",
+    { id:"demode", titre:"Produit perçu comme démodé",
       texte:"Les critiques trouvent votre ligne dépassée.",
       effet: s => { if (s.secteur === "mode") { s.mod.notoriete_malus = 7000; return "Mode -7 000 de notoriété"; } return "Peu d'effet."; } },
-    { id:"livraison", titre:"Problèmes logistiques", ico:"🚚",
+    { id:"livraison", titre:"Problèmes logistiques",
       texte:"Retards et casse de livraison.",
       effet: s => { s.mod.nps_malus = 5; s.mod.cout *= 1.08; return "NPS -5, coûts +8%"; }, condition: s => s.secteur === "ecommerce" || s.secteur === "mode" },
-    { id:"concurrent_pl", titre:"Concurrent en difficulté", ico:"📉",
+    { id:"concurrent_pl", titre:"Concurrent en difficulté",
       texte:"Un rival stratégique vacille.",
       effet: s => {
         const ids = Object.keys(s.concurrents);
@@ -384,38 +380,38 @@ export const CONFIG = {
         return `${s.concurrents[id].nom} coupe son budget pub`;
       }
     },
-    { id:"cyberattaque", titre:"Cyberattaque", ico:"🛡️",
+    { id:"cyberattaque", titre:"Cyberattaque",
       texte:"Panne majeure, confiance entamée.",
       effet: s => { s.mod.nps_malus = 10; s.tresorerie -= 8000; return "NPS -10, -8 000 € de pertes"; }, condition: s => s.tresorerie > 15000 && s.secteur !== "food" },
-    { id:"viralité_positive", titre:"Effet bouche à oreille", ico:"🗣️",
+    { id:"viralité_positive", titre:"Effet bouche à oreille",
       texte:"Des clients ravis parlent de vous.",
       effet: s => { s.mod.notoriete_bonus = 8000; s.mod.nps_bonus = 4; return "+8 000 notoriété, NPS +4"; }, condition: s => s.nps > 20 },
-    { id:"presse_bad", titre:"Article à charge", ico:"📰",
+    { id:"presse_bad", titre:"Article à charge",
       texte:"La presse vous attaque sur un sujet sensible.",
       effet: s => { s.mod.notoriete_malus = 7000; s.mod.nps_malus = 6; return "-7 000 notoriété, NPS -6"; } },
-    { id:"prix_marche", titre:"Guerre des prix sectorielle", ico:"⚔️",
+    { id:"prix_marche", titre:"Guerre des prix sectorielle",
       texte:"Les concurrents se tirent la bourre.",
       effet: s => {
         for (const c of Object.values(s.concurrents)) c.prix_facteur = Math.max(0.5, c.prix_facteur * 0.95);
         return "Tous les concurrents baissent leurs prix";
       }
     },
-    { id:"salons", titre:"Grand salon annuel", ico:"🎪",
+    { id:"salons", titre:"Grand salon annuel",
       texte:"L'évènement du secteur approche, visibilité à saisir.",
       effet: s => { s.mod.pub_bonus = 1.3; s.mod.notoriete_bonus = 3000; return "Pub +30%, +3 000 notoriété"; } },
-    { id:"penurie", titre:"Pénurie de composants", ico:"📦",
+    { id:"penurie", titre:"Pénurie de composants",
       texte:"Les fournisseurs peinent.",
       effet: s => { s.mod.capacite *= 0.8; s.mod.cout *= 1.1; return "Capacité -20%, coût +10%"; }, condition: s => s.secteur !== "appli" },
-    { id:"subvention", titre:"Subvention innovation", ico:"🎁",
+    { id:"subvention", titre:"Subvention innovation",
       texte:"Un dispositif public aide les startups.",
       effet: s => { s.tresorerie += 12000; return "+12 000 € de subvention"; }, condition: s => s.tour <= 10 },
-    { id:"concurrent_rachat", titre:"Rumeur de rachat concurrent", ico:"🤝",
+    { id:"concurrent_rachat", titre:"Rumeur de rachat concurrent",
       texte:"Un gros fonds rôde dans le secteur.",
       effet: s => { return "Spéculation mais aucun effet direct ce trimestre."; } },
-    { id:"mode_eco", titre:"Vague éco-responsable", ico:"🌱",
+    { id:"mode_eco", titre:"Vague éco-responsable",
       texte:"Les clients valorisent le durable.",
       effet: s => { s.mod.nps_bonus = s.qualite > 40 ? 4 : -2; return s.qualite > 40 ? "NPS +4 (produit de qualité)" : "NPS -2 (perçu comme peu durable)"; } },
-    { id:"newcomer", titre:"Un nouvel entrant sur le marché", ico:"🆕",
+    { id:"newcomer", titre:"Un nouvel entrant sur le marché",
       texte:"Une nouvelle startup se lance.",
       effet: s => { s.mod.newcomer_now = true; return "Un concurrent apparaît"; }, condition: s => s.tour >= CONFIG.META.NEWCOMER_TOUR_MIN && !s.concurrents.newcomer }
   ],
@@ -430,7 +426,7 @@ export const CONFIG = {
           s.tresorerie -= 15000;
           if (random() < 0.6) { s.notoriete += 22000; return "Opération virale : +22 000 notoriété."; }
           else if (random() < 0.5) { s.notoriete += 6000; return "Résultat tiède : +6 000 notoriété seulement."; }
-          else { s.notoriete -= 4000; return "⚠️ L'influenceur dérape en live : -4 000 notoriété."; }
+          else { s.notoriete -= 4000; return "L'influenceur dérape en live : -4 000 notoriété."; }
         }},
         { label: "Négocier à 7 000 € (50% il accepte)", effet: s => {
           if (random() < 0.5) {
@@ -470,7 +466,7 @@ export const CONFIG = {
         { label: "Opération ambitieuse (20k)", effet: s => {
           s.tresorerie -= 20000;
           const r = random();
-          if (r < 0.45) { s.notoriete += 28000; s.mod_persistent = s.mod_persistent || {}; s.mod_persistent.collab = { duree: 3, demande_bonus: 1.18 }; return "🎉 Succès majeur : +28 000 notoriété, +18% demande 3 trim."; }
+          if (r < 0.45) { s.notoriete += 28000; s.mod_persistent = s.mod_persistent || {}; s.mod_persistent.collab = { duree: 3, demande_bonus: 1.18 }; return "Succès majeur : +28 000 notoriété, +18% demande 3 trim."; }
           else if (r < 0.75) { s.notoriete += 8000; return "Opération correcte : +8 000 notoriété."; }
           else { s.notoriete -= 6000; return "Flop : -6 000 notoriété, perçue comme opportuniste."; }
         }},

@@ -6,9 +6,9 @@ const hrefs = (sel) => [...doc.querySelectorAll(sel)].map(a => a.getAttribute('h
 
 test("l'accroche et un seul bouton principal vers le jeu", () => {
   const h1 = doc.querySelector('h1').textContent.trim();
-  expect(h1.replace(/ /g, ' ')).toBe("50 000 € en poche. Jusqu'où irez-vous ?");
-  // espace insécable devant le point d'interrogation : il ne part pas seul à la ligne
-  expect(h1).toMatch(/irez-vous \?$/);
+  expect(h1.replace(/\s/g, ' ')).toBe('Montez votre boîte avec 50 000 €, un trimestre à la fois');
+  // espaces insécables dans la somme : « 50 000 € » ne se coupe pas en fin de ligne
+  expect(h1).toContain('50\u00a0000\u00a0€');
   const principaux = [...doc.querySelectorAll('main a.bouton')];
   expect(principaux).toHaveLength(1);
   expect(principaux[0].getAttribute('href')).toBe('/jouer');
@@ -34,6 +34,22 @@ test("la carte du défi du jour remplace l'aperçu aux chiffres inventés", () =
   expect(secteurs[0][1]).toBe(CONFIG.SECTEURS[secteurs[0][0]].nom);
   expect(carte.querySelector('a').getAttribute('href')).toBe('/jouer');
   expect(carte.textContent).toMatch(/même départ/i);
+});
+
+test("le bilan affiché vient d'une vraie partie jouée par le moteur", async () => {
+  const { partieExemple } = await import('../../src/lib/partie-exemple.js');
+  const { fmt } = await import('../../src/game/format.js');
+  const exemple = partieExemple();
+  const lignes = [...doc.querySelectorAll('.bilan tbody tr')];
+  expect(lignes).toHaveLength(exemple.lignes.length);
+  expect(lignes.length).toBeGreaterThanOrEqual(4);
+  const espaces = (t) => t.replace(/\s/g, ' ');
+  lignes.forEach((tr, i) => {
+    const cases = [...tr.querySelectorAll('td')].map(td => espaces(td.textContent.trim()));
+    expect(cases[0]).toBe(`T${exemple.lignes[i].tour}`);
+    expect(cases[1]).toBe(espaces(fmt(exemple.lignes[i].ca)));
+    expect(cases[3]).toBe(espaces(fmt(exemple.lignes[i].tresorerie)));
+  });
 });
 
 test("« Comment ça marche » parle de l'histoire et du défi du jour", () => {

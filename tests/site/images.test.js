@@ -23,4 +23,4 @@ test("chaque page annonce une image de partage qui existe", () => {
     expect(img.startsWith(`${SITE}/og/`)).toBe(true);
     expect(existe(img.slice(SITE.length)), `${f} → ${img}`).toBe(true);
   }
-});
+}, 20000); // lit toutes les pages : plus lent quand les autres tests tournent en même temps

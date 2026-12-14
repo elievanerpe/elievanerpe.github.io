@@ -3,6 +3,8 @@ import Site from '../layouts/Site.astro';
 import { guidesTries } from '../lib/guides.js';
 import { personnage } from '../game/donnees/personnages.js';
 import { CONFIG } from '../game/donnees/config.js';
+import { partieExemple } from '../lib/partie-exemple.js';
+import { fmt } from '../game/format.js';
 
 const derniers = (await guidesTries()).slice(0, 3);
 const site = new URL('/', Astro.site).href.slice(0, -1);
@@ -19,25 +21,49 @@ const donnees = [
 const visages = ['mollet', 'lazare', 'dumas', 'stahl', 'kessel', 'avocat_star'].map(personnage);
 // secteurs dans l'ordre du jeu : la carte calcule dans le navigateur le même défi que /jouer
 const secteurs = JSON.stringify(Object.entries(CONFIG.SECTEURS).map(([id, s]) => [id, s.nom]));
+const exemple = partieExemple();
+const signe = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
 ---
 <Site pub donnees={donnees} titre="Ma Boîte, le simulateur de startup gratuit" description="Montez votre boîte avec 50 000 € (mode Équilibré) : prix, pub, équipe, banquiers, investisseurs et procès. Gratuit, dans le navigateur, sans inscription.">
   <div class="conteneur">
-    <section class="hero">
-      <div>
-        <h1>50 000 € en poche. Jusqu'où irez-vous&nbsp;?</h1>
-        <p class="chapeau">Fixez vos prix, recrutez, négociez avec les banquiers et les investisseurs, et défendez-vous au tribunal. Trois niveaux de difficulté, de 37 500 à 70 000 € de départ. Gratuit, dans le navigateur, sans inscription.</p>
+    <section class="une">
+      <div class="une-texte">
+        <p class="etiquette">Simulateur de gestion, gratuit et sans inscription</p>
+        <h1>Montez votre boîte avec 50&nbsp;000&nbsp;€, un trimestre à la fois</h1>
+        <p class="chapeau">Vous fixez les prix, la pub et les embauches. Vous négociez avec des banquiers et des investisseurs qui se souviennent de vous. Et quand un concurrent vous copie, vous l'attaquez au tribunal.</p>
         <p class="actions">
           <a class="bouton bouton-grand" href="/jouer">Lancer une partie</a>
           <a class="bouton-sec" href="/guides">Lire les guides</a>
         </p>
       </div>
-      <aside class="carte defi-accueil" data-secteurs={secteurs} aria-label="Défi du jour">
-        <div class="etiquette" data-defi="date">Défi du jour</div>
-        <div class="gros" data-defi="secteur">Un secteur par jour</div>
-        <p>Sprint de 3 ans, mode Équilibré. Même départ et même hasard pour tout le monde aujourd'hui : seules vos décisions font la différence.</p>
-        <a class="bouton-sec" href="/jouer">Relever le défi</a>
-      </aside>
+
+      <figure class="bilan">
+        <figcaption>
+          <b>Le bilan d'une vraie partie</b>
+          <span>{exemple.secteur}, mode Équilibré, {fmt(exemple.depart)}&nbsp;€ au départ, réglages jamais modifiés.</span>
+        </figcaption>
+        <table>
+          <thead><tr><th scope="col">Trim.</th><th scope="col">Ventes</th><th scope="col">Résultat</th><th scope="col">Trésorerie</th></tr></thead>
+          <tbody>
+            {exemple.lignes.map(l => (
+              <tr>
+                <td>T{l.tour}</td>
+                <td>{fmt(l.ca)}</td>
+                <td class={l.benefice < 0 ? 'neg' : 'pos'}>{signe(l.benefice)}</td>
+                <td>{fmt(l.tresorerie)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="discret">En euros. Partie jouée par le moteur du jeu avec les réglages de départ. À vous de faire mieux.</p>
+      </figure>
     </section>
+
+    <aside class="defi-accueil" data-secteurs={secteurs} aria-label="Défi du jour">
+      <p class="defi-titre"><span class="etiquette" data-defi="date">Défi du jour</span> <mark data-defi="secteur">Un secteur par jour</mark></p>
+      <p class="defi-texte">Sprint de 3 ans, mode Équilibré. Même départ et même hasard pour tout le monde aujourd'hui : comparez vos scores entre amis.</p>
+      <a class="bouton-sec" href="/jouer">Relever le défi</a>
+    </aside>
 
     <section>
       <h2>Comment ça marche</h2>
@@ -46,7 +72,7 @@ const secteurs = JSON.stringify(Object.entries(CONFIG.SECTEURS).map(([id, s]) =>
         <li><b>Décidez chaque trimestre.</b> Prix, publicité, embauches, qualité. Les concurrents réagissent à vos choix.</li>
         <li><b>Financez votre croissance.</b> Négociez avec six banquiers et six investisseurs, dont deux à éviter.</li>
         <li><b>Gérez les coups durs.</b> Procès, scandales, copieurs : vous choisissez votre avocat et votre stratégie.</li>
-        <li><b>Suivez l'histoire, ou relevez le défi du jour.</b> Une mentore vous guide sur 5 chapitres avec des objectifs. Le défi du jour donne la même partie à tout le monde : comparez vos scores entre amis.</li>
+        <li><b>Suivez l'histoire, ou relevez le défi du jour.</b> Une mentore vous guide sur 5 chapitres avec des objectifs. Le défi du jour donne la même partie à tout le monde.</li>
       </ol>
     </section>
 
@@ -57,6 +83,7 @@ const secteurs = JSON.stringify(Object.entries(CONFIG.SECTEURS).map(([id, s]) =>
           <li><a href={`/guides/${g.id}/`}>{g.data.titre}</a><p>{g.data.description}</p></li>
         ))}
       </ul>
+      <p><a href="/guides">Tous les guides</a></p>
     </section>
 
     <section>
@@ -72,43 +99,65 @@ const secteurs = JSON.stringify(Object.entries(CONFIG.SECTEURS).map(([id, s]) =>
 </Site>
 
 <script>
-  // Remplit la carte avec le défi d'aujourd'hui (date de l'appareil), sans charger le jeu.
+  // Remplit l'encadré avec le défi d'aujourd'hui (date de l'appareil), sans charger le jeu.
   import { tirerDefi, libelleDate } from '../game/defi-jour.js';
   const carte = document.querySelector('.defi-accueil');
   if (carte) {
     const secteurs = JSON.parse(carte.dataset.secteurs);
     const d = tirerDefi(new Date(), secteurs.map(([id]) => id));
     const nom = Object.fromEntries(secteurs)[d.secteur];
-    carte.querySelector('[data-defi="date"]').textContent = `Défi du ${libelleDate(d.date)}`;
+    carte.querySelector('[data-defi="date"]').textContent = `Défi du ${libelleDate(d.date)} :`;
     carte.querySelector('[data-defi="secteur"]').textContent = nom;
   }
 </script>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 24px; }
-  .hero h1 { font-size: 48px; }
+  .une { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; padding-bottom: 28px; border-bottom: 1px solid var(--bordure); }
+  .une h1 { font-size: 54px; margin-top: 6px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
-  .defi-accueil { border-left: 4px solid var(--accent); }
-  .defi-accueil p { color: var(--texte-2); margin: 10px 0 16px; }
-  .gros { font-size: 36px; font-weight: 800; color: var(--accent); line-height: 1.15; margin: 6px 0 0; }
-  .etapes { padding-left: 1.3em; max-width: 68ch; }
+
+  .bilan { margin: 6px 0 0; padding: 18px 20px 14px; background: var(--surface); border: 1px solid var(--bordure); }
+  .bilan figcaption { margin-bottom: 10px; }
+  .bilan figcaption b { display: block; font-size: 20px; }
+  .bilan figcaption span { color: var(--texte-3); font-size: 16px; }
+  .bilan table { width: 100%; border-collapse: collapse; font-family: var(--police-chiffres); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .bilan th { text-align: right; font-weight: 600; font-size: 13px; padding: 6px 4px; border-bottom: 2px solid var(--filet-fort); }
+  .bilan td { text-align: right; padding: 5px 4px; border-bottom: 1px solid var(--bordure); }
+  .bilan th:first-child, .bilan td:first-child { text-align: left; color: var(--texte-3); }
+  .bilan .neg { color: var(--negatif); }
+  .bilan .pos { color: var(--positif); }
+  .bilan .discret { margin: 10px 0 0; font-size: 15px; }
+
+  .defi-accueil { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 28px 0 0; padding: 16px 0; border-bottom: 1px solid var(--bordure); }
+  .defi-titre { margin: 0; font-size: 22px; font-weight: 700; }
+  .defi-titre .etiquette { font-size: 15px; font-weight: 400; margin-right: 6px; }
+  .defi-accueil mark { background: linear-gradient(transparent 55%, var(--surligneur) 55%); color: var(--texte); padding: 0 2px; }
+  .defi-texte { margin: 0; flex: 1 1 320px; color: var(--texte-2); font-size: 17px; }
+  .defi-accueil .bouton-sec { padding: 9px 16px; }
+
+  .etapes { padding-left: 1.4em; max-width: 66ch; }
   .etapes li { margin: 10px 0; }
-  .derniers-guides { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .derniers-guides li { border-top: 2px solid var(--accent); padding-top: 10px; }
-  .derniers-guides a { font-weight: 800; font-size: 19px; color: var(--texte); text-decoration: none; }
-  .derniers-guides a:hover { color: var(--accent); }
-  .derniers-guides p { color: var(--texte-3); font-size: 15px; margin: 6px 0 0; }
-  .bande-personnages { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-  .bande-personnages a { display: block; color: var(--texte); text-decoration: none; font-size: 15px; font-weight: 700; }
-  .bande-personnages img { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--rayon-carte); border: 2px solid var(--bordure); margin-bottom: 6px; transition: border-color .15s; }
-  .bande-personnages a:hover img { border-color: var(--accent); }
+  .etapes li::marker { font-family: var(--police-chiffres); font-size: 15px; color: var(--texte-3); }
+
+  .derniers-guides { list-style: none; padding: 0; margin: 0; max-width: 72ch; }
+  .derniers-guides li { padding: 12px 0; border-bottom: 1px solid var(--bordure); }
+  .derniers-guides a { font-weight: 700; font-size: 22px; color: var(--texte); text-decoration: none; }
+  .derniers-guides a:hover { color: var(--accent); text-decoration: underline; }
+  .derniers-guides p { color: var(--texte-2); font-size: 17px; margin: 4px 0 0; }
+
+  .bande-personnages { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .bande-personnages a { display: block; color: var(--texte); text-decoration: none; font-size: 16px; font-weight: 700; }
+  .bande-personnages img { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--filet-fort); margin-bottom: 6px; filter: saturate(.8); transition: filter .15s; }
+  .bande-personnages a:hover img { filter: none; }
+  .bande-personnages a:hover span { text-decoration: underline; }
+
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; }
-    .derniers-guides { grid-template-columns: 1fr; }
+    .une { grid-template-columns: 1fr; gap: 28px; }
     .bande-personnages { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 640px) {
-    .hero h1 { font-size: 36px; }
-    .gros { font-size: 30px; }
+    .une h1 { font-size: 38px; }
+    .bilan { padding: 14px 12px 10px; }
+    .bilan table { font-size: 13px; }
   }
 </style>

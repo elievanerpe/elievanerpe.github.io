@@ -60,7 +60,7 @@ export function render() {
   const annee = Math.ceil(jeu.s.tour / 4);
   hdrSub.textContent = jeu.s.fin
     ? (jeu.s.fin.gagne ? "Partie terminée" : "Game Over")
-    : (jeu.s.defi ? "Défi du jour · " : "") + `Année ${annee}${jeu.s.duree_id === "sandbox" ? "" : "/"+Math.ceil(jeu.s.duree_max/4)} · ${saison.ico} ${saison.libel}`;
+    : (jeu.s.defi ? "Défi du jour · " : "") + `Année ${annee}${jeu.s.duree_id === "sandbox" ? "" : "/"+Math.ceil(jeu.s.duree_max/4)} · ${saison.libel}`;
   hdrCash.textContent = `${fmt(jeu.s.tresorerie)} €`;
   hdrCash.className = "badge " + (jeu.s.tresorerie < 10000 ? "bad" : jeu.s.tresorerie < 30000 ? "warn" : "ok");
 
@@ -95,14 +95,13 @@ export function renderAccueil(main) {
   main.innerHTML = `
     <div class="accueil-wrap">
       <div class="accueil-hero">
-        <div class="accueil-eyebrow">SIMULATEUR DE STARTUP</div>
-        <h1 class="accueil-title">De zéro à l'empire</h1>
+        <p class="accueil-eyebrow">Nouvelle partie</p>
+        <h1 class="accueil-title">Fondez votre boîte</h1>
         <p class="accueil-lead">
-          <b class="gold">${fmt(CONFIG.META.CAPITAL_DEPART)} €</b> en poche. Pricing, pub, équipe, prêts, investisseurs, rachats, international.
-          <br>Devenez le prochain géant, ou coulez en essayant.
+          Vous partez avec <b>${fmt(CONFIG.META.CAPITAL_DEPART)}&nbsp;€</b> en mode Équilibré. Chaque trimestre, vous réglez le prix, la pub et l'équipe, puis le marché donne son verdict.
         </p>
         <div class="accueil-input">
-          <label>Nom de votre boîte</label>
+          <label for="boite-name">Nom de votre boîte</label>
           <input type="text" id="boite-name" value="Ma Boîte" placeholder="Nova, Lumen, Stride…" autocomplete="off">
         </div>
       </div>
@@ -139,7 +138,6 @@ export function renderAccueil(main) {
     const el = document.createElement("div");
     el.className = "sector-pick " + accents[i++ % accents.length];
     el.innerHTML = `
-      <span class="ico">${s.ico}</span>
       <h3>${s.nom}</h3>
       <p>${s.desc}</p>
       <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
@@ -183,7 +181,6 @@ export function renderAccueil(main) {
     el.className = "diff-pick diff-" + df.id;
     el.innerHTML = `
       <div class="diff-head">
-        <span class="diff-ico">${df.ico}</span>
         <div>
           <div class="diff-name">${df.nom}</div>
           <div class="diff-sub">${df.sub}</div>
@@ -463,11 +460,11 @@ export function renderDashboard(sec, dernier) {
 export function renderConcurrents(sec) {
   return `
     <div class="card">
-      <h2><span class="ico"></span> Concurrents</h2>
+      <h2>Concurrents</h2>
       ${Object.values(jeu.s.concurrents).filter(c=>c.alive).map(c => `
         <div class="compet-row" data-tt="${c.personnalite || CONFIG.CONCURRENTS[Object.keys(CONFIG.CONCURRENTS).find(k=>CONFIG.CONCURRENTS[k].nom===c.nom)]?.personnalite || ''}">
           <div class="compet-info">
-            <div class="compet-name">${c.ico} ${c.nom}<span class="small-tag">${c.type}</span></div>
+            <div class="compet-name">${c.nom}<span class="small-tag">${c.type}</span></div>
             <div class="compet-sub">Qualité ${fmt1(c.qualite)} · Notor. ${fmt(c.notoriete)}</div>
           </div>
           <div class="compet-stats">
@@ -491,7 +488,7 @@ export function renderDecisions(sec, d) {
   const prev = previewTour(jeu.s);
   return { choix: `
     <div class="card">
-      <h2><span class="ico"></span> Décisions · T${jeu.s.tour}</h2>
+      <h2>Décisions · T${jeu.s.tour}</h2>
 
       <div class="field">
         <div class="field-head">
@@ -512,7 +509,7 @@ export function renderDecisions(sec, d) {
             const aff = cfg.affinite[jeu.s.secteur] || 1;
             return `
             <div class="pub-row" data-tt="${cfg.nom}. Efficacité ${cfg.efficacite}, variance ${(cfg.variance*100).toFixed(0)}%, affinité ${jeu.s.secteur} ${aff.toFixed(2)}×. ${cfg.cumule ? 'Cumulatif (SEO).' : ''}">
-              <span class="pname">${cfg.ico} ${cfg.nom}</span>
+              <span class="pname">${cfg.nom}</span>
               <input type="range" min="0" max="15000" step="250" value="${d.pub[k]}" data-canal="${k}" class="pub-slider">
               <span class="pval" id="pv-${k}">${fmt(d.pub[k])} €</span>
             </div>`;
@@ -531,7 +528,7 @@ export function renderDecisions(sec, d) {
     </div>
   `, equipe: `
     <div class="card">
-      <h2><span class="ico"></span> Équipe et prévision</h2>
+      <h2>Équipe et prévision</h2>
       <div class="field">
         <div class="field-head">
           <span class="lbl" data-tt="Chaque profil apporte des bonus spécifiques. Tech : qualité. Commercial : ventes. Marketing : efficacité pub. Ops : capacité + baisse coût.">Équipe</span>
@@ -540,7 +537,7 @@ export function renderDecisions(sec, d) {
         <div class="team-grid">
           ${Object.entries(CONFIG.PROFILS).map(([p, cfg]) => `
             <div class="team-box" data-tt="${cfg.nom} : ${fmt(cfg.salaire)} €/trim, capacité ${cfg.capacite}/pers. ${cfg.bonus_qualite?'Qualité +'+cfg.bonus_qualite+'/pers.':''} ${cfg.bonus_vente?'Ventes +'+(cfg.bonus_vente*100).toFixed(0)+'%/pers.':''} ${cfg.bonus_pub?'Pub +'+(cfg.bonus_pub*100).toFixed(0)+'%/pers.':''} ${cfg.bonus_cout?'Coût '+(cfg.bonus_cout*100).toFixed(1)+'%/pers.':''}">
-              <div class="tname">${cfg.ico} ${cfg.nom}</div>
+              <div class="tname">${cfg.nom}</div>
               <div class="tctrl">
                 <div class="tcount">${jeu.s.equipe[p]}<span style="font-size:14px;color:var(--acc-2);margin-left:4px">${d.embauche[p]>0?'+':''}${d.embauche[p]||''}</span></div>
                 <div class="tbtns">
@@ -574,9 +571,9 @@ export function renderCroissance() {
   const hasPays = jeu.s.pays_ouverts && Object.keys(jeu.s.pays_ouverts).length;
   const hasCollabs = jeu.s.collabs_offertes && jeu.s.collabs_offertes.length;
   return `
-    ${hasCollabs ? `<div class="card accent-pink" style="margin-top:14px"><h2><span class="ico"></span> Collaborations proposées</h2>${renderCollabsContent()}</div>` : ''}
+    ${hasCollabs ? `<div class="card accent-pink" style="margin-top:14px"><h2>Collaborations proposées</h2>${renderCollabsContent()}</div>` : ''}
     <div class="card accent-cyan" style="margin-top:14px">
-      <h2><span class="ico"></span> Croissance &amp; financement</h2>
+      <h2>Croissance &amp; financement</h2>
       <p class="aide">Prêts et levées de fonds : onglet <a href="#" onclick="MB.switchTab('argent');return false">Argent</a>.</p>
       <details>
         <summary>Racheter un concurrent</summary>
@@ -604,7 +601,7 @@ export function renderInternationalContent() {
         return `
           <div class="collab-row">
             <div class="collab-info">
-              <div><b>${cfg.ico} ${cfg.nom}</b> <span class="small-tag">adoption ${adoption_pct}%</span></div>
+              <div><b>${cfg.nom}</b> <span class="small-tag">adoption ${adoption_pct}%</span></div>
               <div class="seg-bar" style="margin-top:4px"><div class="seg-bar-fill" style="width:${adoption_pct}%"></div></div>
               <div class="collab-sub" style="margin-top:4px">+${(bonus_demande*100).toFixed(0)}% demande · risque ${(cfg.risque*100).toFixed(0)}%/trim</div>
             </div>
@@ -618,7 +615,7 @@ export function renderInternationalContent() {
       return `
         <div class="collab-row">
           <div class="collab-info">
-            <div><b>${cfg.ico} ${cfg.nom}</b> <span class="small-tag">affinité ×${aff.toFixed(2)}</span></div>
+            <div><b>${cfg.nom}</b> <span class="small-tag">affinité ×${aff.toFixed(2)}</span></div>
             <div class="collab-sub">+${(cfg.demande_mul*aff*100).toFixed(0)}% demande sur ${cfg.adoption_tours} trim · risque ${(cfg.risque*100).toFixed(0)}%</div>
             <div class="collab-sub">Puis ${fmt(cfg.cout_trim)} €/trim</div>
           </div>
@@ -630,7 +627,7 @@ export function renderInternationalContent() {
       `;
     }).join('')}
     ${Object.keys(ouverts).length ? `
-      <div class="kpi-row" style="margin-top:8px;border-top:1px solid rgba(255,255,255,0.05);padding-top:8px">
+      <div class="kpi-row" style="margin-top:8px;border-top:1px solid var(--bordure);padding-top:8px">
         <span class="lbl">Bonus demande · coûts/trim</span>
         <span class="val"><span class="pos">+${(multiplicateurInternational(jeu.s)*100).toFixed(0)}%</span> · <span class="neg">-${fmt(coutsInternational(jeu.s))} €</span></span>
       </div>
@@ -649,7 +646,7 @@ export function renderRachatsContent() {
       return `
         <div class="collab-row">
           <div class="collab-info">
-            <div><b>${c.ico} ${c.nom}</b></div>
+            <div><b>${c.nom}</b></div>
             <div class="collab-sub">PDM ${((c.pdm||0)*100).toFixed(1)}% · qualité ${fmt1(c.qualite)} · notor. ${fmt(c.notoriete)}</div>
           </div>
           <div style="text-align:right">
@@ -676,7 +673,7 @@ export function renderCollabsContent() {
     return `
       <div class="collab-row">
         <div class="collab-info">
-          <div><b>${c.ico} ${c.nom}</b></div>
+          <div><b>${c.nom}</b></div>
           <div class="collab-sub">Gain : ${gainStr}</div>
         </div>
         <div style="text-align:right">
@@ -693,7 +690,7 @@ export function renderInternational() {
   const ouverts = jeu.s.pays_ouverts || {};
   return `
     <div class="card" style="margin-top:14px">
-      <h2><span class="ico"></span> International</h2>
+      <h2>International</h2>
       ${paysIds.map(id => {
         const cfg = CONFIG.PAYS[id];
         const po = ouverts[id];
@@ -704,7 +701,7 @@ export function renderInternational() {
           return `
             <div class="collab-row">
               <div class="collab-info">
-                <div><b>${cfg.ico} ${cfg.nom}</b> <span class="small-tag">adoption ${adoption_pct}%</span></div>
+                <div><b>${cfg.nom}</b> <span class="small-tag">adoption ${adoption_pct}%</span></div>
                 <div class="seg-bar" style="margin-top:4px"><div class="seg-bar-fill" style="width:${adoption_pct}%"></div></div>
                 <div class="collab-sub" style="margin-top:4px">Demande actuelle +${(bonus_demande*100).toFixed(0)}% · risque ${(cfg.risque*100).toFixed(0)}%/trim</div>
               </div>
@@ -718,7 +715,7 @@ export function renderInternational() {
         return `
           <div class="collab-row">
             <div class="collab-info">
-              <div><b>${cfg.ico} ${cfg.nom}</b> <span class="small-tag">affinité ${jeu.s.secteur} ×${aff.toFixed(2)}</span></div>
+              <div><b>${cfg.nom}</b> <span class="small-tag">affinité ${jeu.s.secteur} ×${aff.toFixed(2)}</span></div>
               <div class="collab-sub">+${(cfg.demande_mul*aff*100).toFixed(0)}% demande à pleine adoption · ${cfg.adoption_tours} trim. · risque ${(cfg.risque*100).toFixed(0)}%/trim</div>
               <div class="collab-sub">Coût récurrent : ${fmt(cfg.cout_trim)} €/trim</div>
             </div>
@@ -745,14 +742,14 @@ export function renderRachats() {
   if (!cibles.length) return '';
   return `
     <div class="card" style="margin-top:14px">
-      <h2><span class="ico"></span> Rachats possibles</h2>
+      <h2>Rachats possibles</h2>
       ${cibles.map(([id, c]) => {
         const prix = prixRachatPropose(c, sec);
         const canAfford = jeu.s.tresorerie >= prix;
         return `
           <div class="collab-row">
             <div class="collab-info">
-              <div><b>${c.ico} ${c.nom}</b></div>
+              <div><b>${c.nom}</b></div>
               <div class="collab-sub">PDM ${((c.pdm||0)*100).toFixed(1)}% · qualité ${fmt1(c.qualite)} · notor. ${fmt(c.notoriete)}</div>
             </div>
             <div style="text-align:right">
@@ -773,7 +770,7 @@ export function renderCollabs() {
   const offres = jeu.s.collabs_offertes || [];
   return `
     <div class="card" style="margin-top:14px">
-      <h2><span class="ico"></span> Opportunités de collab</h2>
+      <h2>Opportunités de collab</h2>
       ${offres.length === 0 ? '<p style="color:var(--mut);font-size:14px;margin:4px 0">Aucune proposition ce trimestre.</p>' :
         offres.map(c => {
           const gainStr = c.mesure === 'notoriete' ? `${fmt(c.gain_min)} à ${fmt(c.gain_max)} notoriété`
@@ -783,7 +780,7 @@ export function renderCollabs() {
           return `
             <div class="collab-row">
               <div class="collab-info">
-                <div><b>${c.ico} ${c.nom}</b></div>
+                <div><b>${c.nom}</b></div>
                 <div class="collab-sub">Gain estimé : ${gainStr}</div>
               </div>
               <div style="text-align:right">
@@ -898,13 +895,13 @@ export function refreshPreview() {
 
 export function renderBilanCard(h) {
   if (!jeu.s.bilan_dernier) {
-    return `<div class="card"><h2><span class="ico"></span> Bilan</h2>
+    return `<div class="card"><h2>Bilan</h2>
       <p style="color:var(--mut);font-size:15px">Validez votre premier trimestre pour voir le détail des résultats.</p></div>`;
   }
   const b = jeu.s.bilan_dernier;
   return `
     <div class="card">
-      <h2><span class="ico"></span> Bilan T-1</h2>
+      <h2>Bilan T-1</h2>
       ${b.diag && b.diag.length ? `
         <div class="diagnostic">
           <div class="diagnostic-title">Diagnostic automatique</div>
@@ -913,18 +910,18 @@ export function renderBilanCard(h) {
       ` : ''}
       ${b.evenement ? `
         <div class="event">
-          <div class="event-title">${b.evenement.ico} ${b.evenement.titre}</div>
+          <div class="event-title">${b.evenement.titre}</div>
           <div class="event-txt">${b.evenement.texte}</div>
           <div class="event-effect">→ ${b.evenement.effet}</div>
         </div>` : ''}
       ${b.dilemme_resultat ? `
         <div class="event" style="border-left-color:var(--accent)">
-          <div class="event-title">⚖️ ${b.dilemme_resultat.titre}</div>
+          <div class="event-title">${b.dilemme_resultat.titre}</div>
           <div class="event-txt"><b>Choix :</b> ${b.dilemme_resultat.choix}</div>
           <div class="event-effect">→ ${b.dilemme_resultat.retour}</div>
         </div>` : ''}
-      ${b.milestones_new && b.milestones_new.length ? b.milestones_new.map(m => `<div class="milestone">🏆 Jalon atteint : <b>${m.nom}</b></div>`).join('') : ''}
-      ${b.collabs && b.collabs.length ? b.collabs.map(c => `<div class="event" style="border-left-color:#7fb2e0"><div class="event-title">🤝 ${c.nom}</div><div class="event-txt">Coût : ${fmt(c.cout)} €</div><div class="event-effect">→ ${c.resultat}</div></div>`).join('') : ''}
+      ${b.milestones_new && b.milestones_new.length ? b.milestones_new.map(m => `<div class="milestone">Jalon atteint : <b>${m.nom}</b></div>`).join('') : ''}
+      ${b.collabs && b.collabs.length ? b.collabs.map(c => `<div class="event" style="border-left-color:var(--accent)"><div class="event-title">${c.nom}</div><div class="event-txt">Coût : ${fmt(c.cout)} €</div><div class="event-effect">→ ${c.resultat}</div></div>`).join('') : ''}
       <ul class="bilan">
         ${b.log.map(l => `<li class="${l.sign}">
           <span class="marker">${l.sign === 'plus' ? '▲' : l.sign === 'moins' ? '▼' : '•'}</span>
@@ -950,7 +947,7 @@ export function renderDilemme(dil) {
 export function renderPresse() {
   return `
     <div class="card">
-      <h2><span class="ico"></span> Journal / Presse</h2>
+      <h2>Journal / Presse</h2>
       ${jeu.s.presse && jeu.s.presse.length ? jeu.s.presse.slice(0, 6).map(p => `
         <div class="press">
           <span class="press-src">${p.source} · T${p.tour}</span>
@@ -963,7 +960,7 @@ export function renderPresse() {
 
 export function renderChart() {
   const h = jeu.s.historique;
-  if (h.length < 2) return '<div style="color:var(--mut);font-size:14px;text-align:center;padding:24px 12px;background:rgba(255,255,255,0.02);border-radius:12px;margin:8px 0">📈 Courbe disponible dès le 2e trimestre</div>';
+  if (h.length < 2) return '<div style="color:var(--mut);font-size:14px;text-align:center;padding:24px 12px;background:var(--surface-2);margin:8px 0">Courbe disponible dès le 2e trimestre</div>';
   const w = 320, H = 170, pad = 14;
   const maxTr = Math.max(...h.map(x => Math.max(x.tresorerie, x.ca)), 1);
   const rangeB = Math.max(...h.map(x => Math.abs(x.benefice)), 1);
@@ -980,15 +977,15 @@ export function renderChart() {
     <svg class="chart" viewBox="0 0 ${w} ${H}" preserveAspectRatio="none">
       <defs>
         <linearGradient id="g-tr" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.4"/>
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.16"/>
           <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="g-ca" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="var(--ca)" stop-opacity="0.22"/>
+          <stop offset="0%" stop-color="var(--ca)" stop-opacity="0.12"/>
           <stop offset="100%" stop-color="var(--ca)" stop-opacity="0"/>
         </linearGradient>
       </defs>
-      <line x1="${pad}" y1="${H/2}" x2="${w-pad}" y2="${H/2}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2,4"/>
+      <line x1="${pad}" y1="${H/2}" x2="${w-pad}" y2="${H/2}" stroke="var(--bordure)" stroke-dasharray="2,4"/>
       <path d="${areaCA}" fill="url(#g-ca)" stroke="none"/>
       <path d="${areaTr}" fill="url(#g-tr)" stroke="none"/>
       <path d="${pathCA}" stroke="var(--ca)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1054,9 +1051,8 @@ export function renderFin(main) {
   main.innerHTML = `
     <div style="max-width:720px;margin:20px auto">
       <div class="card ${jeu.s.fin.gagne ? 'accent-gold' : 'accent-pink'}" style="padding:40px 30px;text-align:center">
-        <div style="font-size:70px;margin-bottom:6px">${jeu.s.fin.gagne ? '🏆' : '💀'}</div>
-        <h1 style="margin:0;font-size:30px;font-weight:800;letter-spacing:-0.02em;color:${jeu.s.fin.gagne?'var(--accent)':'var(--negatif)'};">
-          ${jeu.s.fin.gagne ? 'Fin de partie' : 'Game Over'}
+        <h1 style="margin:0;font-size:34px;font-weight:700;letter-spacing:-0.01em;color:${jeu.s.fin.gagne?'var(--texte)':'var(--negatif)'};">
+          ${jeu.s.fin.gagne ? 'Fin de partie' : 'Partie perdue'}
         </h1>
         <p style="margin:14px 0 24px;color:var(--txt-2);font-size:17px;line-height:1.6">${jeu.s.fin.raison}</p>
         ${jeu.s.fin.gagne ? `

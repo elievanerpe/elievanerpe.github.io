@@ -73,7 +73,7 @@ export function initPartie(secteurId, nomBoite, dureeId, difficulteId) {
   const cm = diff.competitor_mul;
   for (const [id, c] of Object.entries(CONFIG.CONCURRENTS)) {
     s.concurrents[id] = {
-      nom: c.nom, type: c.type, ico: c.ico,
+      nom: c.nom, type: c.type,
       prix_facteur: c.prix_facteur_init,
       qualite: c.qualite_init * (1 + (cm - 1) * 0.5),
       pub: c.pub_init * cm,
@@ -118,7 +118,7 @@ export function jouerTour(s) {
     if (dispo.length) {
       const e = dispo[Math.floor(random() * dispo.length)];
       const effet_txt = e.effet(s);
-      evenement = { titre: e.titre, texte: e.texte, effet: effet_txt, ico: e.ico };
+      evenement = { titre: e.titre, texte: e.texte, effet: effet_txt };
     }
   }
 
@@ -198,12 +198,12 @@ export function jouerTour(s) {
   if (s.mod.newcomer_now && !s.concurrents.newcomer) {
     const nom = CONFIG.NEWCOMER_NOMS[Math.floor(random() * CONFIG.NEWCOMER_NOMS.length)];
     s.concurrents.newcomer = {
-      nom: nom, type: "newcomer", ico: "🆕",
+      nom: nom, type: "newcomer",
       prix_facteur: 0.9, qualite: 35,
       pub: 3000, notoriete: 2000, cash: 60000,
       pdm: 0, prix: sec.prix_ref * 0.9, alive: true, _seg: null
     };
-    log.push({ sign: "info", txt: `🆕 Nouvel entrant : ${nom}` });
+    log.push({ sign: "info", txt: `Nouvel entrant : ${nom}` });
   }
 
   // --- calcul PDM par segment, ventes par segment
@@ -269,10 +269,10 @@ export function jouerTour(s) {
   const diag = genDiagnostic(s, {ca, benefice, pdm_j, ventes, perdues, evenement, seg_results, prevLast, sec, d, charges, salaires, cout_var, budget_pub, cout_rh, invest});
 
   // --- journal
-  if (evenement) log.push({ sign: "info", txt: `${evenement.ico} ${evenement.titre} : ${evenement.effet}` });
-  log.push({ sign: "info", txt: `${saison.ico} Saison ${saison.nom} (${saison.libel}) : demande ×${(sec.saisonnalite[(s.tour-1)%4]).toFixed(2)}` });
+  if (evenement) log.push({ sign: "info", txt: `${evenement.titre} : ${evenement.effet}` });
+  log.push({ sign: "info", txt: `Saison ${saison.nom} (${saison.libel}) : demande ×${(sec.saisonnalite[(s.tour-1)%4]).toFixed(2)}` });
   log.push({ sign: "plus", txt: `Ventes : ${Math.round(ventes)} × ${fmt(d.prix)} € = ${fmt(ca)} €` });
-  if (perdues > 50) log.push({ sign: "moins", txt: `⚠ ${Math.round(perdues)} ventes perdues faute de capacité` });
+  if (perdues > 50) log.push({ sign: "moins", txt: `${Math.round(perdues)} ventes perdues faute de capacité` });
   log.push({ sign: "moins", txt: `Coût produit : -${fmt(cout_var)} €` });
   log.push({ sign: "moins", txt: `Salaires (${equipe_total_fn(s)} pers.) : -${fmt(salaires)} €` });
   if (budget_pub) log.push({ sign: "moins", txt: `Publicité (4 canaux) : -${fmt(budget_pub)} €` });

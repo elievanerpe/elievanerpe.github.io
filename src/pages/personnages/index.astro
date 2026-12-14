@@ -34,9 +34,9 @@ const groupes = [
 
 <style>
   .galerie { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
-  .galerie a { display: block; color: var(--texte); text-decoration: none; }
-  .galerie img { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--filet-fort); filter: saturate(.8); transition: filter .15s; }
-  .galerie a:hover img { filter: none; }
+  .galerie a { text-align: center; display: block; color: var(--texte); text-decoration: none; }
+  .galerie img { display: block; width: 100%; aspect-ratio: 1; border: 2px solid var(--bordure); border-radius: 50%; transition: border-color .15s; }
+  .galerie a:hover img { border-color: var(--accent); }
   .galerie a:hover .nom { text-decoration: underline; }
   .nom { display: block; font-weight: 700; margin-top: 8px; font-size: 17px; }
   .role { display: block; color: var(--texte-3); font-size: 15px; }

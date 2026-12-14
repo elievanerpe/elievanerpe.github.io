@@ -4,83 +4,87 @@
 html, body { margin: 0; padding: 0; }
 body {
   font-family: var(--police-texte);
-  font-optical-sizing: auto;
   background: var(--fond);
   color: var(--texte);
-  font-size: 19px;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent-fonce); text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 img { max-width: 100%; height: auto; }
 
 .conteneur { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.page { flex: 1; padding: 36px 0 64px; }
+.page { flex: 1; padding: 40px 0 64px; }
 
-/* En-tête : le titre du journal, centré entre deux filets */
-.site-entete { border-bottom: 3px double var(--filet-fort); }
-.entete-ligne { display: flex; align-items: baseline; gap: 12px 28px; flex-wrap: wrap; padding-top: 16px; padding-bottom: 12px; }
-.logo { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: var(--texte); text-decoration: none; margin-right: auto; }
+/* En-tête : le nom en serif, un filet doré dessous */
+.site-entete { background: var(--surface); border-bottom: 1px solid var(--filet-fort); }
+.entete-ligne { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+.logo { font-family: var(--police-titre); font-size: 28px; font-weight: 700; letter-spacing: -0.01em; color: var(--texte); text-decoration: none; margin-right: auto; }
 .logo:hover { color: var(--texte); }
-.site-entete nav { display: flex; align-items: baseline; gap: 8px 22px; flex-wrap: wrap; font-family: var(--police-chiffres); font-size: 15px; }
+.site-entete nav { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; font-size: 16px; }
 .site-entete nav a { color: var(--texte-2); text-decoration: none; }
 .site-entete nav a:hover, .site-entete nav a[aria-current] { color: var(--texte); }
-.site-entete nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.site-entete nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 
-/* Boutons : encre pleine, angles nets */
+/* Boutons : or plein pour l'action principale, contour pour le reste */
 .bouton, .site-entete nav a.bouton {
-  display: inline-block; background: var(--accent); color: var(--surface); font-family: var(--police-chiffres);
-  font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: var(--rayon-ctrl); text-decoration: none;
+  display: inline-block; background: var(--accent); color: var(--sur-accent); font-weight: 700;
+  padding: 9px 18px; border: 1px solid #a8873f; border-radius: var(--rayon-ctrl); text-decoration: none;
   transition: background-color .15s;
 }
-.bouton:hover, .site-entete nav a.bouton:hover { background: var(--accent-fonce); color: var(--surface); }
-.bouton-grand { font-size: 17px; padding: 14px 24px; }
+.bouton:hover, .site-entete nav a.bouton:hover { background: var(--accent-fonce); color: var(--sur-accent); }
+.bouton-grand { font-size: 18px; padding: 14px 26px; }
 .bouton-sec {
-  display: inline-block; border: 1px solid var(--texte); color: var(--texte); padding: 13px 20px;
-  font-family: var(--police-chiffres); font-size: 15px; border-radius: var(--rayon-ctrl); text-decoration: none;
-  transition: background-color .15s;
+  display: inline-block; border: 1px solid var(--bordure); color: var(--texte); padding: 13px 22px;
+  border-radius: var(--rayon-ctrl); text-decoration: none; transition: border-color .15s;
 }
-.bouton-sec:hover { background: var(--surface-2); color: var(--texte); }
+.bouton-sec:hover { border-color: var(--accent); color: var(--texte); }
 
 /* Pied de page */
-.site-pied { border-top: 1px solid var(--filet-fort); color: var(--texte-3); font-size: 15px; font-family: var(--police-chiffres); }
-.pied-ligne { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; padding-top: 18px; padding-bottom: 22px; }
+.site-pied { border-top: 1px solid var(--bordure); color: var(--texte-3); font-size: 15px; }
+.pied-ligne { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; padding-top: 20px; padding-bottom: 22px; }
 .site-pied nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .site-pied a { color: var(--texte-3); }
 .site-pied a:hover { color: var(--texte); }
 
-/* Titres et texte */
+/* Titres en serif, texte en sans */
+h1, h2, h3 { font-family: var(--police-titre); color: var(--texte); }
 h1 { font-size: 48px; line-height: 1.05; margin: 0 0 16px; font-weight: 700; letter-spacing: -0.015em; }
-h2 { font-size: 28px; line-height: 1.2; margin: 44px 0 14px; font-weight: 700; padding-top: 8px; border-top: 2px solid var(--filet-fort); }
+h2 { font-size: 30px; line-height: 1.2; margin: 44px 0 14px; font-weight: 700; }
 h3 { font-size: 22px; line-height: 1.25; margin: 28px 0 8px; font-weight: 700; }
-.chapeau { color: var(--texte-2); font-size: 22px; line-height: 1.45; margin: 0 0 28px; max-width: 60ch; font-style: italic; }
-.etiquette { font-family: var(--police-chiffres); font-size: 14px; color: var(--texte-3); }
-.discret { color: var(--texte-3); font-size: 16px; }
+.chapeau { color: var(--texte-2); font-size: 20px; line-height: 1.5; margin: 0 0 28px; max-width: 60ch; }
+.etiquette { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; }
+.discret { color: var(--texte-3); font-size: 15px; }
 .chiffre { font-family: var(--police-chiffres); font-variant-numeric: tabular-nums; }
 
 /* Texte long (guides, pages légales) */
-.prose { max-width: 66ch; }
+.prose { max-width: 68ch; }
+.prose h2 { padding-top: 10px; border-top: 1px solid var(--bordure); }
 .prose p, .prose li { color: var(--texte); }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin: 6px 0; }
 .prose table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 16px; display: block; overflow-x: auto; }
 .prose th, .prose td { border-bottom: 1px solid var(--bordure); padding: 8px 12px; text-align: left; }
-.prose th { border-bottom: 2px solid var(--filet-fort); font-family: var(--police-chiffres); font-size: 14px; font-weight: 600; }
+.prose th { border-bottom: 1px solid var(--filet-fort); color: var(--accent); font-size: 14px; }
 .prose td { font-variant-numeric: tabular-nums; }
-.prose blockquote { margin: 24px 0; border-left: 3px solid var(--texte); padding: 2px 0 2px 18px; color: var(--texte-2); font-style: italic; font-size: 21px; }
+.prose blockquote { margin: 24px 0; background: var(--surface); border-left: 3px solid var(--accent); padding: 12px 18px; border-radius: 0 var(--rayon-ctrl) var(--rayon-ctrl) 0; color: var(--texte-2); }
 .prose blockquote p { margin: 0; color: var(--texte-2); }
-.a-completer { background: var(--surligneur); color: var(--texte); padding: 1px 6px; font-family: var(--police-chiffres); font-size: .85em; font-weight: 600; }
+.a-completer { background: rgba(240,122,108,.16); color: #ffb3a8; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
 
-/* Encadré : une feuille posée sur le papier */
+/* Encadrés : une couleur par famille sur le bord gauche */
 .carte { background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); padding: 20px; }
+.carte-or { border-left: 3px solid var(--accent); }
+.carte-bleu { border-left: 3px solid var(--bleu); }
+.carte-violet { border-left: 3px solid var(--violet); }
+.carte-vert { border-left: 3px solid var(--vert); }
 
 @media (max-width: 640px) {
-  body { font-size: 18px; }
+  body { font-size: 17px; }
   h1 { font-size: 36px; }
   h2 { font-size: 25px; }
-  .page { padding: 26px 0 48px; }
+  .page { padding: 28px 0 48px; }
 }

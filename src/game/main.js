@@ -1,5 +1,5 @@
 // Point d'entrée du jeu dans le navigateur : relie les boutons (window.MB) au moteur.
-import { jeu } from "./ui/etat-ui.js";
+import { jeu, NB_ETAPES } from "./ui/etat-ui.js";
 import { render, toast } from "./ui/vues.js";
 import { texteDePartage } from "./palmares.js";
 import { sauver, charger } from "./sauvegarde.js";
@@ -29,6 +29,7 @@ const MB = {
   demarrer(secteurId, nom, dureeId, diffId) {
     jeu.s = initPartie(secteurId, nom, dureeId, diffId);
     jeu.onglet = "dashboard";
+    jeu.etape = 0;
     return apres();
   },
   // Défi du jour : même secteur, même durée et même hasard pour tout le monde aujourd'hui.
@@ -37,6 +38,7 @@ const MB = {
     const nom = document.getElementById("boite-name")?.value.trim() || "Ma Boîte";
     jeu.s = lancerDefi(nom);
     jeu.onglet = "dashboard";
+    jeu.etape = 0;
     return apres({ message: "Défi du jour lancé : même départ pour tout le monde." });
   },
   nouvellePartie() {
@@ -45,9 +47,32 @@ const MB = {
     if (jeu.s && jeu.s.defi) setSeed(Date.now());
     jeu.s = null;
     jeu.onglet = "dashboard";
+    jeu.etape = 0;
     return apres();
   },
-  valider() { return apres(jouerTour(jeu.s)); },
+  valider() {
+    const r = jouerTour(jeu.s);
+    if (!r || r.ok !== false) jeu.etape = 0;
+    return apres(r);
+  },
+  // Trimestre guidé : un écran par décision. Le dilemme se répond avant d'avancer.
+  allerEtape(n) {
+    const bloque = jeu.s && jeu.s.dilemme_actif && n > 0;
+    if (!bloque) jeu.etape = Math.max(0, Math.min(NB_ETAPES - 1, n));
+    jeu.onglet = "dashboard";
+    render();
+    document.getElementById("main")?.scrollIntoView?.({ block: "start" });
+  },
+  etapeSuivante() { MB.allerEtape(jeu.etape + 1); },
+  etapePrecedente() { MB.allerEtape(jeu.etape - 1); },
+  commeAvant() { MB.allerEtape(NB_ETAPES - 1); },
+  // Vue guidée (par défaut) ou plateau complet ; le choix reste sur l'appareil.
+  vue(v) {
+    jeu.vue = v === "complete" ? "complete" : "guide";
+    try { localStorage.setItem("ma-boite-vue", jeu.vue); } catch {}
+    jeu.onglet = "dashboard";
+    if (jeu.s) render();
+  },
   validerTour() { return MB.valider(); },
   repondreDilemme(i) { repondreDilemme(jeu.s, i); return apres(); },
   onglet(t) { jeu.onglet = t; render(); },

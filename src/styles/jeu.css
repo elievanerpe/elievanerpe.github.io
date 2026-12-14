@@ -1193,3 +1193,78 @@ header { background: var(--surface); border-bottom: 1px solid var(--filet-fort);
 .defi-date { color: var(--violet); }
 .fin-defi { border-color: var(--violet); }
 #secteurs .sector-pick { flex: 1 1 40%; }
+
+/* ---------- Trimestre guidé : un écran par décision ---------- */
+.vue-guide { max-width: 760px; margin: 0 auto; }
+.vue-guide .tabs { max-width: none; }
+.tab-vue { color: var(--texte-3); }
+.guide-section > * + * { margin-top: 14px; }
+.vue-guide .histoire, .vue-guide .aide-debut { margin-bottom: 14px; }
+.parcours {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--rayon-carte);
+  padding: 22px 26px;
+}
+.parcours-tete { margin-bottom: 18px; }
+.parcours-etape { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.parcours-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.parcours-points button {
+  width: 100%; padding: 8px 2px 0; background: none; border: 0; border-top: 3px solid var(--bordure);
+  color: var(--texte-3); font: 600 13px var(--police-texte); cursor: pointer; text-align: left;
+}
+.parcours-points .fait button { border-top-color: var(--filet-fort); color: var(--texte-2); }
+.parcours-points .actuel button { border-top-color: var(--accent); color: var(--texte); }
+.parcours-points button:disabled { cursor: not-allowed; }
+.parcours h2 { font-family: var(--police-titre); font-size: 30px; font-weight: 700; line-height: 1.15; margin: 0 0 10px; color: var(--texte); text-transform: none; letter-spacing: 0; }
+.parcours-texte { color: var(--texte-2); font-size: 16px; line-height: 1.5; margin: 0 0 16px; }
+.parcours-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.parcours-chiffres > div { background: var(--surface-2); border-radius: var(--rayon-ctrl); padding: 12px 14px; }
+.parcours-chiffres .lbl, .parcours-repere .lbl, .parcours-recap .lbl { display: block; font-size: 13px; color: var(--texte-3); }
+.parcours-chiffres .val { font-family: var(--police-chiffres); font-size: 24px; font-weight: 600; color: var(--texte); }
+.parcours-chiffres .val.pos { color: var(--positif); }
+.parcours-chiffres .val.neg { color: var(--negatif); }
+.parcours-reglage { margin-bottom: 16px; }
+.parcours-valeur { display: block; font-family: var(--police-chiffres); font-size: 40px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.parcours-repere ul { list-style: none; margin: 4px 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--texte-2); font-size: 15px; }
+.parcours-repere b { font-family: var(--police-chiffres); color: var(--texte); }
+.parcours-details { margin: 6px 0 16px; }
+.parcours-details summary { cursor: pointer; color: var(--texte-2); font-weight: 600; }
+.parcours-details[open] summary { margin-bottom: 10px; }
+.parcours-encart { border-left: 3px solid var(--bleu); background: var(--surface-2); border-radius: var(--rayon-ctrl); padding: 12px 14px; margin-bottom: 14px; }
+.parcours-encart p { margin: 0 0 8px; color: var(--texte-2); }
+.parcours-argent { border-left-color: var(--accent); }
+.parcours-tribunal { border-left-color: var(--violet); }
+.parcours .dilemme { margin-bottom: 16px; }
+.parcours-comme-avant { width: 100%; margin-top: 4px; }
+.parcours-conseil { display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid var(--bordure); margin-top: 18px; padding-top: 14px; }
+.parcours-conseil p { margin: 0; color: var(--texte-2); font-size: 15px; line-height: 1.5; }
+.parcours-conseil b { color: var(--texte); }
+.parcours-conseil .pastille { width: 34px; height: 34px; font-size: 13px; }
+.parcours-recap { list-style: none; margin: 0 0 16px; padding: 0; }
+.parcours-recap li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--bordure); }
+.parcours-recap .lbl { font-size: 15px; color: var(--texte-2); }
+.parcours-recap .val { font-family: var(--police-chiffres); font-weight: 600; color: var(--texte); }
+.lien-bouton { background: none; border: 0; padding: 0; color: var(--accent); font: 600 14px var(--police-texte); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.parcours-pied { border-top: 1px solid var(--bordure); margin-top: 18px; padding-top: 14px; }
+.parcours-prevue { margin: 0 0 12px; color: var(--texte-2); font-size: 15px; }
+.parcours-prevue b { font-family: var(--police-chiffres); color: var(--accent); }
+.parcours-prevue b.warn { color: var(--accent-fonce); }
+.parcours-prevue b.neg { color: var(--negatif); }
+.parcours-nav { display: flex; gap: 10px; }
+.parcours-nav .btn { flex: 1; padding: 13px; font-size: 16px; }
+.parcours-nav .parcours-suivant, .parcours-nav .parcours-valider { flex: 2; }
+@media (max-width: 600px) {
+  .parcours { padding: 16px; }
+  .parcours h2 { font-size: 25px; }
+  .parcours-points button { font-size: 0; padding-top: 4px; }
+  .parcours-valeur { font-size: 34px; }
+  .parcours-pied {
+    position: sticky; bottom: 0; z-index: 5;
+    background: var(--surface); margin: 18px -16px -16px; padding: 12px 16px 14px;
+    border-radius: 0 0 var(--rayon-carte) var(--rayon-carte);
+  }
+}
+.parcours .hint { font-size: 14px; color: var(--texte-3); margin: 8px 0 0; }
+.parcours-recap .val-texte { font-family: var(--police-texte); font-weight: 400; color: var(--texte-2); }

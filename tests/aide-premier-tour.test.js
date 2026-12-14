@@ -8,6 +8,7 @@ beforeAll(async () => {
   document.body.innerHTML = `<span id="hdr-sub"></span><span id="hdr-cash"></span><main id="main"></main><div id="toast"></div><div id="tooltip"></div>`;
   localStorage.clear();
   await import('../src/game/main.js');
+  window.MB.vue('complete'); // les 4 gestes appartiennent au plateau complet
 });
 
 const encadre = () => document.querySelector('#main .aide-debut');

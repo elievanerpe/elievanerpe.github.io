@@ -14,6 +14,7 @@ import { valorisation, previewTour, dilemmeActif } from "../moteur/partie.js";
 import { dette_totale } from "../moteur/prets.js";
 import { valoConcurrent, prixRachatPropose } from "../moteur/rachats.js";
 import { multiplicateurInternational, coutsInternational } from "../moteur/international.js";
+import { renderParcours } from "./parcours.js";
 
 export function toast(msg) {
   const t = document.getElementById("toast");
@@ -201,7 +202,7 @@ export function renderAccueil(main) {
 
 
 // Bandeau de l'histoire : chapitre en cours, objectifs, et la parole de la mentore.
-function renderHistoire() {
+export function renderHistoire() {
   const s = jeu.s;
   if (!s.histoire) initHistoire(s);
   const h = s.histoire;
@@ -270,11 +271,12 @@ const ETAPES_DEBUT = `
         <li><b>Ajustez l'équipe.</b> Assez de monde pour servir vos clients, pas trop pour garder de la trésorerie.</li>
         <li><b>Cliquez sur Valider le trimestre.</b> La prévision vous montre le résultat attendu avant de valider.</li>`;
 
-const aideDebutVisible = s => s.tour === 1 && !s.aide_vue;
+// en mode guidé, ce sont les 6 écrans qui montrent les gestes : pas d'aide en plus
+const aideDebutVisible = s => s.tour === 1 && !s.aide_vue && jeu.vue === 'complete';
 
 // Avec l'histoire, c'est la mentore qui donne les gestes dans son bandeau ; sans histoire
 // (mode libre, défi du jour), ils restent dans cet encadré à part.
-function renderAideDebut() {
+export function renderAideDebut() {
   const s = jeu.s;
   if (!aideDebutVisible(s)) return '';
   if (!s.defi && s.histoire && s.histoire.actif && chapitreCourant(s)) return '';
@@ -287,6 +289,12 @@ function renderAideDebut() {
 }
 
 export function renderJeu(main) {
+  // par défaut, le trimestre se joue écran par écran ; le plateau complet reste au choix
+  if (jeu.vue !== 'complete') {
+    main.innerHTML = renderParcours();
+    bindDecisionInputs();
+    return;
+  }
   const sec = CONFIG.SECTEURS[jeu.s.secteur];
   const d = jeu.s.decisions;
   const h = jeu.s.historique;
@@ -304,6 +312,7 @@ export function renderJeu(main) {
       <button class="tab ${jeu.onglet==='tribunal'?'active':''}" data-onglet="tribunal" onclick="MB.switchTab('tribunal')">Tribunal${affairesEnAttente(jeu.s) ? ` <span class="badge">${affairesEnAttente(jeu.s)}</span>` : ''}</button>
       <button class="tab tab-mobile ${jeu.onglet==='bilan'?'active':''}" data-onglet="bilan" onclick="MB.switchTab('bilan')">Bilan</button>
       <button class="tab tab-mobile ${jeu.onglet==='journal'?'active':''}" data-onglet="journal" onclick="MB.switchTab('journal')">Journal</button>
+      <button class="tab tab-vue" data-vue="guide" onclick="MB.vue('guide')">Vue guidée</button>
     </div>
 
     ${dil ? renderDilemme(dil) : ''}
@@ -504,17 +513,7 @@ export function renderDecisions(sec, d) {
           <span class="lbl" data-tt="Budget total réparti sur 4 canaux ci-dessous. Chaque canal a son efficacité propre.">Budget pub total</span>
           <span class="val">${fmt(totalPub)} €</span>
         </div>
-        <div class="pub-mix">
-          ${Object.entries(CONFIG.CANAUX_PUB).map(([k, cfg]) => {
-            const aff = cfg.affinite[jeu.s.secteur] || 1;
-            return `
-            <div class="pub-row" data-tt="${cfg.nom}. Efficacité ${cfg.efficacite}, variance ${(cfg.variance*100).toFixed(0)}%, affinité ${jeu.s.secteur} ${aff.toFixed(2)}×. ${cfg.cumule ? 'Cumulatif (SEO).' : ''}">
-              <span class="pname">${cfg.nom}</span>
-              <input type="range" min="0" max="15000" step="250" value="${d.pub[k]}" data-canal="${k}" class="pub-slider">
-              <span class="pval" id="pv-${k}">${fmt(d.pub[k])} €</span>
-            </div>`;
-          }).join('')}
-        </div>
+        ${renderPubCanaux(d)}
       </div>
 
       <div class="field">
@@ -534,6 +533,35 @@ export function renderDecisions(sec, d) {
           <span class="lbl" data-tt="Chaque profil apporte des bonus spécifiques. Tech : qualité. Commercial : ventes. Marketing : efficacité pub. Ops : capacité + baisse coût.">Équipe</span>
           <span class="val">${equipe_total_fn(jeu.s)} pers.</span>
         </div>
+        ${renderEquipeGrille(d)}
+        <div class="hint">Embauche : ${fmt(CONFIG.COUT_RECRUT)} €/pers. · Licenciement : ${fmt(CONFIG.COUT_LICENCIEMENT)} €/pers.<br>Coût RH ponctuel ce tour : <b>${fmt(totalCoutRH)} €</b></div>
+      </div>
+
+      ${prev ? renderPrevision(prev) : ''}
+    </div>
+    <button class="btn btn-ok valider-trimestre" onclick="MB.validerTour()">Valider le trimestre</button>
+  ` };
+}
+
+// Les 4 canaux de pub, chacun avec son réglage.
+export function renderPubCanaux(d) {
+  return `
+        <div class="pub-mix">
+          ${Object.entries(CONFIG.CANAUX_PUB).map(([k, cfg]) => {
+            const aff = cfg.affinite[jeu.s.secteur] || 1;
+            return `
+            <div class="pub-row" data-tt="${cfg.nom}. Efficacité ${cfg.efficacite}, variance ${(cfg.variance*100).toFixed(0)}%, affinité ${jeu.s.secteur} ${aff.toFixed(2)}×. ${cfg.cumule ? 'Cumulatif (SEO).' : ''}">
+              <span class="pname">${cfg.nom}</span>
+              <input type="range" min="0" max="15000" step="250" value="${d.pub[k]}" data-canal="${k}" class="pub-slider">
+              <span class="pval" id="pv-${k}">${fmt(d.pub[k])} €</span>
+            </div>`;
+          }).join('')}
+        </div>`;
+}
+
+// Les 4 métiers avec leurs boutons + et −.
+export function renderEquipeGrille(d) {
+  return `
         <div class="team-grid">
           ${Object.entries(CONFIG.PROFILS).map(([p, cfg]) => `
             <div class="team-box" data-tt="${cfg.nom} : ${fmt(cfg.salaire)} €/trim, capacité ${cfg.capacite}/pers. ${cfg.bonus_qualite?'Qualité +'+cfg.bonus_qualite+'/pers.':''} ${cfg.bonus_vente?'Ventes +'+(cfg.bonus_vente*100).toFixed(0)+'%/pers.':''} ${cfg.bonus_pub?'Pub +'+(cfg.bonus_pub*100).toFixed(0)+'%/pers.':''} ${cfg.bonus_cout?'Coût '+(cfg.bonus_cout*100).toFixed(1)+'%/pers.':''}">
@@ -548,10 +576,13 @@ export function renderDecisions(sec, d) {
             </div>
           `).join('')}
         </div>
-        <div class="hint">Embauche : ${fmt(CONFIG.COUT_RECRUT)} €/pers. · Licenciement : ${fmt(CONFIG.COUT_LICENCIEMENT)} €/pers.<br>Coût RH ponctuel ce tour : <b>${fmt(totalCoutRH)} €</b></div>
-      </div>
+  `;
+}
 
-      ${prev ? `
+// La prévision du trimestre, sans événement. refreshPreview() la met à jour pendant les réglages.
+export function renderPrevision(prev) {
+  const delta = prev.benefice - prev.invest;
+  return `
       <div class="preview-box">
         <h4>Prévisualisation du trimestre (sans événement)</h4>
         <div class="kpi-row"><span class="lbl">Ventes estimées</span><span class="val">${fmt(prev.ventes)} u. ${prev.saturation ? '<span class="warn">(cap. saturée)</span>' : ''}</span></div>
@@ -559,12 +590,8 @@ export function renderDecisions(sec, d) {
         <div class="kpi-row"><span class="lbl">Charges estimées</span><span class="val">-${fmt(prev.charges)} €</span></div>
         <div class="kpi-row"><span class="lbl">Bénéfice estimé</span><span class="val ${prev.benefice >= 0 ? 'pos' : 'neg'}">${prev.benefice >= 0 ? '+' : ''}${fmt(prev.benefice)} €</span></div>
         <div class="kpi-row"><span class="lbl">Invest produit</span><span class="val">-${fmt(prev.invest)} €</span></div>
-        <div class="kpi-row"><span class="lbl">Δ Trésorerie</span><span class="val ${(prev.benefice - prev.invest) >= 0 ? 'pos' : 'neg'}">${(prev.benefice - prev.invest) >= 0 ? '+' : ''}${fmt(prev.benefice - prev.invest)} €</span></div>
-      </div>
-      ` : ''}
-    </div>
-    <button class="btn btn-ok valider-trimestre" onclick="MB.validerTour()">Valider le trimestre</button>
-  ` };
+        <div class="kpi-row"><span class="lbl">Δ Trésorerie</span><span class="val ${delta >= 0 ? 'pos' : 'neg'}">${delta >= 0 ? '+' : ''}${fmt(delta)} €</span></div>
+      </div>`;
 }
 
 export function renderCroissance() {
@@ -874,10 +901,16 @@ export function bindDecisionInputs() {
 
 export function refreshPreview() {
   // juste rafraîchir l'aperçu sans tout re-render
-  const container = document.querySelector(".preview-box");
-  if (!container) return;
   const prev = previewTour(jeu.s);
   if (!prev) return;
+  const prevue = document.getElementById("tresorerie-prevue");
+  if (prevue) {
+    const fin = jeu.s.tresorerie + prev.benefice - prev.invest;
+    prevue.textContent = `${fmt(fin)} €`;
+    prevue.className = fin < 0 ? 'neg' : fin < 10000 ? 'warn' : '';
+  }
+  const container = document.querySelector(".preview-box");
+  if (!container) return;
   const rows = container.querySelectorAll(".kpi-row");
   if (rows.length >= 6) {
     rows[0].querySelector(".val").innerHTML = `${fmt(prev.ventes)} u. ${prev.saturation ? '<span class="warn">(cap. saturée)</span>' : ''}`;

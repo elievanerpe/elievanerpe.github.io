@@ -7,6 +7,7 @@ beforeAll(async () => {
   localStorage.clear();
   await import('../src/game/main.js');
   setSeed(5);
+  window.MB.vue('complete');
   window.MB.demarrer('ecommerce', 'Test', 'standard', 'normal');
   window.MB.onglet('dashboard');
 });

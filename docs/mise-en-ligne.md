@@ -3,59 +3,49 @@
 Ce guide suit l'ordre à respecter : d'abord le site en ligne, ensuite la demande AdSense, enfin la publicité.
 Les comptes sont à ton nom : c'est toi qui les crées, avec ton propre mot de passe.
 
-## 1. Choisir et acheter un nom de domaine
+## 1. Le nom de domaine
 
-- Choisis un nom court et facile à épeler, par exemple `ma-boite-jeu.fr` ou `maboite-jeu.com`.
-- Achète-le chez un bureau d'enregistrement (registrar). Pour un `.com`, Cloudflare en vend aussi, ce qui simplifie l'étape 3. Pour un `.fr`, prends un registrar français accrédité par l'Afnic.
-- Compte une dizaine d'euros par an selon l'extension.
+Le domaine `maboite-game.fr` a été acheté chez Ionos le 15 décembre 2026. Il se renouvelle tout seul chaque année : pour l'arrêter, il faut le résilier chez Ionos avant la date de renouvellement.
 
-## 2. Créer le compte d'hébergement et mettre le site en ligne
+## 2. L'hébergement
 
-On utilise Cloudflare Pages, gratuit pour un site comme celui-ci.
+Le site est hébergé gratuitement par GitHub Pages, depuis le dépôt `elievanerpe/elievanerpe.github.io`. Chaque envoi sur la branche `main` reconstruit et republie le site tout seul (fichier `.github/workflows/deploy.yml`). L'adresse du site vient de `reglages.mjs`.
 
-1. Crée un compte sur cloudflare.com.
-2. Sur ton ordinateur, dans le dossier `ma-boite`, ouvre `reglages.mjs` et remplace `https://ma-boite.example` par ton adresse, par exemple `https://www.ma-boite-jeu.fr`.
-3. Construis le site :
+## 3. Le branchement du domaine
 
-   ```powershell
-   npm run build
-   ```
+Dans la zone DNS de `maboite-game.fr` chez Ionos (**Domaines & SSL** → le domaine → **DNS**) :
 
-   Le site complet se trouve alors dans le dossier `dist` (moins de 100 fichiers).
-4. Dans le tableau de bord Cloudflare : **Workers & Pages** → **Create application** → **Get started** à la ligne Pages → **Drag and drop your files**. Donne un nom au projet (par exemple `ma-boite`), glisse le dossier `dist`, puis **Deploy site**.
-5. Le site répond tout de suite à une adresse provisoire `ma-boite.pages.dev`.
+| Type | Nom | Valeur |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | elievanerpe.github.io |
 
-Pour publier une nouvelle version plus tard : `npm run build`, puis dans le projet Cloudflare, **Create new deployment** et glisse à nouveau `dist`.
+Les lignes A, AAAA et CNAME mises par Ionos par défaut sur `@` et `www` doivent être supprimées.
 
-Documentation officielle : <https://developers.cloudflare.com/pages/get-started/direct-upload/>
+Puis, sur GitHub, dans le dépôt : **Settings** → **Pages** → **Custom domain**, taper `maboite-game.fr`, **Save**, et une fois le certificat prêt, cocher **Enforce HTTPS**. L'ancienne adresse `elievanerpe.github.io` renvoie alors vers le domaine.
 
-## 3. Brancher ton nom de domaine
-
-Dans le projet Cloudflare Pages : **Custom domains** → **Set up a custom domain**, puis suis les instructions.
-
-- Pour une adresse avec `www` (recommandé), Cloudflare te donne un enregistrement à ajouter chez ton registrar.
-- Pour l'adresse sans `www`, le domaine doit être géré par Cloudflare (changement des serveurs de noms chez ton registrar).
-- Ajoute le domaine dans Cloudflare **avant** de créer l'enregistrement chez ton registrar, sinon le site affiche une erreur 522.
-
-Documentation officielle : <https://developers.cloudflare.com/pages/configuration/custom-domains/>
+Documentation officielle : <https://docs.github.com/fr/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site>
 
 ## 4. Compléter les pages légales
 
 Avant de demander AdSense, remplace tous les « À COMPLÉTER » du site :
 
-- `src/pages/mentions-legales.astro` : ton nom, ton adresse, ton téléphone, ton email, le directeur de la publication, et l'hébergeur (raison sociale, adresse et téléphone de Cloudflare, que tu trouves dans les conditions d'utilisation de Cloudflare).
+- `src/pages/mentions-legales.astro` : ton nom, ton adresse, ton téléphone, ton email, le directeur de la publication, et l'hébergeur (GitHub : raison sociale, adresse et téléphone, à reprendre des conditions d'utilisation de GitHub).
 - `src/pages/contact.astro` : ton email de contact.
 - `src/pages/confidentialite.astro` : ton nom, ton email, l'hébergeur et la durée de conservation de ses journaux.
 
-Puis reconstruis et republie le site (étape 2).
+Le site se republie tout seul après l'envoi sur GitHub (étape 2).
 
 ## 5. Déclarer le site à Google (Search Console)
 
 Google ne trouve pas un site tout neuf tout seul, et AdSense le refuse s'il ne peut pas le visiter. La Search Console (gratuite) dit à Google que le site existe et montre comment il le voit.
 
 1. Va sur search.google.com/search-console avec ton compte Google, puis **Ajouter une propriété** → **Domaine**, et tape ton nom de domaine sans `https://`.
-2. Google te donne un enregistrement **TXT** à ajouter dans la gestion DNS de ton domaine (chez Cloudflare si ton domaine y est). Ajoute-le, puis clique sur **Valider**. La validation peut prendre quelques heures.
-3. Dans **Sitemaps**, envoie l'adresse `sitemap-index.xml` (par exemple `https://www.ma-boite-jeu.fr/sitemap-index.xml`). Le site la fabrique tout seul à chaque construction.
+2. Google te donne un enregistrement **TXT** à ajouter dans la gestion DNS de ton domaine (chez Ionos). Ajoute-le, puis clique sur **Valider**. La validation peut prendre quelques heures.
+3. Dans **Sitemaps**, envoie l'adresse `sitemap-index.xml` (`https://maboite-game.fr/sitemap-index.xml`). Le site la fabrique tout seul à chaque construction.
 4. Dans **Inspection de l'URL**, colle l'adresse de l'accueil puis clique sur **Demander une indexation**. Fais de même pour la page des guides.
 5. Reviens une semaine plus tard dans **Pages** : la plupart des pages doivent être indexées. S'il y a des erreurs, envoie-moi une capture.
 

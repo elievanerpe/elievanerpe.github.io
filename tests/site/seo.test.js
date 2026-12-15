@@ -53,3 +53,8 @@ test("le site s'appelle « Ma Boîte - Le jeu » partout où Google et les parta
   }
   expect(lireHtml('/').querySelector('.site-entete .logo').textContent.trim()).toBe(NOM);
 });
+
+test("le site vit à l'adresse maboite-game.fr", () => {
+  expect(SITE).toBe('https://maboite-game.fr');
+  expect(lireHtml('/').querySelector('link[rel=canonical]').href).toBe('https://maboite-game.fr/');
+});

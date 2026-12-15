@@ -16,11 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # L'adresse du site : https://<pseudo>.github.io (en minuscules, comme GitHub l'affiche).
-      - name: Adresse du site
-        env:
-          OWNER: ${{ github.repository_owner }}
-        run: echo "MB_DOMAINE=https://${OWNER,,}.github.io" >> "$GITHUB_ENV"
+      # L'adresse du site vient de reglages.mjs (maboite-game.fr).
       - uses: withastro/action@v6
 
   deploy:

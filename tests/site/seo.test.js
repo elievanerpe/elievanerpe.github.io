@@ -3,13 +3,14 @@ import { lireHtml, existe, SITE } from './dist.js';
 
 const jsonLd = (doc) => [...doc.querySelectorAll('script[type="application/ld+json"]')]
   .flatMap(s => { const j = JSON.parse(s.textContent); return j['@graph'] || [j]; });
+const NOM = 'Ma Boîte - Le jeu';
 const deType = (doc, type) => jsonLd(doc).find(o => o['@type'] === type);
 
 test("l'accueil décrit le site et le jeu pour Google", () => {
   const doc = lireHtml('/');
-  expect(deType(doc, 'WebSite')).toMatchObject({ name: 'Ma Boîte', url: `${SITE}/`, inLanguage: 'fr' });
+  expect(deType(doc, 'WebSite')).toMatchObject({ name: NOM, alternateName: 'Ma Boîte', url: `${SITE}/`, inLanguage: 'fr' });
   const jeu = deType(doc, 'VideoGame');
-  expect(jeu).toMatchObject({ name: 'Ma Boîte', url: `${SITE}/jouer`, isAccessibleForFree: true });
+  expect(jeu).toMatchObject({ name: NOM, url: `${SITE}/jouer`, isAccessibleForFree: true });
   expect(jeu.offers).toMatchObject({ price: '0', priceCurrency: 'EUR' });
 });
 
@@ -42,4 +43,13 @@ test('la page Jouer a une adresse canonique et un aperçu de partage', () => {
 test("l'accueil porte la balise de vérification Google Search Console", () => {
   const meta = lireHtml('/').querySelector('meta[name="google-site-verification"]');
   expect(meta.getAttribute('content')).toBe('WzDAVUiW-05uJnpD4oL1ua4dbZf8oPxDgMguYczxHag');
+});
+
+test("le site s'appelle « Ma Boîte - Le jeu » partout où Google et les partages le lisent", () => {
+  for (const page of ['/', '/jouer', '/guides/fixer-son-prix/', '/a-propos']) {
+    const doc = lireHtml(page);
+    expect(doc.querySelector('meta[property="og:site_name"]').content).toBe(NOM);
+    expect(doc.title).toContain(NOM);
+  }
+  expect(lireHtml('/').querySelector('.site-entete .logo').textContent.trim()).toBe(NOM);
 });

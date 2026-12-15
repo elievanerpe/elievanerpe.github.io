@@ -11,7 +11,7 @@ import { REGLAGES } from '../../reglages.mjs';
 interface Props { titre: string; description: string; image?: string; type?: string; pub?: boolean; donnees?: object[] }
 const { titre, description, image = '/og/accueil.png', type = 'website', pub = false, donnees = [] } = Astro.props;
 const accueil = Astro.url.pathname === '/';
-const titreComplet = accueil ? titre : `${titre} · Ma Boîte`;
+const titreComplet = accueil ? titre : `${titre} · Ma Boîte - Le jeu`;
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
 const imageAbs = new URL(image, Astro.site).href;
 ---
@@ -27,7 +27,7 @@ const imageAbs = new URL(image, Astro.site).href;
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/polices/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <meta property="og:site_name" content="Ma Boîte">
+  <meta property="og:site_name" content="Ma Boîte - Le jeu">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content={type}>
   <meta property="og:title" content={titre}>

@@ -1,6 +1,6 @@
 ---
 import '../styles/jeu.css';
-const titre = 'Jouer à Ma Boîte, le simulateur de startup';
+const titre = 'Jouer · Ma Boîte - Le jeu, le simulateur de startup';
 const description = 'Montez votre boîte avec 50 000 € : prix, pub, équipe, banquiers, investisseurs et procès. Gratuit, dans le navigateur.';
 const canonique = new URL('/jouer', Astro.site).href;
 const image = new URL('/og/jouer.png', Astro.site).href;
@@ -12,7 +12,7 @@ const image = new URL('/og/jouer.png', Astro.site).href;
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{titre}</title>
   <link rel="canonical" href={canonique}>
-  <meta property="og:site_name" content="Ma Boîte">
+  <meta property="og:site_name" content="Ma Boîte - Le jeu">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="website">
   <meta property="og:title" content={titre}>
@@ -31,7 +31,7 @@ const image = new URL('/og/jouer.png', Astro.site).href;
 <body>
   <header>
     <div class="hdr-left">
-      <h1><a class="lien-accueil" href="/" title="Retour au site">Ma Boîte</a></h1>
+      <h1><a class="lien-accueil" href="/" title="Retour au site">Ma Boîte - Le jeu</a></h1>
       <span class="hdr-sub" id="hdr-sub">Nouvelle partie</span>
     </div>
     <div class="hdr-right">

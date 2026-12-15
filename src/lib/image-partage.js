@@ -31,7 +31,7 @@ export async function imagePartage({ titre, sousTitre = '' }) {
       display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
       paddingBottom: '18px', borderBottom: '1px solid #a8873f',
     }, [
-      el('div', { fontSize: '44px', fontWeight: 700 }, 'Ma Boîte'),
+      el('div', { fontSize: '44px', fontWeight: 700 }, 'Ma Boîte - Le jeu'),
       el('div', { fontFamily: 'Plex Mono', fontSize: '22px', color: OR }, 'simulateur de gestion'),
     ]),
     el('div', { display: 'flex', flexDirection: 'column', gap: '22px', marginTop: 'auto' }, [

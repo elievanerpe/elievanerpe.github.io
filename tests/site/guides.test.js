@@ -5,10 +5,12 @@ export const GUIDES_ATTENDUS = ['fixer-son-prix', 'pret-ou-levee-de-fonds',
   'lire-un-bilan', 'choisir-son-secteur', 'part-de-marche', 'se-lancer-a-l-international',
   'plan-de-tresorerie', 'besoin-en-fonds-de-roulement', 'compte-de-resultat', 'cout-d-acquisition-client',
   'choisir-son-statut', 'mentions-obligatoires-facture', 'delais-de-paiement', 'conditions-generales-de-vente',
-  'deposer-une-marque', 'recruter-son-premier-salarie'];
+  'deposer-une-marque', 'recruter-son-premier-salarie',
+  'contrefacon', 'rupture-brutale', 'produit-defectueux', 'influenceurs', 'seuil-de-rentabilite', 'cyberattaque'];
 const GUIDES_DROIT = ['action-de-groupe', 'prud-hommes', 'concurrence-deloyale', 'mise-en-demeure',
   'choisir-son-statut', 'mentions-obligatoires-facture', 'delais-de-paiement', 'conditions-generales-de-vente',
-  'deposer-une-marque', 'recruter-son-premier-salarie'];
+  'deposer-une-marque', 'recruter-son-premier-salarie',
+  'contrefacon', 'rupture-brutale', 'produit-defectueux', 'influenceurs'];
 const MOTS_IA = /\b(boost\w*|révolutionn\w*|propuls\w*|sans effort|seamless|game[- ]changer|incontournable)\b/i;
 const EMOJI = /\p{Extended_Pictographic}/u;
 
@@ -42,7 +44,7 @@ describe.each(GUIDES_ATTENDUS)('guide %s', (id) => {
   });
 });
 
-test('la page des guides en liste exactement 20', () => {
+test('la page des guides en liste exactement 26', () => {
   const liens = new Set([...lireHtml('/guides/').querySelectorAll('.liste-guides a')].map(a => a.getAttribute('href')));
-  expect(liens.size).toBe(20);
+  expect(liens.size).toBe(26);
 });

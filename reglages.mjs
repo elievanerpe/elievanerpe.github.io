@@ -6,7 +6,7 @@ const DOMAINE = 'https://maboite-game.fr';
 
 // 2. L'identifiant éditeur AdSense, de la forme 'ca-pub-' suivi de 16 chiffres.
 //    Laissez '' tant que Google n'a pas accepté le site : aucune publicité ne s'affiche.
-const ADSENSE = '';
+const ADSENSE = 'ca-pub-9369155595469260';
 
 // 3. Le code de vérification Google Search Console (balise HTML, valeur de « content »).
 //    Il est propre à l'adresse du site : en changeant de domaine, il faudra en demander un nouveau.

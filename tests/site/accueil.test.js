@@ -57,6 +57,6 @@ test("« Comment ça marche » parle de l'histoire et du défi du jour", () => {
   expect(etapes.some(t => /mentore/i.test(t) && /défi du jour/i.test(t))).toBe(true);
 });
 
-test("pas de pub sur l'accueil pour l'instant", () => {
-  expect(doc.documentElement.outerHTML).not.toMatch(/adsbygoogle/);
+test("l'accueil charge AdSense avec l'identifiant de l'éditeur", () => {
+  expect(doc.documentElement.outerHTML).toContain('adsbygoogle.js?client=ca-pub-9369155595469260');
 });

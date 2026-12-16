@@ -11,11 +11,17 @@ test.each(PAGES)('la page %s existe sur le gabarit', (p) => {
   expect(doc.body.textContent).not.toMatch(/—/);
 });
 
-test('les mentions légales laissent les informations personnelles à compléter', () => {
-  const t = lireHtml('/mentions-legales/').body.textContent;
-  expect(t).toMatch(/À COMPLÉTER/);
-  expect(t).toMatch(/[Hh]ébergeur/);
-  expect(t).toMatch(/[Dd]irect(eur|ion) de la publication/);
+test("les mentions légales donnent l'éditeur, le directeur de la publication et l'hébergeur", () => {
+  const doc = lireHtml('/mentions-legales/');
+  const t = doc.body.textContent.replace(/\s+/g, ' ');
+  expect(t).not.toMatch(/À COMPLÉTER/);
+  expect(t).toMatch(/Nom et prénom : Elie Van Erpe/);
+  expect(t).toMatch(/Adresse : 3 rue Charles Baudelaire, 75012 Paris/);
+  expect(t).toMatch(/Téléphone : 07 69 83 66 87/);
+  expect(doc.querySelector('a[href="mailto:elie.vanerpe@gmail.com"]')).not.toBeNull();
+  expect(t).toMatch(/[Dd]irecteur de la publication Elie Van Erpe/);
+  expect(t).toMatch(/GitHub, Inc\./);
+  expect(t).toMatch(/88 Colin P\. Kelly Jr\. St\., San Francisco, CA 94107, États-Unis/);
 });
 
 test('la confidentialité parle de la sauvegarde, de Google et de la CNIL', () => {
@@ -28,7 +34,8 @@ test('la confidentialité parle de la sauvegarde, de Google et de la CNIL', () =
 test('le contact ne contient aucun formulaire', () => {
   const doc = lireHtml('/contact/');
   expect(doc.querySelector('form')).toBeNull();
-  expect(doc.body.textContent).toMatch(/À COMPLÉTER/);
+  expect(doc.body.textContent).not.toMatch(/À COMPLÉTER/);
+  expect(doc.querySelector('a[href="mailto:elie.vanerpe@gmail.com"]')).not.toBeNull();
 });
 
 test('une page 404 existe', () => {

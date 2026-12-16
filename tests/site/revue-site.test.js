@@ -28,7 +28,9 @@ test('I4 : la confidentialité donne bases légales, durée des journaux et tous
   const t = page('/confidentialite/').querySelector('main').textContent.replace(/\s+/g, ' ');
   expect(t).toMatch(/[Bb]ase légale/);
   expect(t).toMatch(/intérêt légitime/);
-  expect(t).toMatch(/[Dd]urée de conservation des journaux : À COMPLÉTER/);
+  expect(t).toMatch(/[Dd]urée de conservation des journaux : GitHub n.indique pas de durée précise/);
+  expect(t).not.toMatch(/À COMPLÉTER/);
+  expect(t).toMatch(/Elie Van Erpe/);
   expect(t).toMatch(/portabilité/);
   expect(t).toMatch(/directives sur le sort de vos données après votre décès/);
 });
